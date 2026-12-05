@@ -21722,12 +21722,14 @@ function garerPres(type) {
   const q = placeLibre();
   if (q) return creerVoiture(q.x, q.z, q.a, false, type);
 }
-// une place libre autour de B.J. (à 5 m, puis 8, puis 11 : distances), pour une voiture : { x, y, z, a : vers où elle regarde }, ou rien
+// une place libre autour de B.J. (à 5 m, puis 8, puis 11 : distances), pour une voiture : { x, y, z, a : vers où elle regarde }, ou rien.
+// Il faut aussi que rien ne la sépare de lui (butee) : à travers un mur fin, comme celui du tunnel du bas de la ville, à Gotham, la voiture
+// arrivait de l'autre côté (le Batpod de Lucius Fox), là où il ne peut pas aller
 function placeLibre(distances = [5, 8, 11]) {
   for (const d of distances) for (let k = 0; k < 16; k++) {
     const a = J.lacet + Math.PI / 2 + k * Math.PI / 8, x = J.x + Math.sin(a) * d, z = J.z + Math.cos(a) * d, y = hauteurSol(x, z, J.y + 0.6);
     if (Math.abs(y - J.y) > 0.8 || y < EAU || Math.abs(hauteurSol(x, z) - y) > 0.3 || [-1, 0, 1].some(e => dansBatiment(x + Math.cos(a) * e * 2.5, y + 1, z - Math.sin(a) * e * 2.5))
-      || voitures.some(o => dist(o, { x, z }) < 4)) continue;
+      || voitures.some(o => dist(o, { x, z }) < 4) || butee({ x: J.x, y: J.y + 1, z: J.z }, { x, y: y + 1, z }) < 1) continue;
     return { x, y, z, a: a + Math.PI / 2 };
   }
 }
@@ -21937,7 +21939,10 @@ function texteEtape(et) {
     : et.type === 'pont' && ecroulement?.liste ? ecroulement.liste.filter(q => !q.sauve).length : et.type === 'missiles' && missilesLuthor?.liste ? missilesLuthor.liste.filter(M => !M.fini).length
     : et.type === 'antennes' && piratage ? piratage.antennes.filter(A => A.p.vie > 0).length : et.type === 'cloche' && cloche ? cloche.porteurs.filter(q => q.p.vie > 0 && !q.p.supprimer).length
     : et.type === 'mxyzptlk' && lutin ? MXYZPTLK.envers.length - lutin.k : 0;
-  const B = bombeBane, rev = combatBane?.phase === 'revanche';
+  // rev : la revanche contre Bane, celle de cette étape. (À l'image où Bane tombe, la mission suivante commence déjà, mais le combat ne finit
+  // qu'à l'image d'après : voir missions. Sans « combatBane.et === et », on cherchait le texte de la revanche dans l'étape suivante, qui n'en a
+  // pas, et le jeu se figeait)
+  const B = bombeBane, rev = combatBane?.phase === 'revanche' && combatBane.et === et;
   const texte = et.type === 'givre' && givre?.gel ? (givre.fond ? 'Le givre fond : vite, F pour rallumer tes réacteurs !' : "Ton armure gèle : ses réacteurs s'éteignent, tu tombes... attends que le givre fonde !")
     : et.type === 'sauver' && porte ? 'Descends le poser en bas, près des pompiers (point jaune) : pose-toi à côté d\'eux. Encore {n} à sauver'
     : et.type === 'repecher' && porte ? 'Ramène {ami} en haut de la falaise, sur la place du départ (point jaune), et pose-toi'
