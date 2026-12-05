@@ -698,7 +698,7 @@ Le jeu se joue en chapitres, un par héros :
 | 4 | Metropolis, en plein jour | **Clark Kent**, alias **Superman** | **Kara Danvers**, alias **Supergirl** |
 | 5 | New York, où le jour et la nuit tournent | **Peter Parker**, alias **Spiderman** | **Gwen Stacy**, alias **Spider-Gwen** |
 
-- Malibu a ses 12 missions d'Iron Man, avant celle de la DeLorean ; Gotham, ses 12 missions de Batman, contre le Pingouin, Double-Face, Bane et le Joker, avant celle du Sphinx et de la DeLorean ; Metropolis, ses 12 missions de Superman, contre Lex Luthor, Brainiac, le général Zod et Doomsday, avant celle de Mister Mxyzptlk et de la DeLorean ; New York, ses 4 premières missions de Spiderman, contre Crusher Hogan et le Vautour (les autres arrivent bientôt !), avant celle de la DeLorean.
+- Malibu a ses 12 missions d'Iron Man, avant celle de la DeLorean ; Gotham, ses 12 missions de Batman, contre le Pingouin, Double-Face, Bane et le Joker, avant celle du Sphinx et de la DeLorean ; Metropolis, ses 12 missions de Superman, contre Lex Luthor, Brainiac, le général Zod et Doomsday, avant celle de Mister Mxyzptlk et de la DeLorean ; New York, ses 4 premières missions de Spiderman, contre Crusher Hogan et les trafiquants du Vautour (les autres arrivent bientôt !), avant celle de la DeLorean.
 - Chaque chapitre a sa ville : Malibu, Gotham, Metropolis et New York.
 - Chaque chapitre commence par le logo de son héros (« CHAPITRE 2 »), qui s'en va à sa façon, et par des bulles d'aide qui t'apprennent ses pouvoirs.
 - Dans les chapitres 2 à 5, le code de triche de ton super-héros est toujours allumé (à Gotham, à Metropolis et à New York, quand tu es en costume), et ceux des autres super-héros ne marchent pas.

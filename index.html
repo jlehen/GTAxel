@@ -21756,8 +21756,9 @@ const enCostumeHeros = () => (chezWayne || chezClark || chezPeter) && !sansGadge
 const achete = c => !!(chezStark ? stark : chezWayne ? wayne : chezClark ? star : chezPeter ? avengers : {})[c];   // acheté au magasin du chapitre (stark, wayne, star, avengers)
 const armureIron = () => armureDe(J.ironman?.armure);   // la fiche de l'armure d'Iron Man qu'il porte (ARMURES_STARK)
 // H fera-t-il quelque chose ? Au chapitre de Batman ou de Superman, une fois le costume gagné : le mettre (même en l'air), ou l'enlever (posé
-// par terre) ; à pied, pas sur une remontée. Iron Man : son armure vient, ou il en sort (à pied, debout, par terre : en volant, H ne fait rien)
-const peutCostume = () => costumeCivil() && !sansCostume() && libreAPied() && (!tricheHeros().actif || (J.sol && !accroche() && !J.echelle && !J.superman));
+// par terre) ; à pied, pas sur une remontée ; Spiderman, pas dans la cage du catch (costumeInterdit). Iron Man : son armure vient, ou il en
+// sort (à pied, debout, par terre : en volant, H ne fait rien)
+const peutCostume = () => costumeCivil() && !sansCostume() && libreAPied() && !(chezPeter && costumeInterdit()) && (!tricheHeros().actif || (J.sol && !accroche() && !J.echelle && !J.superman));
 const peutArmure = () => !!J.ironman && !costumeCivil() && !J.ironman.anim && !J.ironman.tour && !sansArmure() && !sansReacteur() && surPlace();
 // sur un écran tactile : l'objectif, l'aide, la barre du boss... passent dans la colonne du haut, au milieu, qui les empile sur un téléphone
 // en largeur (et s'efface ailleurs : voir #colonne, dans le style)
@@ -25033,8 +25034,9 @@ function sauterMission(n) {
   }
   if (chezPeter) { // le costume fait maison : après la mission de la morsure (avant, ni costume, ni pouvoirs : il repasse en civil)
     finirSpiderman(null, null); restaurerEmpire(); etapeVue = null;   // (ce que faisait la mission quittée s'arrête ; l'étape recommence, même si c'était déjà elle)
+    const etaitMordu = parker.mordu;   // (mordu : ses pouvoirs en civil, pendant la mission de la morsure ; ils s'en vont aussi)
     parker.gagne = passee('morsure'); parker.mordu = false;
-    if (!parker.gagne && tricheHeros().actif) basculerTriche(tricheHeros(), false, false, false);
+    if ((etaitMordu || !parker.gagne) && tricheHeros().actif) basculerTriche(tricheHeros(), false, false, false);
     // le costume classique (mission: true) : seulement après la mission qui le donne (donne: 'Costume classique')
     COSTUMES_AVENGERS.forEach((C, k) => {
       if (!C.mission || !MISSIONS_CH.some(x => x.donne === C.nom)) return;
@@ -32987,12 +32989,14 @@ function poserAmi() {
   p.angle = Math.PI; p.secours = 'pose';
   bip(600, 1300, 0.3, 'sine', 0.12);
   if (E.sauves < AMIS_PETER.length) { annonce('', tr(p.amie ? '{nom} est sauvée ! Encore {n}' : '{nom} est sauvé ! Encore {n}', { nom: p.nomAmi, n: AMIS_PETER.length - E.sauves }), 2.5); return; }
-  // tous sauvés : la toile lâche, et la cabine vide tombe au fond de la gaine ; les portes se referment (personne ne tombe)
+  // tous sauvés : la toile lâche, et la cabine vide tombe au fond de la gaine ; les portes se referment, et la vitre cassée est remise
+  // (personne ne tombe dans la gaine vide, ni n'y entre)
   E.phase = 'chute'; E.t = 0; E.vCabine = 0;
   if (E.toile) { scene.remove(E.toile); E.toile = null; }
   for (const c of E.cables) scene.remove(c.m);
   E.cables = [];
   const P = empire.ascenseur.portes; P.m.visible = true; P.boite.h = P.boite.h0;
+  const W = empire.ascenseur.vitre; W.m.visible = true; W.boite.h = W.h0;
   annonce(tr('TOUS SAUVÉS !'), tr('Ta toile lâche, et la cabine vide tombe au fond de la gaine...'), 4);
   bruit(0.8, 900, 0.6);
 }
@@ -33000,6 +33004,12 @@ function poserAmi() {
 function restaurerEmpire() {
   const E = empireMission, A = empire?.ascenseur;
   if (!E || !A) return;
+  // (s'il est encore dans la gaine, sur le toit de la cabine ou plus bas : le plancher, qui remonte jusque sous la cabine, l'y enfermerait.
+  // Il sort d'abord sur la terrasse, devant les portes)
+  if (Math.abs(J.x - A.gaine.x) < 1.7 && Math.abs(J.z - A.gaine.z) < 1.7 && J.y > A.gaine.bas - 1 && J.y < E.hPlancher - 0.05) {
+    Object.assign(J, { balance: null, mur: null, lance: null, grappin: null, prise: null, plane: null, roule: null, serre: null, x: A.haut.x, z: A.haut.z, y: A.haut.y, vy: 0, sol: true, nage: false });
+    J.lacet = J.angleCorps = 0;   // (le dos à la gaine)
+  }
   remettreEmpire();
   A.cabine.position.set(A.gaine.x, A.haut.y, A.gaine.z); A.plancher.h = E.hPlancher;
   A.portes.m.visible = false; A.portes.boite.h = -Infinity;
