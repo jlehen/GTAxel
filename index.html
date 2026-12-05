@@ -3653,7 +3653,7 @@ const REGLAGES = {
   kryptoniteVol: 3,          // ...et il ne vole plus : en l'air, il redescend doucement, à tant de m/s (la kryptonite toute seule ne lui fait aucun mal)
   vitesseTonneau: 7.5,       // en volant (Superman, la Batmobile), Maj + Q ou D : un tonneau, il tourne sur lui-même. En radians par seconde (7.5 = un tour en 0,8 s)
   vitesseLooping: 3,         // en volant (Superman, la Batmobile), Maj + Espace (ou C) : un looping, en radians par seconde (3 = un looping en 2 s). Plus il vole vite, plus la boucle est grande. L'avion a ses nombres à lui, dans VOITURES
-  roulisVirage: 0.9,         // ce qui vole (avion, hélicoptère, Superman) penche dans ses virages : 0 = jamais, 0.9 = jusqu'à 36°, 1.5 = jusqu'à 60°
+  roulisVirage: 0.9,         // ce qui vole (avion, hélicoptère, Superman) penche dans ses virages : 0 = jamais, 0.9 = jusqu'à 36° (Superman et Iron Man : le double), 1.5 = jusqu'à 60°
   // les codes de triche BATMAN et SPIDERMAN (leurs armes sont dans ARMES, juste en dessous : jusqu'où s'accrochent le grappin et la toile, c'est leur « portee »)
   vitesseGrappin: 30,        // m/s : le grappin tire Batman jusqu'au toit à cette vitesse
   vitesseCape: 16,           // m/s : Batman plane, la cape déployée (Maj en l'air)...
@@ -19714,8 +19714,9 @@ function superman(dt) {
   if (joueurH.arme) joueurH.arme.visible = tir;   // il range son arme pour voler, sauf pour tirer
   // à l'horizontale, il est couché ; tout droit vers le haut, debout, le bras levé ; en descendant tout droit, debout, les pieds en bas
   animerHumain(joueurH, 0, dt, { superman: e, bascule, arme: tir && armeEnMain(), leve: bascule + J.tangage, pointe: 1, ironman: armureIronman(), plastron: posePlastron(), souleve: brasSouleve() });   // couché, il lève les bras pour viser devant lui (pas pour les yeux laser) ; il pointe son sceptre
-  // lancé, il penche dans ses virages (pas quand il tire : il vise). Il roule autour de la direction où il vole, même couché : d'où l'ordre 'YZX'
-  if (dt) f.roulis += ((tir || vise ? 0 : roulisVirage(diffAngle(angleAvant, J.angleCorps) / dt) * e) - f.roulis) * Math.min(1, dt * 3);
+  // lancé, il penche dans ses virages (pas quand il tire : il vise), deux fois plus tôt et deux fois plus fort que l'avion : de derrière, son corps
+  // est mince, on ne le verrait pas sinon (Iron Man aussi). Il roule autour de la direction où il vole, même couché : d'où l'ordre 'YZX'
+  if (dt) f.roulis += ((tir || vise ? 0 : roulisVirage(diffAngle(angleAvant, J.angleCorps) / dt * 2) * 2 * e) - f.roulis) * Math.min(1, dt * 3);
   joueurH.g.quaternion.setFromEuler(new THREE.Euler(bascule, J.angleCorps, f.roulis, 'YZX'));
   // le tonneau : il tourne autour de son corps, de la tête aux pieds (couché, c'est un tonneau ; debout, sur place, une pirouette)
   if (f.tonneau) joueurH.g.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), angleTonneau(f)));
