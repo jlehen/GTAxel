@@ -173,7 +173,7 @@ Elles changent selon ce que tu pilotes et le héros que tu es (**J**, **N**, **L
 | **H** | [Iron Man](#iron-man) | Appeler ton armure, ou en sortir |
 | **H** | [Gotham](#gotham-chapitre-3) | Mettre ton costume (tu deviens Batman, ou Batgirl), même en l'air, ou repasser en civil (les pieds par terre). Ton premier costume, tu le trouves à la 1re mission |
 | **H** | [Metropolis](#metropolis-chapitre-4) | Mettre ton costume (tu deviens Superman, ou Supergirl), même en l'air, ou repasser en civil (les pieds par terre). Ton premier costume, tu le trouves à la 1re mission, dans la Forteresse de Solitude. En civil, tu ne voles pas et tu n'as pas tes yeux laser |
-| **H** | [New York](#new-york-chapitre-5) | Mettre ton costume (tu deviens Spiderman, ou Spider-Gwen), n'importe où sauf en voiture, ou repasser en civil (les pieds par terre). En civil, ni toile, ni murs |
+| **H** | [New York](#new-york-chapitre-5) | Mettre ton costume (tu deviens Spiderman, ou Spider-Gwen), à pied (pas en voiture, ni dans le métro ou le téléphérique), ou repasser en civil (les pieds par terre). En civil, ni toile, ni murs |
 | **X** | [Iron Man](#iron-man) | Le laser des bras (si tu l'as acheté) |
 | **X** | [Gotham](#le-magasin-de-lucius-fox), en costume | Le gel explosif (si tu l'as acheté) : X, tu en projettes là où tu vises ; X encore, boum ! (ça, même en civil ou en voiture) |
 | **X** | [Metropolis](#le-magasin-de-star-labs), en costume | Le souffle glacé (si tu l'as acheté) : tout ce qui est devant toi gèle |
@@ -867,7 +867,7 @@ La ville de Spiderman : **Manhattan**, une longue île entre deux fleuves, ses g
 
 **À voir** :
 
-- **Times Square**, ses écrans géants (le Daily Bugle, Oscorp, Stark Industries, des pubs) et son estrade ;
+- **Times Square**, ses écrans géants (le Daily Bugle, Oscorp, Stark Industries, des pubs), son estrade, et le balcon au-dessus (on y monte par son escalier) ;
 - l'**Empire State Building**, la plus haute tour : un ascenseur, au fond du hall, monte jusqu'à la terrasse (à 159 m), et sa cabine attend en haut, dans sa cage de verre ;
 - la **tour Oscorp**, en verre vert sombre, son labo en bas, et la petite ruelle à côté ;
 - le **Daily Bugle**, le journal, et sa grande enseigne sur le toit ;
@@ -875,7 +875,7 @@ La ville de Spiderman : **Manhattan**, une longue île entre deux fleuves, ses g
 - le **Sanctuaire du Docteur Strange**, à Greenwich Village, sa fenêtre ronde, et ses **portails magiques** : entre dedans, à pied, et tu ressors à Central Park, à Coney Island, sur l'île de la statue de la Liberté ou dans le Queens (et un portail te ramène au Sanctuaire) ;
 - **Central Park**, son réservoir, ses allées et sa grande pelouse ;
 - la **cathédrale Saint-Patrick** et ses deux flèches (on monte au clocher, jusqu'aux cloches), la **banque** et ses colonnes, un **chantier** et sa grue, la **salle de catch** et sa cage ;
-- le **pont de Brooklyn** (ses tours de pierre à doubles arches : roule à droite, il y a une pile au milieu !) et le **pont de Queensboro** (en acier), qui passe sur **Roosevelt Island** ;
+- le **pont de Brooklyn** (ses tours de pierre à doubles arches : roule à droite, il y a une pile au milieu !) et le **pont de Queensboro** (en acier), qui passe au-dessus de **Roosevelt Island**, une île longue et étroite au milieu du fleuve, où l'on peut se promener ;
 - le **métro** : sous Manhattan, descends l'escalier d'une gare (Times Square, Union Square, Wall Street) jusqu'au quai ; dans le Queens, le **métro aérien** roule au-dessus de la rue, et sa voie s'arrête net au bout du viaduc ;
 - le **téléphérique** de Roosevelt Island : deux grosses cabines rouges qui se croisent au-dessus de l'East River ;
 - à Brooklyn, les quais, le **repaire du Vautour** et le **labo de Docteur Octopus**, et le **studio de Mysterio** : la DeLorean est cachée dans sa cour ;

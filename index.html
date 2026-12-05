@@ -4664,7 +4664,7 @@ let GANGS = [
 //  GRATTE_CIEL : les tours (pâtés T) sont tant de fois plus hautes qu'à Los Santos (sans : 1)
 //  METRO : les lignes de métro. Chacune : nom ; points : les carrefours [colonne, ligne] par où passe sa voie (comme MONORAIL) ; gares : où il
 //    s'arrête [nom, colonne, ligne] ; hauteur : sa voie, au-dessus de la rue (un viaduc d'acier) ; bout : de combien de mètres la voie dépasse
-//    la dernière gare, avant de s'arrêter net au bout du viaduc ; wagons, vitesse, arret : comme MONORAIL. Une ligne qui a « sous: true » passe
+//    la dernière gare, avant de s'arrêter net au bout du viaduc (au moins la moitié du train, et 1 m) ; wagons, vitesse, arret : comme MONORAIL. Une ligne qui a « sous: true » passe
 //    sous la ville : elle va tout droit du nord au sud, sous la colonne de ses gares (les pâtés ṁ), à « profondeur » mètres sous la rue ;
 //    gares : leurs noms, du nord au sud. Monte dedans avec E, sur le quai (en bas de l'escalier de la gare, ou en haut de l'ascenseur)
 //  TELEPHERIQUE : les deux grosses cabines qui font l'aller-retour entre les deux gares ŧ de la carte, au-dessus de l'eau. hauteur : le quai
@@ -5060,7 +5060,7 @@ const VILLES = {
     NOMS_LIEUX: [
       ['NEW YORK', 41, 6.3], ['Manhattan', 30.4, 36], ['Harlem', 36, 8.6], ['Central Park', 35, 12.4], ['Midtown', 39.5, 30.4], ['Greenwich Village', 34, 40.4],
       ['Downtown', 39.5, 42.4], ['Queens', 51.5, 17.4], ['Brooklyn', 52, 41.4], ['Coney Island', 52, 55.4], ['Hudson', 27.5, 27], ['East River', 41.3, 33],
-      ['New Jersey', 20, 24.5], ['Roosevelt Island', 43, 17.3], ['Baie de New York', 31, 57.5], ['Océan Atlantique', 62, 60], ['Pont de Brooklyn', 43.5, 43.3],
+      ['New Jersey', 20, 24.5], ['Roosevelt Island', 43, 20.3], ['Baie de New York', 31, 57.5], ['Océan Atlantique', 62, 60], ['Pont de Brooklyn', 43.5, 43.3],
       ['Pont de Queensboro', 42.6, 24.3],
     ],
     PALMIERS: null,   // (aucun palmier à New York)
@@ -5073,7 +5073,7 @@ const VILLES = {
     PONT_ACIER: { piles: [[41, 25], [43, 25], [45, 25]], hauteur: 26, ecart: 7 },
     METRO: [
       // la ligne aérienne : sur son viaduc d'acier, au-dessus d'une avenue du Queens, du bord de l'East River jusqu'au terminus, au bout du viaduc
-      { nom: 'Métro aérien', points: [[46, 28], [55, 28]], gares: [['Queensboro Plaza', 46.5, 28], ['39e Avenue', 50.5, 28], ['Astoria', 54.5, 28]], hauteur: 9, bout: 22, wagons: 4, vitesse: 15, arret: 8 },
+      { nom: 'Métro aérien', points: [[46, 28], [55, 28]], gares: [['Queensboro Plaza', 46.5, 28], ['39e Avenue', 50.5, 28], ['Astoria', 54.5, 28]], hauteur: 9, bout: 24, wagons: 4, vitesse: 15, arret: 8 },
       // la ligne souterraine : sous Manhattan, du nord au sud, sous la colonne de ses gares (les ṁ)
       { nom: 'Métro', sous: true, gares: ['Times Square', 'Union Square', 'Wall Street'], profondeur: 7, wagons: 4, vitesse: 16, arret: 8 },
     ],
@@ -6717,6 +6717,19 @@ for (let j = 0; j < NBZ; j++) for (let i = 0; i < NBX; i++) if (car(i, j) === '=
   const h = V8.map(([a, b]) => car(i + a, j + b)).map((c, k) => estRoute(c) || estPlat(c) ? null : alt[j + V8[k][1]][i + V8[k][0]]).filter(h => h !== null);
   alt[j][i] = h.length ? h.reduce((s, v) => s + v, 0) / h.length : 1.5;
 }
+// une île longue et étroite, comme Roosevelt Island à New York : une bande d'herbe (,), ou une route (=), avec de l'eau des deux côtés (à
+// l'ouest et à l'est, ou au nord et au sud). Le terrain est adouci (voir terrainNaturel) : l'eau des deux côtés tirait son milieu sous l'eau.
+// On la monte juste assez pour que son milieu soit à 2,5 m (avant les petites bosses) : elle sort de l'eau sur environ 65 m de large.
+// ILES : ses cases (une route qui la traverse y reste un pont : voir hauteurPoint)
+const ILES = new Set();
+for (let j = 0; j < NBZ; j++) for (let i = 0; i < NBX; i++) {
+  const c = car(i, j);
+  if (c !== ',' && c !== '=') continue;
+  const cotes = [[[i - 1, j], [i + 1, j]], [[i, j - 1], [i, j + 1]]].find(([a, b]) => surEau(...a) && surEau(...b));
+  if (!cotes) continue;
+  const autour = cotes.reduce((s, [a, b]) => s + (alt[b]?.[a] ?? -20), 0) / 6;   // (ce que les deux cases d'eau ajoutent à son milieu)
+  alt[j][i] = Math.max(alt[j][i], (2.5 - autour) * 1.5); ILES.add(i * 1000 + j);
+}
 // une ville (les pâtés qui se touchent) est toute à la même hauteur : celle du terrain le plus bas autour d'elle
 const baseCase = CARTE.map(l => [...l].map(() => 0));
 {
@@ -6996,7 +7009,12 @@ const grilleRoutes = new Map();   // case de rangement -> morceaux de route qui 
   const numBout = new Map();
   // (au-dessus de l'eau, un pont : 5 m au-dessus d'elle au moins, pour que les bateaux passent sous son tablier, épais de 1,2 m ; le canard du
   // Pingouin, haut de 3 m, aussi : avec 4,5 m, il ne lui restait que 8 cm, sous le pont de l'autoroute, à Gotham)
-  const hauteurPoint = (x, z) => { const h = terrainNaturel(x, z); return h < EAU + 0.5 ? { y: Math.max(h, EAU + 5), pont: true, min: EAU + 5 } : { y: h, pont: false, min: -Infinity }; };
+  // (sur une île étroite, entre deux ponts, la route reste un pont : 4 m au-dessus de l'île, au moins ; on passe dessous à pied)
+  const hauteurPoint = (x, z) => {
+    const h = terrainNaturel(x, z);
+    if (ILES.has(Math.floor((x - R / 2) / PAS) * 1000 + Math.floor((z - R / 2) / PAS))) { const m = Math.max(h + 4, EAU + 5); return { y: m, pont: true, min: m }; }
+    return h < EAU + 0.5 ? { y: Math.max(h, EAU + 5), pont: true, min: EAU + 5 } : { y: h, pont: false, min: -Infinity };
+  };
   const numero = s => {
     if (s[0] === 'c') return +s.slice(1);
     if (!numBout.has(s)) { const p = pos(s); numBout.set(s, nouveauNoeud(p.x, p.z, hauteurPoint(p.x, p.z).y)); }
@@ -9822,19 +9840,27 @@ function construireTimesSquare(X, Z, rnd) {
     const c = { x: X(x) - Math.sin(a) * 0.1, z: Z(z) - Math.cos(a) * 0.1 };   // (le cadre noir, juste derrière)
     geoBloc('noirMeuble', new THREE.BoxGeometry(l + 0.6, h + 0.6, 0.12).rotateY(a).translate(c.x, y, c.z));
   }
-  // l'estrade du festival, au nord de la place, et le balcon, au-dessus, contre l'immeuble des écrans (on y monte par l'escalier de côté)
+  // l'estrade du festival, au nord de la place, et le balcon, au-dessus, contre l'immeuble des écrans (on y monte à pied par son escalier, à l'est)
   boite('bois', X(16), 0.2, Z(25), 18, 1.4, 8, true);
   for (let k = 0; k < 4; k++) boite('bois', X(26.4 + k * 0.6), 0.2, Z(25), 0.6, 0.35 * (4 - k), 3, true);   // ses marches, à l'est
   for (const x of [8, 24]) boite('metal', X(x), 1.6, Z(28.6), 0.3, 6, 0.3, true);   // les poteaux des projecteurs
   boite('lampe', X(8), 7.4, Z(28.6), 1, 0.6, 0.6); boite('lampe', X(24), 7.4, Z(28.6), 1, 0.6, 0.6);
   const yb = 9;
-  boite('beton', X(16), yb, Z(21.6), 16, 0.4, 3.2, true);                              // le balcon
-  for (const [x, z, l, p] of [[16, 23.1, 16, 0.08], [8.05, 21.6, 0.08, 3.2], [23.95, 21.6, 0.08, 3.2]]) boite('rambarde', X(x), yb + 0.4, Z(z), l, 1.1, p, true);
+  boite('trottoir', X(16), yb, Z(21.6), 16, 0.4, 3.2, true);                           // le balcon
+  for (const [x, z, l, p] of [[16, 23.1, 16, 0.08], [8.05, 21.6, 0.08, 3.2], [23.95, 22.4, 0.08, 1.6]]) boite('rambarde', X(x), yb + 0.4, Z(z), l, 1.1, p, true);
   for (const x of [9, 23]) boite('metal', X(x), yb - 1.6, Z(22.9), 0.2, 1.6, 0.2);   // ses consoles
+  // son escalier : contre les façades, du bout est du balcon jusqu'à la place, en 20 marches de 46 cm (12 m de long). En bas, des marches
+  // pleines ; plus haut, des marches d'acier, sans rien dessous (on passe sous l'escalier pour entrer dans la ruelle, entre les deux immeubles)
+  const nm = 20, dm = (yb + 0.4 - 0.2) / nm;
+  for (let k = 0; k < nm; k++) {
+    const x = 24.3 + k * 0.6, haut = 0.2 + dm * (nm - k), plein = haut < 2.6;
+    boite(plein ? 'trottoir' : 'metal', X(x), plein ? 0.2 : haut - 0.15, Z(20.8), 0.6, plein ? haut - 0.2 : 0.15, 1.6, true);
+    boite('rambarde', X(x), haut, Z(21.56), 0.6, 1.1, 0.08, true);
+  }
   // les grandes marches rouges, au sud (on s'y assoit pour regarder les écrans)
   for (let k = 0; k < 6; k++) boite('rouge', X(30), 0.2, Z(54 - k * 1.2), 16, 0.4 * (k + 1), 1.2, true);
   for (const [a, b] of [[8, 50], [24, 44], [36, 50]]) arbre(X(a), Z(b), 0.9);
-  timesSquare = { x: X(30), z: Z(36), y: Y0 + 0.2, estrade: { x: X(16), z: Z(25), y: Y0 + 1.6 }, balcon: { x: X(16), z: Z(21.6), y: Y0 + yb + 0.4, l: 16, p: 3.2 } };
+  timesSquare = { x: X(30), z: Z(36), y: Y0 + 0.2, estrade: { x: X(16), z: Z(25), y: Y0 + 1.6 }, balcon: { x: X(16), z: Z(21.6), y: Y0 + yb + 0.4, l: 16, p: 3.2 }, escalier: { x: X(24.3 + (nm - 0.5) * 0.6 + 1), z: Z(20.8), y: Y0 + 0.2 } };
   Object.assign(lieux['ť'].find(q => q.x === X(30) && q.z === Z(30)), { z: Z(38) });   // le lieu des missions : au milieu de la place
 }
 // L'Empire State Building (É) : la plus haute tour de la ville, art déco. En bas, son socle de 5 étages et le grand hall (on y entre) ;
@@ -9864,8 +9890,9 @@ function construireEmpire(X, Z, rnd) {
   // la terrasse d'observation, sur le toit du deuxième gradin, tout autour du troisième : son garde-fou (une grille), qui s'ouvre devant
   // l'ascenseur, au nord
   const [lt, pt] = gradins[1];
-  // (un muret de 50 cm d'épaisseur, un peu en retrait du bord : Spiderman, qui arrive sur la corniche en grimpant, l'escalade aussi)
-  for (const [x, z, l, p] of [[0, pt / 2 - 0.35, lt - 0.7, 0.5], [-lt / 2 + 0.35, 0, 0.5, pt - 0.7], [lt / 2 - 0.35, 0, 0.5, pt - 0.7], [-(lt + 3.2) / 4, -pt / 2 + 0.35, (lt - 3.2) / 2 - 0.7, 0.5], [(lt + 3.2) / 4, -pt / 2 + 0.35, (lt - 3.2) / 2 - 0.7, 0.5]])
+  // (un muret de 50 cm d'épaisseur, un peu en retrait du bord : Spiderman, qui arrive sur la corniche en grimpant, l'escalade aussi. Devant
+  // l'ascenseur, il s'ouvre juste de la largeur de la gaine, et touche ses côtés : personne ne passe entre les deux pour tomber de la corniche)
+  for (const [x, z, l, p] of [[0, pt / 2 - 0.35, lt - 0.7, 0.5], [-lt / 2 + 0.35, 0, 0.5, pt - 0.7], [lt / 2 - 0.35, 0, 0.5, pt - 0.7], [-(lt + 2.8) / 4, -pt / 2 + 0.35, (lt - 2.8) / 2 - 0.7, 0.5], [(lt + 2.8) / 4, -pt / 2 + 0.35, (lt - 2.8) / 2 - 0.7, 0.5]])
     boite('pierre', X(30 + x), yt, Z(30 + z), l, 1.3, p, true);
   [[11, 0], [8, 4], [5.5, 8]].forEach(([l, dy]) => boite('lampeNuit', X(30), y + dy, Z(30), l, 4, l * 0.8, true));   // la couronne, en marches, qui s'allume la nuit
   const ym = y + 12;
@@ -9881,13 +9908,18 @@ function construireEmpire(X, Z, rnd) {
   boite('metal', xg, yHaut, zg, 3.4, 0.4, 3.4);
   for (const s of [-1, 1]) ajouterCollision(xg + s * 1.6 - 0.15, zg - 1.6, xg + s * 1.6 + 0.15, zg + 1.6, Y0 + yHaut, Y0 + y1);
   ajouterCollision(xg - 1.6, zg - 1.75, xg + 1.6, zg - 1.45, Y0 + yHaut, Y0 + y1);
+  // le plancher de la cabine : une boîte qui remplit la gaine, de son pied jusque sous la cabine. Depuis la terrasse, on entre dans la cabine
+  // sans pouvoir tomber dans la gaine (136 m plus bas). Si une mission fait descendre la cabine, elle descend aussi ce plancher
+  // (empire.ascenseur.plancher : sa hauteur h, et son pied y0, restent sous la cabine)
+  const plancher = ajouterCollision(xg - 1.6, zg - 1.6, xg + 1.6, zg + 1.6, Y0 + yt + 0.2, Y0 + y1);
+  ajouterCollision(xg - 1.7, zg - 1.7, xg + 1.7, zg + 1.7, Y0 + yHaut + 0.4, Y0 + yHaut);   // (le toit de la gaine : Spiderman, qui grimpe à sa vitre, de dedans, ne passe pas par-dessus)
   const cabine = new THREE.Mesh(mergeGeometries([new THREE.BoxGeometry(2.6, 0.2, 2.6).translate(0, 0.1, 0), new THREE.BoxGeometry(2.6, 0.2, 2.6).translate(0, 2.7, 0),
     ...COINS.map(([a, c]) => new THREE.BoxGeometry(0.15, 2.6, 0.15).translate(a * 1.22, 1.4, c * 1.22))]), MAT.metal);
   cabine.position.set(xg, Y0 + yt, zg); cabine.castShadow = true; scene.add(cabine);
   const haut = { x: X(30), z: Z(30 - gradins[1][1] / 2 + 2), y: Y0 + yt };   // (sur la terrasse, juste devant la gaine)
   ascenseurs.push({ bas: b.point(0, 0, -b.iw + 1.2), haut });
   empire = { x: X(30), z: Z(30), y: Y0 + 0.2, hall: b, porte: b.point(0, 0, b.iw - 1), terrasse: { x: X(30), z: Z(30 + gradins[1][1] / 2 - 2), y: Y0 + yt }, toit: { x: X(30), z: Z(30), y: Y0 + ym + 26 },
-    ascenseur: { bas: b.point(0, 0, -b.iw + 1.2), haut, gaine: { x: xg, z: zg, bas: Y0 + y1, haut: Y0 + yHaut }, cabine } };
+    ascenseur: { bas: b.point(0, 0, -b.iw + 1.2), haut, gaine: { x: xg, z: zg, bas: Y0 + y1, haut: Y0 + yHaut }, cabine, plancher } };
   Object.assign(lieux['É'].find(q => q.x === X(30) && q.z === Z(30)), { z: Z(55) });   // le lieu des missions : sur le trottoir, devant la porte
 }
 // La tour Oscorp (ô), celle de Norman Osborn : du verre vert sombre, OSCORP en lettres vertes en haut, sur les quatre côtés. En bas, le labo
@@ -11190,8 +11222,9 @@ function ligneAerienne(M, style = 'monorail') {
   const sol = baseNoeud(Math.round(M.points[0][0]), Math.round(M.points[0][1])), haut = M.hauteur || 11, y = sol + haut;
   let long = long0, en = en0;
   const gares = garesDe(M.gares || [], en0, long0);
-  if (metro && gares.length) { // le métro : sa voie s'arrête « bout » mètres après sa dernière gare (et 22 m avant la première)
-    const fin = Math.min(long0, gares.at(-1).s + (M.bout ?? 22));
+  if (metro && gares.length) { // le métro : sa voie s'arrête « bout » mètres après sa dernière gare (et 22 m avant la première) ; jamais avant
+    // le bout du train arrêté à la gare (la moitié de sa longueur, et 1 m)
+    const fin = Math.min(long0, gares.at(-1).s + Math.max(M.bout ?? 22, Math.max(1, Math.round(M.wagons || 4)) * 11.4 / 2 + 1));
     long = fin; en = s => en0(Math.min(s, fin));
   }
   if (!metro) { // le monorail : la poutre, des morceaux de béton de 20 m au plus (chacun est rangé avec le morceau du pays où il est, et dessiné avec lui)
@@ -11274,29 +11307,38 @@ function ligneSouterraine(M) {
   }
   for (const e of E) { const zs = e.z1 - 21; rects.push([xc + 3.2, zs - 23, xc + 7.8, zs + 23, yq, toit]); e.zq = zs; }   // les quais : au nord du bas de l'escalier (il y arrive par le bout sud du quai)
   rects.push([xc - 3.2, z1, xc + 3.2, z2, y - 0.7, toit]);                                                                              // le tunnel
-  const S = souterrain('Métro', rects, { roche: false, plat: true, sec: true, paroi: 'carrelage', berge: 'beton2', sol: 'beton2', fond: 'noirMeuble', plafond: 'beton2', trous, noir: 0.55, haut: toit,
+  const tunnel = souterrain('Métro', rects, { roche: false, plat: true, sec: true, paroi: 'carrelage', berge: 'beton2', sol: 'beton2', fond: 'noirMeuble', plafond: 'beton2', trous, noir: 0.55, haut: toit,
     ouvert: (x, z) => trous.some(t => x > t[0] - 0.3 && x < t[2] + 0.3 && z > t[1] - 0.3 && z < t[3] + 0.3) });   // (pas de paroi au bas de l'escalier)
-  construireSouterrain(S);
-  const avant = aPart; aPart = S;   // (le reste du métro : dans son groupe, dessiné seulement de près)
+  construireSouterrain(tunnel);
+  // l'escalier de chaque gare : les marches, et les deux murs de l'escalier (jusqu'à la place), du béton des trottoirs. Ils sont dans la ville,
+  // pas dans le groupe du métro : vu d'en haut ou de loin (le métro n'est alors pas dessiné), l'escalier n'est pas un trou blanc dans la
+  // place. (La matière des trottoirs : dessiner l'escalier ne coûte pas un objet de plus à la carte graphique.) Au bout du bas de l'escalier,
+  // le bouchon noir (tunnel.bouchon, de son pied jusqu'à la place) ferme le passage vers le quai, quand on ne dessine pas le métro
+  const bouchons = [];
   for (const e of E) {
-    // les marches, et les deux murs de l'escalier (jusqu'à la place) ; en bas, le mur au-dessus de son départ, jusqu'à la place
-    for (let k = 0; k < e.marches.n; k++) { const h = (k + 1) * e.marches.dh; ajouterGeo('beton2', formeBoite('beton2', (e.x1 + e.x2) / 2, yq + h / 2, e.z1 + (k + 0.5) * e.marches.L, e.x2 - e.x1, h, e.marches.L)); }
-    for (const x of [e.x1 - 0.1, e.x2 + 0.1]) { ajouterGeo('carrelage', formeBoite('carrelage', x, (yq + e.y) / 2, (e.z1 + e.z2) / 2, 0.2, e.y - yq, e.z2 - e.z1)); ajouterCollision(x - 0.1, e.z1, x + 0.1, e.z2, e.y + 1.1, yq); }
+    for (let k = 0; k < e.marches.n; k++) { const h = (k + 1) * e.marches.dh; ajouterGeo('trottoir', formeBoite('trottoir', (e.x1 + e.x2) / 2, yq + h / 2, e.z1 + (k + 0.5) * e.marches.L, e.x2 - e.x1, h, e.marches.L)); }
+    for (const x of [e.x1 - 0.1, e.x2 + 0.1]) { ajouterGeo('trottoir', formeBoite('trottoir', x, (yq + e.y) / 2, (e.z1 + e.z2) / 2, 0.2, e.y - yq, e.z2 - e.z1)); ajouterCollision(x - 0.1, e.z1, x + 0.1, e.z2, e.y + 1.1, yq); }
+    bouchons.push(new THREE.PlaneGeometry(e.x2 - e.x1 + 0.4, e.y - yq + 0.1).translate((e.x1 + e.x2) / 2, (yq + e.y) / 2, e.z1 - 0.15));
+  }
+  tunnel.bouchon = new THREE.Mesh(mergeGeometries(bouchons), new THREE.MeshBasicMaterial({ color: '#000' })); scene.add(tunnel.bouchon);
+  const avant = aPart; aPart = tunnel;   // (le reste du métro : dans son groupe, dessiné seulement de près)
+  for (const e of E) {
+    // en bas, le mur au-dessus du départ de l'escalier, jusqu'à la place (de près ; de loin, le bouchon le remplace)
     ajouterGeo('carrelage', formeBoite('carrelage', (e.x1 + e.x2) / 2, (toit + e.y) / 2, e.z1 - 0.1, e.x2 - e.x1 + 0.4, e.y - toit, 0.2));
     // le quai : le bord jaune, les lampes du plafond, des bancs, le nom de la gare sur le mur
     ajouterGeo('jaune', formeBoite('jaune', xc + 3.5, yq + 0.01, e.zq, 0.6, 0.02, 46));
-    for (let w = -20; w <= 20; w += 8) { ajouterGeo('lampe', formeBoite('lampe', xc + 5.5, toit - 0.1, e.zq + w, 0.6, 0.08, 1.4)); S.lampes.push({ x: xc + 5.5, y: toit - 0.6, z: e.zq + w, dedans: true, force: 40, portee: 14 }); }
+    for (let w = -20; w <= 20; w += 8) { ajouterGeo('lampe', formeBoite('lampe', xc + 5.5, toit - 0.1, e.zq + w, 0.6, 0.08, 1.4)); tunnel.lampes.push({ x: xc + 5.5, y: toit - 0.6, z: e.zq + w, dedans: true, force: 40, portee: 14 }); }
     for (const w of [-18, 12]) { ajouterGeo('bois', formeBoite('bois', xc + 7.2, yq + 0.25, e.zq + w, 0.6, 0.5, 2.4)); ajouterCollision(xc + 6.9, e.zq + w - 1.2, xc + 7.5, e.zq + w + 1.2, yq + 0.5, yq); }
     e.panneau = { x: xc + 7.78, y: yq + 2.6, z: e.zq - 18 };
   }
-  for (let z = z1 + 10; z < z2; z += 25) { ajouterGeo('lampe', formeBoite('lampe', xc, toit - 0.1, z, 0.4, 0.08, 1)); S.lampes.push({ x: xc, y: toit - 0.6, z, dedans: true, force: 20, portee: 16 }); }   // (les lampes du tunnel)
+  for (let z = z1 + 10; z < z2; z += 25) { ajouterGeo('lampe', formeBoite('lampe', xc, toit - 0.1, z, 0.4, 0.08, 1)); tunnel.lampes.push({ x: xc, y: toit - 0.6, z, dedans: true, force: 20, portee: 16 }); }   // (les lampes du tunnel)
   aPart = avant;
   // les gares : sur la voie, au milieu de chaque quai ; leur nom (M.gares, du nord au sud)
   const { long, en } = cheminDe([{ x: xc, z: z1 + 2 }, { x: xc, z: z2 - 2 }]);
   const gares = E.map((e, k) => ({ nom: M.gares?.[k] || 'Gare ' + (k + 1), s: e.zq - (z1 + 2), x: xc, z: e.zq, dx: 0, dz: 1, cote: { x: 1, z: 0 }, entree: { x: e.x, z: e.z, y: e.y } }));
   const wagons = train(formesWagon('wagonMetro', 'bleu'), Math.max(1, Math.round(M.wagons || 4)), 'wagonMetro');
   return { style: 'souterrain', nom: M.nom || 'Métro', titre: 'MÉTRO', y, sol: yq, long, en, gares, wagons, s: gares[0].s, v: 0, sens: 1, cible: 0, attente: M.arret ?? 8, vitesse: M.vitesse || 14,
-    arret: M.arret ?? 8, longWagon: 11.4, quai: [1, 7.8, 23], descente: 4.5, S };
+    arret: M.arret ?? 8, longWagon: 11.4, quai: [1, 7.8, 23], descente: 4.5, tunnel };
 }
 // Le téléphérique de Roosevelt Island (TELEPHERIQUE) : entre les deux gares ŧ de la carte (voir construireGareTelepherique), deux paires de câbles,
 // et deux grosses cabines rouges suspendues, une sur chaque paire : quand l'une part de Manhattan, l'autre part de l'île, et elles se croisent
@@ -11358,7 +11400,7 @@ function majLigne(T, dt) {
     } else T.s += T.sens * T.v * dt;
   }
   // on ne dessine le train que de près ; le métro souterrain, seulement quand la caméra est dans son tunnel (ou B.J. dans le train)
-  const n = T.wagons.length, p0 = T.en(T.s), sous = !T.S || J.monorail?.t === T || souterrainEn(camera.position.x, camera.position.z, camera.position.y)?.zone === T.S;
+  const n = T.wagons.length, p0 = T.en(T.s), sous = !T.tunnel || J.monorail?.t === T || souterrainEn(camera.position.x, camera.position.z, camera.position.y)?.zone === T.tunnel;
   const voir = sous && Math.hypot(p0.x - camera.position.x, p0.z - camera.position.z) < vueDetails() + n * T.longWagon;
   T.wagons.forEach((w, k) => {
     w.visible = voir;
@@ -12267,6 +12309,7 @@ if (PORTAILS && sanctuaire) {
   PORTAILS.forEach(([nom, col, lig, angle], k) => {
     const a = (k + 0.5) / n * 2 * Math.PI - Math.PI / 2, r = 5.6;   // (dans le hall : en cercle, tournés vers le milieu ; aucun devant la porte, au sud)
     const dedans = portail('Sanctuaire du Docteur Strange', c.x + Math.cos(a) * r, c.y, c.z + Math.sin(a) * r, -Math.cos(a), -Math.sin(a));
+    dedans.hall = true;
     const x = col * PAS + R + S / 2, z = lig * PAS + R + S / 2, A = angle * Math.PI / 180;
     const dehors = portail(nom, x, hauteurSol(x, z, 200), z, Math.sin(A), Math.cos(A));
     dedans.vers = dehors; dehors.vers = dedans;
@@ -12280,7 +12323,8 @@ function majPortails(dt) {
   portailAttente = Math.max(0, portailAttente - dt);
   const aPied = libreAPied() && !J.superman && !J.mort;
   for (const p of portails) {
-    const loin = Math.hypot(p.x - camera.position.x, p.z - camera.position.z) > 160;
+    // (ceux du hall du Sanctuaire, ses murs les cachent : seulement de près, à moins de 30 m et pas au-dessus du toit ; les autres, à moins de 160 m)
+    const d2 = Math.hypot(p.x - camera.position.x, p.z - camera.position.z), loin = p.hall ? d2 > 30 || camera.position.y > p.y + 20 : d2 > 160;
     p.g.visible = !loin;
     if (!loin) { p.anneaux[0].rotation.z += dt * 1.6; p.anneaux[1].rotation.z -= dt * 2.3; }
     const dx = J.x - p.x, dz = J.z - p.z, d = dx * p.nx + dz * p.nz, cote = dx * p.nz - dz * p.nx, h = J.y - p.y;
@@ -12292,7 +12336,10 @@ function majPortails(dt) {
 function passerPortail(p) {
   const V = p.vers, x = V.x + V.nx * 1.5, z = V.z + V.nz * 1.5;
   Object.assign(J, { x, z, y: hauteurSol(x, z, V.y + 1), vy: 0, lance: null, mur: null, balance: null, grappin: null, plane: null, danse: 0 });
-  J.lacet = J.lacetCam = J.angleCorps = Math.atan2(V.nx, V.nz);
+  // il regarde droit devant le portail ; dans le hall du Sanctuaire, vers sa porte (devant le portail, c'est le milieu du cercle, et le portail
+  // d'en face : en marchant tout droit, il repartait aussitôt ailleurs)
+  const P = V.hall && sanctuaire.porte;
+  J.lacet = J.lacetCam = J.angleCorps = P ? Math.atan2(P.x - x, P.z - z) : Math.atan2(V.nx, V.nz);
   for (const q of portails) q.avant = null;
   portailAttente = 0.8; dernierJ = null;   // (il n'est pas venu en courant : voir peupler)
   annonce(tr('VLOUF !'), tr(V.nom), 1.8);
@@ -17653,11 +17700,12 @@ function majCocon(dt) {
   }
   // le salto en arrière : il tourne autour de ses hanches, pendant son saut
   const salto = c.saut && !J.mur && !J.voiture && c.t < 0.75 ? -2 * Math.PI * (1 - (1 - c.t / 0.75) ** 2) : 0, hanches = 0.95;
+  // (le corps d'un humain tourne d'abord sur lui-même, puis il bascule : rotation.order 'YXZ', voir creerHumain. On n'y touche pas)
   if (salto) {
-    joueurH.g.rotation.order = 'YXZ'; joueurH.g.rotation.set(salto, J.angleCorps, 0);
+    joueurH.g.rotation.set(salto, J.angleCorps, 0);
     joueurH.g.position.set(J.x - Math.sin(J.angleCorps) * hanches * Math.sin(salto), J.y + hanches * (1 - Math.cos(salto)), J.z - Math.cos(J.angleCorps) * hanches * Math.sin(salto));
-  } else if (joueurH.g.rotation.order === 'YXZ') { joueurH.g.rotation.order = 'XYZ'; joueurH.g.rotation.x = 0; }
-  if (c.t > 0.8) { if (!c.fait) scene.remove(c.mesh); cocon = null; joueurH.g.rotation.order = 'XYZ'; joueurH.g.rotation.x = 0; }
+  } else if (c.saut && !c.fini) { c.fini = true; joueurH.g.rotation.x = 0; }   // (le salto fini : il se redresse)
+  if (c.t > 0.8) { if (!c.fait) scene.remove(c.mesh); cocon = null; if (c.saut) joueurH.g.rotation.x = 0; }
 }
 // Superman (ou Supergirl) qui met son costume, ou qui le quitte : il tourne si vite sur lui-même qu'on ne voit plus qu'un tourbillon de
 // traits bleus, rouges et jaunes, qui montent en tournant autour de lui, dans un grand souffle (ils bougent comme les chauves-souris de
@@ -31476,7 +31524,7 @@ function majOmbresPersonnages() {
       if (s.rond) s.pente = 0;
     }
     const haut = o.y - s.sol;
-    if (haut > 1.5 || s.sol < EAU) continue;   // loin au-dessus du sol (il saute, il vole), ou dans l'eau
+    if (haut > 1.5 || (s.sol < EAU && !auSecSousTerre(o))) continue;   // loin au-dessus du sol (il saute, il vole), ou dans l'eau (pas dans le métro de New York, sous le niveau de la mer, mais au sec)
     // (la tache est un carré de 1 m couché par terre : on l'étire de large × l, on la tourne vers l'ombre, on la penche comme la pente, et on
     // la pose sous lui, 10 cm au-dessus du sol)
     const l = s.rond ? large : long, c = (l - large) / 2;
