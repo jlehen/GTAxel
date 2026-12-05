@@ -18482,8 +18482,9 @@ function decoller() {
   if (armureGelee() && armureIronman()) { annonce('', tr('Ton armure est gelée : attends que le givre fonde !'), 1.5); bip(300, 200, 0.1, 'square', 0.1); return; }   // (mission « Le premier vol »)
   if (enSecours()) { pasDeBatterie(); return; }   // (batterie vide : ses réacteurs n'ont plus la force de le soulever)
   // sa vitesse (la montée est dans J.vy) : il s'élance d'abord vers le ciel. crans : combien de fois on a tapé Maj en volant ; roulis : il penche dans ses virages ;
-  // bascule : debout (0) ou couché ; tonneau, sensTonneau : le tonneau en cours (voir figuresVol, qui y ajoute « looping », le looping en cours)
-  J.superman = { vx: 0, vz: 0, crans: 0, roulis: 0, bascule: 0, tonneau: 0, sensTonneau: 0 }; J.vy = 8;
+  // bascule : debout (0), couché (π/2) ou la tête en bas (π) ; redresse : il se redresse avant de se poser (voir superman) ; tonneau, sensTonneau : le tonneau en cours
+  // (voir figuresVol, qui y ajoute « looping », le looping en cours)
+  J.superman = { vx: 0, vz: 0, crans: 0, roulis: 0, bascule: 0, redresse: 0, tonneau: 0, sensTonneau: 0 }; J.vy = 8;
   J.sol = J.nage = J.saute = J.accroupi = false; J.roule = J.echelle = J.grappin = J.balance = J.mur = J.plane = J.lance = null; J.danse = J.genou = J.atterri = 0;
   annonce('', tr(!armureIronman() ? (supergirl() ? 'Supergirl !' : 'Superman !') : rescue() ? 'Rescue !' : 'Iron Man !'), 2);   // (dans l'armure d'Iron Man : la touche F)
 }
@@ -19280,7 +19281,7 @@ function reapparaitre() {
     : auSoleil || pres || hopitaux.reduce((m, q) => dist(q, J) < dist(m, J) ? q : m);
   const sous = cave || dansEgout || revanche;
   J.x = h.x; J.z = h.z; J.y = auSoleil || piedLex ? h.y : sous ? hauteurSol(J.x, J.z, h.y + 1) : hauteurSol(J.x, J.z); J.vy = 0; J.lacet = cellule || sous || parvis || piedLex || sousVaisseau || auSoleil || pres ? h.angle : 0; J.accroupi = false; J.nage = false; J.roule = null; J.genou = J.atterri = J.energie = 0;
-  if (piedLex) { J.superman = { vx: 0, vz: 0, crans: 0, roulis: 0, bascule: 0, tonneau: 0, sensTonneau: 0 }; J.sol = false; }   // (il vole déjà : il n'a plus qu'à redescendre sur le toit)
+  if (piedLex) { J.superman = { vx: 0, vz: 0, crans: 0, roulis: 0, bascule: 0, redresse: 0, tonneau: 0, sensTonneau: 0 }; J.sol = false; }   // (il vole déjà : il n'a plus qu'à redescendre sur le toit)
   if (cellule && (!markI || markI.supprimer || dist(markI, grotte.poste) > 1)) { if (markI && !markI.supprimer) markI.supprimer = true; poserMarkI(); }
   etoiles = 0;
   for (const p of personnes) { p.alerte = false; if (p.renfort) p.supprimer = true; }
@@ -19786,7 +19787,13 @@ function superman(dt) {
   else if (tir || vise) J.angleCorps = lerpAngle(J.angleCorps, J.lacet, 15 * dt);
   else if (vh > 1) J.angleCorps = lerpAngle(J.angleCorps, Math.atan2(f.vx, f.vz), 8 * dt);
   const devant = f.vx * Math.sin(J.angleCorps) + f.vz * Math.cos(J.angleCorps);   // sa vitesse vers l'avant (négative s'il recule en tirant)
-  if (!L) f.bascule = e * Math.atan2(devant, Math.max(J.vy, 0)) * (souleve ? 0.25 : 1);   // (avec une voiture au-dessus de la tête : presque debout)
+  // il se couche dans le sens où il va : debout en montant tout droit, couché à l'horizontale, la tête en bas en piqué (tout droit vers le bas :
+  // la tête la première, le poing vers le sol). Affaibli (la kryptonite) ou la batterie vide, il ne pique pas : il se laisse redescendre.
+  // Juste avant de toucher le sol (à moins d'une demi-seconde, à la vitesse où il descend), il se redresse pour se poser sur ses pieds (redresse : de 0 à 1)
+  const pique = !enSecours() && !affaibli(), presDuSol = !L && J.vy < 0 && J.y - sol < -J.vy * 0.5;
+  f.redresse += ((presDuSol ? 1 : 0) - f.redresse) * Math.min(1, 8 * dt);
+  // (devant || 0 : tout droit vers le bas, il bascule en avant ; « -0 », un zéro négatif, le ferait basculer en arrière)
+  if (!L) f.bascule = e * Math.atan2(devant || 0, pique ? J.vy : Math.max(J.vy, 0)) * (souleve ? 0.25 : 1) * (1 - f.redresse);   // (avec une voiture au-dessus de la tête : presque debout)
   const bascule = f.bascule - (L ? L.sens * L.a : 0);   // en looping, il bascule en arrière (ou en avant) d'un tour entier, depuis la pose qu'il avait
   J.vitesse = Math.hypot(vh, J.vy);   // vite, il est plus dur à toucher
   joueurH.g.rotation.y = J.angleCorps;
@@ -28147,10 +28154,10 @@ function creerKryptonien(t, zod) {
 }
 CORPS.zod = t => creerKryptonien(t, true); CORPS.faora = t => creerKryptonien(t, false);
 if (chezClark) { const n = noeud(45, 30); POINTS.duelZod = { x: n.x, y: baseNoeud(45, 30) + 70, z: n.z, rayon: 30, haut: 40, sorties: [{ x: n.x, z: n.z, y: baseNoeud(45, 30) + 70 }] }; }   // (au-dessus du carrefour, entre les tours de New Troy)
-// sa pose en volant, comme Superman : couché quand il file, debout quand il monte ou qu'il attend
+// sa pose en volant, comme Superman : couché quand il file, debout quand il monte ou qu'il attend, la tête en bas quand il pique
 function poseVolante(h, p, dt, vx, vy, vz, o = {}) {
   const vh = Math.hypot(vx, vz), e = Math.min(1, Math.hypot(vh, vy) / 8), devant = vx * Math.sin(p.angle) + vz * Math.cos(p.angle);
-  const bascule = e * Math.atan2(devant, Math.max(vy, 0) + 0.01);
+  const bascule = e * Math.atan2(devant || 0, vy + 0.01);   // (la tête en bas quand il pique, comme Superman)
   animerHumain(h, 0, dt, { superman: e, bascule, ...o });
   h.g.quaternion.setFromEuler(new THREE.Euler(bascule, p.angle, 0, 'YZX'));
   poserCorps(h, p.x, p.y + 0.95 * h.g.scale.y, p.z, 0.95);
