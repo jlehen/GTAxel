@@ -4191,10 +4191,10 @@ const ENNEMIS = {
   // Lex Luthor, dans son armure de guerre verte et violette (ARMURE_LUTHOR), sur le toit de LexCorp : degats (un coup de poing), degatsRayon (un
   // rayon de ses mains), degatsRoquette (un missile de ses épaules), vol (sa vitesse en volant), taille (combien de fois plus grand que toi),
   // rayons (la part des yeux laser qu'il prend : 0.5 = la moitié, son armure en renvoie une partie). Tant que sa kryptonite brille sur sa
-  // poitrine, rien ne le touche : il faut d'abord la casser (kryptonite : ses points de vie, à coups de poing) ou l'arracher (G). renforts :
-  // quand il n'a plus que la moitié de sa vie, ses drones de LexCorp arrivent (combien)
+  // poitrine, rien ne le touche : il faut d'abord la casser (kryptonite : ses points de vie ; un coup de poing en enlève 15, donc 120 = huit
+  // coups de poing) ou l'arracher (G). renforts : quand il n'a plus que la moitié de sa vie, ses drones de LexCorp arrivent (combien)
   luthor:    { nom: 'Lex Luthor',    vie: 5000, degats: 10, degatsRayon: 4, degatsRoquette: 10, precision: 0.35, vue: 150, tir: [1.8, 2.8], vitesse: 3.6, vol: 15,
-    taille: 1.3, rayons: 0.45, kryptonite: 90, renforts: 2, boss: true },
+    taille: 1.3, rayons: 0.45, kryptonite: 120, renforts: 2, boss: true },
   droneLex:  { nom: 'Drone de LexCorp', vie: 150, degats: 3, precision: 0.2, vue: 120, tir: [1.5, 2.5], vitesse: 10 },
   // Brainiac, l'extraterrestre qui collectionne les villes, et ses machines : ses antennes (elles piratent les voitures et les robots de la
   // ville), les robots qu'il pirate (des robots de S.T.A.R. Labs, aux rayons), ses drones (des sondes qui volent et tirent des rayons verts),
