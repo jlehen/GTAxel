@@ -908,7 +908,7 @@ Va voir **Tony Stark** dans le hall de la **tour des Avengers** (**A** sur la ca
 | **Spider-Man 2099** | 45 000 $ | Bleu nuit, une araignée rouge : tu cours plus vite, et tes coups de poing font plus mal |
 | **Costume noir** | 35 000 $ | Tout noir, une grande araignée blanche : tes coups de poing font plus mal, et ta toile va plus loin |
 | **Spider-Punk** | 25 000 $ | Une veste en jean, une crête et une guitare : au corps à corps, ta guitare fait un grand coup de son qui envoie valser les méchants autour de toi |
-| **Miles Morales** | 65 000 $ | Noir et rouge, avec ses deux pouvoirs : **X**, la décharge de venin (les méchants autour de toi sont paralysés) ; **O**, le camouflage (6 secondes, ils ne te voient plus) |
+| **Miles Morales** | 65 000 $ | Noir et rouge, avec ses deux pouvoirs : **X**, la décharge de venin (les méchants autour de toi sont paralysés) ; **O**, le camouflage (6 secondes, ils ne te voient plus). Les deux à pied |
 
 Les gadgets de toile, quand tu es en costume :
 
@@ -921,11 +921,11 @@ Les gadgets de toile, quand tu es en costume :
 
 Et des **améliorations**, niveau par niveau : plus de **vie** (de 100 à 175 points) ; une **toile** qui va plus loin, et tu te balances plus vite ; plus de **force** (en costume) ; et ton **sens d'araignée**, qui picote plus tôt, et tu esquives plus loin.
 
-**La Spider-Mobile** (35 000 $) : le buggy rouge et bleu de Spiderman, sans toit, une araignée sur le capot. En costume, **B** la fait venir à côté de toi. Dedans, **R** : une toile part du capot vers un immeuble devant toi, et elle bondit en avant (après, attends 4 secondes). La nuit, son gros projecteur dessine l'araignée rouge sur les murs, ou dans le ciel !
+**La Spider-Mobile** (35 000 $) : le buggy rouge et bleu de Spiderman, sans toit, une araignée sur le capot. En costume, **B** la fait venir à côté de toi. Dedans, **R** : une toile part du capot vers un immeuble devant toi, et elle bondit en avant (après, attends 4 secondes ; pas en l'air : seulement sur ses roues). La nuit, son gros projecteur dessine l'araignée rouge sur les murs, ou dans le ciel !
 
 #### Le sens d'araignée
 
-En costume, juste avant qu'un méchant te tire dessus, te frappe ou te morde, qu'une roquette ou une voiture fonce sur toi, ou qu'une voiture en feu va sauter, des **traits rouges** ondulent autour de ta tête, avec un petit bourdonnement : ton sens d'araignée picote ! Vite, **Ctrl** : tu esquives d'un bond, en faisant la roue, et ça te rate (avec **Q** ou **D**, tu bondis de ce côté). Le reste du temps, **Ctrl** ou **C** t'accroupissent, comme d'habitude. Sur un téléphone, le bouton **Esquive** n'apparaît que pendant le picotement.
+En costume, juste avant qu'un méchant te tire dessus, te frappe ou te morde, qu'une roquette ou une voiture fonce sur toi, ou qu'une voiture en feu va sauter, des **traits rouges** ondulent autour de ta tête, avec un petit bourdonnement : ton sens d'araignée picote ! Vite, **Ctrl** : tu esquives d'un bond, en faisant la roue, et ça te rate (avec **Q** ou **D**, tu bondis de ce côté). Ensuite, ton sens reprend son souffle une seconde : il ne picote plus, et tu ne peux pas esquiver de nouveau. Le reste du temps, **Ctrl** ou **C** t'accroupissent, comme d'habitude. Sur un téléphone, le bouton **Esquive** n'apparaît que pendant le picotement.
 
 #### Les photos du Daily Bugle
 
