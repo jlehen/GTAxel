@@ -49,6 +49,15 @@
   #fumee { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(165,180,135,.6), rgba(110,125,85,.95)); opacity: 0; }
   #detective { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(40,120,255,.05) 35%, rgba(20,70,210,.42)); display: none; }
   #detective.rayonsX { background: radial-gradient(ellipse at center, rgba(255,90,40,.04) 35%, rgba(200,40,20,.36)); }   /* au chapitre de Superman : la vision à rayons X */
+  #sens { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 50%, rgba(255,40,30,.45)); display: none; pointer-events: none; animation: picote .1s infinite alternate; }   /* le sens d'araignée de Spiderman, à la 1re personne : les bords de l'écran rougissent et tremblent */
+  @keyframes picote { from { opacity: .55; } to { opacity: 1; } }
+  /* la une du Daily Bugle, quand J. Jonah Jameson achète les photos de Peter Parker : la meilleure photo, en noir et blanc, sous le gros titre */
+  #une { position: absolute; right: 24px; top: 50%; transform: translateY(-50%) rotate(-3deg); width: 260px; background: #f2eee2; color: #151515; padding: 10px 12px 12px;
+         box-shadow: 0 6px 24px rgba(0,0,0,.6); display: none; text-shadow: none; pointer-events: none; }
+  #une .journal { font: 30px 'Anton', Impact, sans-serif; text-align: center; border-bottom: 2px solid #151515; letter-spacing: 1px; }
+  #une-titre { font: 24px/26px 'Anton', Impact, sans-serif; text-align: center; margin: 6px 0; }
+  #une-photo { display: block; width: 100%; filter: grayscale(1) contrast(1.15); border: 1px solid #151515; }
+  #une-prix { font: 15px 'Roboto Condensed', Arial, sans-serif; text-align: center; margin-top: 6px; color: #333; }
   #kryptonite { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(60,255,120,0) 40%, rgba(30,200,80,.38)); display: none; pointer-events: none; }   /* près de la kryptonite, Superman perd ses forces */
   #rouge { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(190,0,0,.75)); opacity: 0; }
   #sommeil { position: absolute; inset: 0; background: #000; opacity: 0; display: flex; align-items: center; justify-content: center;   /* B.J. dort : l'écran devient noir */
@@ -349,6 +358,8 @@
   <div id="viseur"></div>
   <div id="fumee"></div>
   <div id="detective"></div>
+  <div id="sens"></div>   <!-- le sens d'araignée de Spiderman, à la 1re personne (voir majSens) -->
+  <div id="une"><div class="journal">DAILY BUGLE</div><div id="une-titre"></div><img id="une-photo" alt=""><div id="une-prix"></div></div>   <!-- la une du Daily Bugle (voir vendrePhotos) -->
   <div id="kryptonite"></div>
   <div id="givre"></div>
   <div id="rouge"></div>
@@ -465,9 +476,10 @@ for (const k in heros) {
 //  cachette : où la DeLorean attend qu'on la retrouve, à la fin du chapitre : une lettre de la CARTE ('?' : le bunker secret)
 //  sansReproche: true : un héros sans reproche. La police est de son côté (jamais d'étoiles), mais il ne doit pas tuer de passants :
 //    dès la 3e victime, une amende (voir amende, dans REGLAGES)
-//  neTuePas: true : Batman ne tue jamais. Personne ne meurt : ceux qui tombent sont assommés (des étoiles tournent au-dessus de leur tête).
-//    Les méchants restent couchés, et la police vient les embarquer ; les passants se relèvent (voir reveilAssomme, dans REGLAGES).
-//    Enlève-le, et les méchants de Gotham tombent comme partout ailleurs
+//  neTuePas: true : Batman (et Spiderman) ne tue jamais. Personne ne meurt : ceux qui tombent sont assommés (des étoiles tournent au-dessus
+//    de leur tête ; à New York, les méchants finissent emballés dans la toile, collés à un mur ou pendus à un lampadaire). Les méchants restent
+//    là, et la police vient les embarquer ; les passants se relèvent (voir reveilAssomme, dans REGLAGES).
+//    Enlève-le, et les méchants de Gotham (ou de New York) tombent comme partout ailleurs
 //  bulles : les bulles d'aide du début du chapitre, l'une après l'autre ({heros} : ton nom ; {super} : ton nom de super-héros ; <b>A</b> : la lettre en gras)
 //  touches : la liste des touches du menu, dans ce chapitre : [la touche, ce qu'elle fait], une ligne du menu chacune ({super} : ton nom
 //    de super-héros). Elles sont traduites dans TRADUCTIONS, plus bas. Un chapitre sans touches montre celles du chapitre 1
@@ -566,28 +578,35 @@ const CHAPITRES = [
     "Suis le <b>point jaune</b> : tes missions t'attendent, en commençant par la Forteresse de Solitude. À la fin, Mister Mxyzptlk a caché la DeLorean, au vieux théâtre (<b>♣</b> sur la carte) : attrape les lettres de son nom à l'envers, dans l'ordre, puis tiens 88 miles à l'heure pendant 3 secondes.",
   ]},
   { ville: 'New York', heros: 'Peter Parker', heroine: 'Gwen Stacy', super: 'Spiderman', superFille: 'Spider-Gwen', ami: 'Spider-Gwen', amiFille: 'Spiderman', triche: 'SPIDERMAN', logo: 'spiderman',
-    cachette: 'ɱ', sansReproche: true,
+    cachette: 'ɱ', sansReproche: true, neTuePas: true,
     // Peter : sa veste bleue ouverte sur un t-shirt gris, son jean, ses baskets, ses cheveux bruns en bataille et son sac à dos ;
     // Gwen : son gilet, sa jupe, ses collants et ses bottines, ses cheveux blonds et son serre-tête noir
     civil: { veste: '#3a68b0', chemise: '#8d9196', tshirt: true, pantalon: '#2a3850', chaussures: '#e4e2dc', cheveux: '#3a2414', bataille: true, sac: '#2b3140' },
     civilFille: { veste: '#8a6aa0', chemise: '#f2ece0', jupe: '#2a2a36', collants: '#1c1c24', bottines: '#4a2c1c', cheveux: '#ecd28a', serreTete: '#141418' }, touches: [
     ['Z Q S D', 'se déplacer / conduire'], ['Souris', 'regarder'], ['Clic gauche', 'tirer / frapper'], ['Clic droit', 'viser'],
-    ['Maj', 'courir'], ['Espace', 'sauter (frein à main en voiture)'], ['Ctrl ou C', "s'accroupir"],
+    ['Maj', "courir · en l'air, en costume, avec tes ailes de toile : garde-le enfoncé, tu planes"], ['Espace', 'sauter (frein à main en voiture)'], ['Ctrl ou C', "s'accroupir"],
+    ['Ctrl', "en costume, quand ton sens d'araignée picote (des traits autour de ta tête) : tu esquives d'un bond"],
     ['H', 'tu mets ton costume, et tu deviens {super} · H encore : tu repasses en civil (sans tes pouvoirs)'],
     ['G', "en costume : une toile, pour te balancer d'immeuble en immeuble : garde la touche enfoncée, lâche-la pour t'envoler (ou clic gauche, la toile en main)"],
     ['Contre un mur', 'en costume, avance : tu grimpes · Espace : sauter du mur'],
     ['Toile sur une voiture', 'garde la touche enfoncée : elle tourne autour de toi · lâche-la : tu la lances'],
-    ['9', 'en costume : la toile et les filets'],
-    ['E', 'monter / descendre (voiture, bateau, métro, téléphérique), ascenseur'],
+    ['9', "en costume : la toile et les filets (et, une fois achetées, les toiles d'impact et la toile-bombe)"],
+    ['B', 'en costume : ta Spider-Mobile arrive à côté de toi (une fois achetée) · dedans, R : une toile la catapulte en avant'],
+    ['K, X, O', "K : ton drone araignée vient, ou s'en va · dans le costume de Miles Morales : X, la décharge de venin ; O, le camouflage"],
+    ['I', 'ton appareil photo : le poser (I encore, tout près : le reprendre) · vends tes photos à J. Jonah Jameson, au Daily Bugle'],
+    ['E', 'monter / descendre (voiture, bateau, métro, téléphérique), ascenseur, magasin de la tour des Avengers, vendre tes photos'],
     ['1 à 8 ou molette', "changer d'arme"], ['M', 'carte du pays (molette : zoom)'],
-    ['Tab', 'le menu : changer de vue, DeLorean, code de triche, compteur de performances · un chiffre : choisir'], ['Échap', 'pause'],
+    ['Tab', 'le menu : changer de vue, DeLorean, code de triche, compteur de performances, changer de costume, appareil photo · un chiffre : choisir'], ['Échap', 'pause'],
   ], bulles: [
     'Tu es <b>{heros}</b>, en civil : ni toile, ni murs, et tomber de haut fait mal. <b>H</b> : tu mets ton costume, et tu deviens <b>{super}</b> ! <b>H</b> encore : tu repasses en civil.',
     'En costume, <b>G</b> (ou clic gauche) : une toile, pour te balancer d\'immeuble en immeuble. Une toile sur une voiture : garde le bouton enfoncé, puis lâche-le pour la lancer !',
     'En costume, avance contre un mur : tu grimpes. <b>Espace</b> : sauter du mur. Et tomber de haut ne te fait pas mal. <b>Tab</b> : le menu.',
+    "Ton <b>sens d'araignée</b> : juste avant une attaque, des traits autour de ta tête. Vite, <b>Ctrl</b> : tu esquives d'un bond, et ça te rate !",
     'Le métro et le téléphérique : monte avec <b>E</b>, dans une gare (<b>M</b> et <b>T</b> sur la carte). Au Sanctuaire du Docteur Strange (<b>☼</b>), entre dans un portail : il t\'emmène ailleurs !',
-    "Le magasin de la <b>tour des Avengers</b> (<b>A</b> sur la carte) ouvrira après ta 1re mission : d'autres costumes, des gadgets de toile et des améliorations.",
+    "Le magasin de la <b>tour des Avengers</b> (<b>A</b> sur la carte), ouvert après ta 1re mission : d'autres costumes, des gadgets de toile, des améliorations et la Spider-Mobile. <b>Tab</b> : le menu, pour changer de costume.",
+    '<b>I</b> : tu poses ton appareil photo, et il photographie {super} en pleine action. J. Jonah Jameson te les achète au <b>Daily Bugle</b> (<b>B</b> sur la carte) !',
     'Tu es un héros : la police est de ton côté. Mais attention aux passants : dès la 3e victime, une amende !',
+    '<b>{super}</b> ne tue jamais : les méchants que tu bats finissent emballés dans ta toile, et la police vient les chercher. Un passant assommé se relève... mais il compte quand même !',
     'La police t\'appelle quand des voyous braquent un magasin : suis le <b>point rouge</b> et arrête-les, pour une prime !',
     "Suis le <b>point jaune</b> : tes missions t'attendent. À la fin, Mysterio a caché la DeLorean dans son studio (<b>♠</b> sur la carte) : retrouve-la, puis tiens 88 miles à l'heure pendant 3 secondes.",
   ]},
@@ -1590,9 +1609,6 @@ const TRADUCTIONS = {
     gsw: 'im Kostüm: es Netz, zum vo Huus zu Huus schwinge: Taschte druckt hebe, loslah zum dervoflüüge (oder Linksklick, mit em Netz i de Hand)' },
   'en costume, avance : tu grimpes · Espace : sauter du mur': { de: 'im Kostüm, geh dagegen: Du kletterst · Leertaste: von der Wand springen', en: 'in your suit, walk into it: you climb · Space: jump off the wall',
     gsw: 'im Kostüm, lauf dergäge: Du chlätterisch · Leertaschte: vo de Wand gumpe' },
-  'en costume : la toile et les filets': { de: 'im Kostüm: das Spinnennetz und die Netze', en: 'in your suit: the web and the nets', gsw: 'im Kostüm: s Spinnenetz und d Netz' },
-  'monter / descendre (voiture, bateau, métro, téléphérique), ascenseur': { de: 'einsteigen / aussteigen (Auto, Boot, U-Bahn, Seilbahn), Aufzug', en: 'get in / out (car, boat, subway, tramway), elevator',
-    gsw: 'iistiige / uusstiige (Auto, Boot, U-Bahn, Seilbahn), Lift' },
   'Tu es <b>{heros}</b>, en civil : ni toile, ni murs, et tomber de haut fait mal. <b>H</b> : tu mets ton costume, et tu deviens <b>{super}</b> ! <b>H</b> encore : tu repasses en civil.': {
     de: 'Du bist <b>{heros}</b>, in Zivil: kein Netz, keine Wände, und ein Sturz aus der Höhe tut weh. <b>H</b>: Du ziehst dein Kostüm an und wirst <b>{super}</b>! <b>H</b> noch einmal: wieder in Zivil.',
     en: 'You are <b>{heros}</b>, in plain clothes: no web, no walls, and falling from high up hurts. <b>H</b>: you put on your suit, and you become <b>{super}</b>! <b>H</b> again: back in plain clothes.',
@@ -1609,10 +1625,6 @@ const TRADUCTIONS = {
     de: 'U-Bahn und Seilbahn: Steig mit <b>E</b> ein, an einer Station (<b>M</b> und <b>T</b> auf der Karte). Im Sanctum von Doctor Strange (<b>☼</b>) geh in ein Portal: Es bringt dich woandershin!',
     en: 'The subway and the tramway: get on with <b>E</b>, at a station (<b>M</b> and <b>T</b> on the map). At Doctor Strange\'s Sanctum (<b>☼</b>), walk into a portal: it takes you somewhere else!',
     gsw: 'U-Bahn und Seilbahn: Stiig mit <b>E</b> ii, anere Station (<b>M</b> und <b>T</b> uf de Charte). Im Sanctum vom Doctor Strange (<b>☼</b>) lauf in es Portal: Es bringt di anderswo hii!' },
-  "Le magasin de la <b>tour des Avengers</b> (<b>A</b> sur la carte) ouvrira après ta 1re mission : d'autres costumes, des gadgets de toile et des améliorations.": {
-    de: 'Der Laden im <b>Avengers Tower</b> (<b>A</b> auf der Karte) öffnet nach deiner 1. Mission: andere Kostüme, Netz-Gadgets und Verbesserungen.',
-    en: 'The store in <b>Avengers Tower</b> (<b>A</b> on the map) will open after your 1st mission: other suits, web gadgets and upgrades.',
-    gsw: 'De Lade im <b>Avengers Tower</b> (<b>A</b> uf de Charte) gaht nach dinere 1. Mission uf: anderi Kostüm, Netz-Gadgets und Verbesserige.' },
   "Suis le <b>point jaune</b> : tes missions t'attendent. À la fin, Mysterio a caché la DeLorean dans son studio (<b>♠</b> sur la carte) : retrouve-la, puis tiens 88 miles à l'heure pendant 3 secondes.": {
     de: 'Folge dem <b>gelben Punkt</b>: Deine Missionen warten. Am Ende hat Mysterio den DeLorean in seinem Studio versteckt (<b>♠</b> auf der Karte): Finde ihn und halte dann 3 Sekunden lang 88 Meilen pro Stunde.',
     en: 'Follow the <b>yellow dot</b>: your missions are waiting. At the end, Mysterio has hidden the DeLorean in his studio (<b>♠</b> on the map): find it, then hold 88 miles per hour for 3 seconds.',
@@ -2719,6 +2731,204 @@ const TRADUCTIONS = {
   "« Tout n'est pas encore prêt. Reviens après ta première mission ! »": { de: '„Noch ist nicht alles fertig. Komm nach deiner ersten Mission wieder!“', en: '"Not everything is ready yet. Come back after your first mission!"', gsw: '«Es isch no nöd alles parat. Chumm nach dinere erschte Mission wider!»' },
   "« Bonjour, {super} ! J'ai de nouvelles inventions pour toi. »": { de: '„Hallo, {super}! Ich habe neue Erfindungen für dich.“', en: '"Hello, {super}! I have new inventions for you."', gsw: '«Hoi, {super}! Ich ha neui Erfindige für dich.»' },
   '« Bonjour, {nom} ! Dites à {super} que tout est prêt. »': { de: '„Guten Tag, {nom}! Sagen Sie {super}, dass alles bereit ist.“', en: '"Hello, {nom}! Tell {super} that everything is ready."', gsw: '«Grüezi, {nom}! Säged Sie im {super}, dass alles parat isch.»' },
+  // le magasin de la tour des Avengers, le sens d'araignée, les photos du Daily Bugle, les touches et les bulles (chapitre 5)
+  'courir · en l\'air, en costume, avec tes ailes de toile : garde-le enfoncé, tu planes': {
+    de: 'rennen · in der Luft, im Kostüm, mit deinen Netzflügeln: gedrückt halten, du gleitest',
+    en: 'run · in the air, in your suit, with your web wings: hold it, you glide',
+    gsw: 'renne · i de Luft, im Kostüm, mit dine Netzflügel: druckt hebe, du gleitisch' },
+  'Ctrl': { de: 'Strg', en: 'Ctrl', gsw: 'Strg' },
+  'en costume, quand ton sens d\'araignée picote (des traits autour de ta tête) : tu esquives d\'un bond': {
+    de: 'im Kostüm, wenn dein Spinnensinn kribbelt (Striche um deinen Kopf): Du weichst mit einem Sprung aus',
+    en: 'in your suit, when your spider-sense tingles (lines around your head): you leap out of the way',
+    gsw: 'im Kostüm, wänn din Spinnesinn chribblet (Strich um din Chopf): Du wichsch mit eme Gump uus' },
+  'en costume : la toile et les filets (et, une fois achetées, les toiles d\'impact et la toile-bombe)': {
+    de: 'im Kostüm: das Spinnennetz und die Netze (und, wenn du sie gekauft hast, die Aufprallnetze und die Netzbombe)',
+    en: 'in your suit: the web and the nets (and, once bought, the impact webs and the web bomb)',
+    gsw: 'im Kostüm: s Spinnenetz und d Netz (und, wänn du si gchauft häsch, d Ufprallnetz und d Netzbombe)' },
+  'en costume : ta Spider-Mobile arrive à côté de toi (une fois achetée) · dedans, R : une toile la catapulte en avant': {
+    de: 'im Kostüm: dein Spider-Mobil kommt neben dich (wenn du es gekauft hast) · drinnen, R: ein Netz katapultiert es nach vorn',
+    en: 'in your suit: your Spider-Mobile pulls up next to you (once bought) · inside, R: a web catapults it forward',
+    gsw: 'im Kostüm: dis Spider-Mobil chunnt näbe dich (wänn du s gchauft häsch) · drin, R: es Netz katapultiert s nach vorne' },
+  'K, X, O': { de: 'K, X, O', en: 'K, X, O', gsw: 'K, X, O' },
+  'K : ton drone araignée vient, ou s\'en va · dans le costume de Miles Morales : X, la décharge de venin ; O, le camouflage': {
+    de: 'K: deine Spinnendrohne kommt oder fliegt weg · im Kostüm von Miles Morales: X, die Giftentladung; O, die Tarnung',
+    en: 'K: your spider drone comes, or flies away · in the Miles Morales suit: X, the venom blast; O, camouflage',
+    gsw: 'K: dini Spinnedrohne chunnt oder flüügt devo · im Kostüm vom Miles Morales: X, d Giftentladig; O, d Tarnig' },
+  'ton appareil photo : le poser (I encore, tout près : le reprendre) · vends tes photos à J. Jonah Jameson, au Daily Bugle': {
+    de: 'deine Kamera: sie aufstellen (I noch einmal, ganz nah: sie wieder nehmen) · verkauf deine Fotos an J. Jonah Jameson, beim Daily Bugle',
+    en: 'your camera: set it down (I again, up close: pick it up) · sell your photos to J. Jonah Jameson, at the Daily Bugle',
+    gsw: 'dini Kamera: si ufstelle (I nomal, ganz nöch: si wider neh) · verchauf dini Fotos am J. Jonah Jameson, bim Daily Bugle' },
+  'monter / descendre (voiture, bateau, métro, téléphérique), ascenseur, magasin de la tour des Avengers, vendre tes photos': {
+    de: 'einsteigen / aussteigen (Auto, Boot, U-Bahn, Seilbahn), Aufzug, Laden im Avengers Tower, deine Fotos verkaufen',
+    en: 'get in / out (car, boat, subway, tramway), elevator, Avengers Tower store, sell your photos',
+    gsw: 'iistiige / uusstiige (Auto, Boot, U-Bahn, Seilbahn), Lift, Lade im Avengers Tower, dini Fotos verchaufe' },
+  'le menu : changer de vue, DeLorean, code de triche, compteur de performances, changer de costume, appareil photo · un chiffre : choisir': {
+    de: 'das Menü: Ansicht wechseln, DeLorean, Cheatcode, Leistungsanzeige, Kostüm wechseln, Kamera · eine Zahl: wählen',
+    en: 'the menu: change view, DeLorean, cheat code, performance meter, change suit, camera · a number: choose',
+    gsw: 's Menü: Aasicht wächsle, DeLorean, Cheatcode, Leischtigsaazeig, Kostüm wächsle, Kamera · e Zahl: uuswähle' },
+  'Ton <b>sens d\'araignée</b> : juste avant une attaque, des traits autour de ta tête. Vite, <b>Ctrl</b> : tu esquives d\'un bond, et ça te rate !': {
+    de: 'Dein <b>Spinnensinn</b>: Kurz vor einem Angriff erscheinen Striche um deinen Kopf. Schnell, <b>Strg</b>: Du weichst mit einem Sprung aus, und der Angriff verfehlt dich!',
+    en: 'Your <b>spider-sense</b>: just before an attack, lines around your head. Quick, <b>Ctrl</b>: you leap out of the way, and it misses you!',
+    gsw: 'Din <b>Spinnesinn</b>: Churz vor emene Aagriff, Strich um din Chopf. Schnäll, <b>Strg</b>: Du wichsch mit eme Gump uus, und es verfählt di!' },
+  'Le magasin de la <b>tour des Avengers</b> (<b>A</b> sur la carte), ouvert après ta 1re mission : d\'autres costumes, des gadgets de toile, des améliorations et la Spider-Mobile. <b>Tab</b> : le menu, pour changer de costume.': {
+    de: 'Der Laden im <b>Avengers Tower</b> (<b>A</b> auf der Karte), offen nach deiner 1. Mission: andere Kostüme, Netz-Gadgets, Verbesserungen und das Spider-Mobil. <b>Tab</b>: das Menü, um das Kostüm zu wechseln.',
+    en: 'The store in <b>Avengers Tower</b> (<b>A</b> on the map), open after your 1st mission: other suits, web gadgets, upgrades and the Spider-Mobile. <b>Tab</b>: the menu, to change suits.',
+    gsw: 'De Lade im <b>Avengers Tower</b> (<b>A</b> uf de Charte), offe nach dinere 1. Mission: anderi Kostüm, Netz-Gadgets, Verbesserige und s Spider-Mobil. <b>Tab</b>: s Menü, zum s Kostüm wächsle.' },
+  '<b>I</b> : tu poses ton appareil photo, et il photographie {super} en pleine action. J. Jonah Jameson te les achète au <b>Daily Bugle</b> (<b>B</b> sur la carte) !': {
+    de: '<b>I</b>: Du stellst deine Kamera auf, und sie fotografiert {super} mitten in der Action. J. Jonah Jameson kauft dir die Fotos ab, beim <b>Daily Bugle</b> (<b>B</b> auf der Karte)!',
+    en: '<b>I</b>: you set down your camera, and it photographs {super} in action. J. Jonah Jameson buys the photos from you at the <b>Daily Bugle</b> (<b>B</b> on the map)!',
+    gsw: '<b>I</b>: Du stellsch dini Kamera uf, und si fotografiert {super} mitten i de Action. De J. Jonah Jameson chauft dir d Fotos ab, bim <b>Daily Bugle</b> (<b>B</b> uf de Charte)!' },
+  '<b>{super}</b> ne tue jamais : les méchants que tu bats finissent emballés dans ta toile, et la police vient les chercher. Un passant assommé se relève... mais il compte quand même !': {
+    de: '<b>{super}</b> tötet nie: Die Bösewichte, die du besiegst, landen eingewickelt in deinem Netz, und die Polizei holt sie ab. Ein bewusstloser Passant steht wieder auf... aber er zählt trotzdem!',
+    en: '<b>{super}</b> never kills: the villains you beat end up wrapped in your web, and the police come to take them away. A knocked-out passer-by gets back up... but it still counts!',
+    gsw: '<b>{super}</b> tötet nie: D Bösewicht, wo du besiegsch, landed iigwicklet i dim Netz, und d Polizei holt si ab. En bewusstlose Passant staht wider uf... aber er zählt glich!' },
+  'L\'appareil photo : le poser, ou le reprendre': { de: 'Die Kamera: aufstellen oder wieder nehmen', en: 'The camera: set it down, or pick it up', gsw: 'D Kamera: ufstelle oder wider neh' },
+  'Esquive': { de: 'Ausweichen', en: 'Dodge', gsw: 'Uuswiiche' },
+  'Drone': { de: 'Drohne', en: 'Drone', gsw: 'Drohne' },
+  'Venin': { de: 'Gift', en: 'Venom', gsw: 'Gift' },
+  'Camouflage': { de: 'Tarnung', en: 'Camo', gsw: 'Tarnig' },
+  'Photo': { de: 'Foto', en: 'Photo', gsw: 'Foto' },
+  'Fait maison': { de: 'Selbstgemacht', en: 'Homemade', gsw: 'Sälbergmacht' },
+  'Fait maison de Gwen': { de: 'Gwens selbstgemachtes', en: 'Gwen\'s homemade', gsw: 'Gwens sälbergmachts' },
+  'Costume classique': { de: 'Klassisches Kostüm', en: 'Classic suit', gsw: 'Klassisches Kostüm' },
+  'Spider-Gwen': { de: 'Spider-Gwen', en: 'Spider-Gwen', gsw: 'Spider-Gwen' },
+  'Iron Spider': { de: 'Iron Spider', en: 'Iron Spider', gsw: 'Iron Spider' },
+  'Spider-Man 2099': { de: 'Spider-Man 2099', en: 'Spider-Man 2099', gsw: 'Spider-Man 2099' },
+  'Spider-Punk': { de: 'Spider-Punk', en: 'Spider-Punk', gsw: 'Spider-Punk' },
+  'Miles Morales': { de: 'Miles Morales', en: 'Miles Morales', gsw: 'Miles Morales' },
+  'Toiles d\'impact': { de: 'Aufprallnetze', en: 'Impact webs', gsw: 'Ufprallnetz' },
+  'Toile d\'impact': { de: 'Aufprallnetz', en: 'Impact web', gsw: 'Ufprallnetz' },
+  'Toile-bombe': { de: 'Netzbombe', en: 'Web bomb', gsw: 'Netzbombe' },
+  'Ailes de toile': { de: 'Netzflügel', en: 'Web wings', gsw: 'Netzflügel' },
+  'Drone araignée': { de: 'Spinnendrohne', en: 'Spider drone', gsw: 'Spinnedrohne' },
+  'Sens d\'araignée': { de: 'Spinnensinn', en: 'Spider-sense', gsw: 'Spinnesinn' },
+  'Spider-Mobile': { de: 'Spider-Mobil', en: 'Spider-Mobile', gsw: 'Spider-Mobil' },
+  'tu grimpes plus vite': { de: 'du kletterst schneller', en: 'you climb faster', gsw: 'du chlätterisch schnäller' },
+  'ta toile porte plus loin': { de: 'dein Netz reicht weiter', en: 'your web reaches farther', gsw: 'dis Netz reicht wiiter' },
+  'quatre pattes de métal frappent les méchants tout près': { de: 'vier Metallbeine schlagen die Bösewichte ganz in der Nähe', en: 'four metal legs strike villains up close', gsw: 'vier Metallbei schlönd d Bösewicht ganz i de Nöchi' },
+  'ta guitare repousse les méchants (coup de poing)': { de: 'deine Gitarre stößt die Bösewichte weg (Faustschlag)', en: 'your guitar knocks villains back (punch)', gsw: 'dini Gitarre schüpft d Bösewicht weg (Füüschtschlag)' },
+  'X : décharge de venin · O : camouflage': { de: 'X: Giftentladung · O: Tarnung', en: 'X: venom blast · O: camouflage', gsw: 'X: Giftentladig · O: Tarnig' },
+  'Tu n\'as que ce costume : les autres s\'achètent à la tour des Avengers (A sur la carte)': {
+    de: 'Du hast nur dieses Kostüm: Die anderen gibt es im Avengers Tower zu kaufen (A auf der Karte)',
+    en: 'You only have this suit: the others are sold at Avengers Tower (A on the map)',
+    gsw: 'Du häsch nur das Kostüm: Di andere chasch im Avengers Tower chaufe (A uf de Charte)' },
+  'Offert par Tony Stark après le ferry': { de: 'Ein Geschenk von Tony Stark nach der Fähre', en: 'A gift from Tony Stark after the ferry', gsw: 'Es Gschänk vom Tony Stark nach de Fähri' },
+  'Le magasin de la tour des Avengers ouvre après ta première mission (suis le point jaune)': {
+    de: 'Der Laden im Avengers Tower öffnet nach deiner ersten Mission (folge dem gelben Punkt)',
+    en: 'The Avengers Tower store opens after your first mission (follow the yellow dot)',
+    gsw: 'De Lade im Avengers Tower gaht nach dinere erschte Mission uf (folg em gääle Punkt)' },
+  '{costume} : Tony Stark te l\'offrira, à la fin de la mission du ferry': {
+    de: '{costume}: Tony Stark schenkt es dir am Ende der Fähren-Mission',
+    en: '{costume}: Tony Stark will give it to you at the end of the ferry mission',
+    gsw: '{costume}: De Tony Stark schänkt dir s am Schluss vo de Fähri-Mission' },
+  '{voiture} : déjà à toi (en costume, <b>B</b> pour l\'appeler)': {
+    de: '{voiture}: gehört schon dir (im Kostüm, <b>B</b>, um es zu rufen)',
+    en: '{voiture}: already yours (in your suit, <b>B</b> to call it)',
+    gsw: '{voiture}: ghört scho dir (im Kostüm, <b>B</b> zum s rüefe)' },
+  'En costume, touche 9 : la toile d\'impact colle les méchants au mur': {
+    de: 'Im Kostüm, Taste 9: Das Aufprallnetz klebt die Bösewichte an die Wand',
+    en: 'In your suit, key 9: the impact web sticks villains to the wall',
+    gsw: 'Im Kostüm, Taschte 9: S Ufprallnetz chläbt d Bösewicht a d Wand' },
+  'En costume, touche 9 : la toile-bombe emballe tout le monde autour': {
+    de: 'Im Kostüm, Taste 9: Die Netzbombe wickelt alle ringsum ein',
+    en: 'In your suit, key 9: the web bomb wraps up everyone around',
+    gsw: 'Im Kostüm, Taschte 9: D Netzbombe wicklet alli rundume ii' },
+  'En costume, en l\'air : garde Maj enfoncé, tu planes': { de: 'Im Kostüm, in der Luft: Halte Shift gedrückt, du gleitest', en: 'In your suit, in the air: hold Shift, you glide', gsw: 'Im Kostüm, i de Luft: Heb Shift druckt, du gleitisch' },
+  'Il te suit partout, et pique les méchants · K : le renvoyer, ou le rappeler': {
+    de: 'Sie folgt dir überallhin und sticht die Bösewichte · K: sie wegschicken oder zurückrufen',
+    en: 'It follows you everywhere, and zaps villains · K: send it away, or call it back',
+    gsw: 'Si folgt dir überall hii und sticht d Bösewicht · K: si wegschicke oder zruggrüefe' },
+  'En costume, B : elle arrive à côté de toi · dedans, R : une toile la catapulte en avant': {
+    de: 'Im Kostüm, B: Es kommt neben dich · drinnen, R: ein Netz katapultiert es nach vorn',
+    en: 'In your suit, B: it pulls up next to you · inside, R: a web catapults it forward',
+    gsw: 'Im Kostüm, B: Es chunnt näbe dich · drin, R: es Netz katapultiert s nach vorne' },
+  'Ta toile porte plus loin, et tu te balances plus vite': { de: 'Dein Netz reicht weiter, und du schwingst schneller', en: 'Your web reaches farther, and you swing faster', gsw: 'Dis Netz reicht wiiter, und du schwingsch schnäller' },
+  'Tes coups de poing font plus mal': { de: 'Deine Faustschläge tun mehr weh', en: 'Your punches hurt more', gsw: 'Dini Füüschtschläg tüend meh weh' },
+  'Ton sens d\'araignée picote plus tôt, et tu esquives plus loin': {
+    de: 'Dein Spinnensinn kribbelt früher, und du weichst weiter aus',
+    en: 'Your spider-sense tingles sooner, and you dodge farther',
+    gsw: 'Din Spinnesinn chribblet früener, und du wichsch wiiter uus' },
+  'TONY STARK': { de: 'TONY STARK', en: 'TONY STARK', gsw: 'TONY STARK' },
+  '« Pas si vite. Fais d\'abord tes preuves : ta première mission ! »': {
+    de: '„Nicht so schnell. Beweis dich erst: deine erste Mission!“',
+    en: '"Not so fast. Prove yourself first: your first mission!"',
+    gsw: '«Nöd so schnäll. Bewiis di zerscht: dini erschti Mission!»' },
+  '« Salut, {super} ! J\'ai quelques jouets pour toi. »': { de: '„Hallo, {super}! Ich habe ein paar Spielzeuge für dich.“', en: '"Hey, {super}! I\'ve got a few toys for you."', gsw: '«Hoi, {super}! Ich ha es paar Spielsache für dich.»' },
+  '« Salut, {nom} ! Viens voir mes nouveaux costumes. »': { de: '„Hallo, {nom}! Komm, schau dir meine neuen Kostüme an.“', en: '"Hey, {nom}! Come and see my new suits."', gsw: '«Hoi, {nom}! Chumm, lueg mini neue Kostüm aa.»' },
+  'Le drone araignée t\'attend à la tour des Avengers (A sur la carte) : il s\'achète au magasin': {
+    de: 'Die Spinnendrohne wartet im Avengers Tower auf dich (A auf der Karte): Es gibt sie im Laden zu kaufen',
+    en: 'The spider drone is waiting for you at Avengers Tower (A on the map): it is sold in the store',
+    gsw: 'D Spinnedrohne wartet im Avengers Tower uf dich (A uf de Charte): Du chasch si im Lade chaufe' },
+  'DRONE ARAIGNÉE': { de: 'SPINNENDROHNE', en: 'SPIDER DRONE', gsw: 'SPINNEDROHNE' },
+  'Il arrive · <b>K</b> : le renvoyer': { de: 'Sie kommt · <b>K</b>: sie wegschicken', en: 'Here it comes · <b>K</b>: send it away', gsw: 'Si chunnt · <b>K</b>: si wegschicke' },
+  'Il rentre à la tour des Avengers · <b>K</b> : le rappeler': {
+    de: 'Sie fliegt zurück zum Avengers Tower · <b>K</b>: sie zurückrufen',
+    en: 'It flies back to Avengers Tower · <b>K</b>: call it back',
+    gsw: 'Si flüügt zrugg zum Avengers Tower · <b>K</b>: si zruggrüefe' },
+  'La décharge de venin : dans le costume de Miles Morales (J : changer de costume)': {
+    de: 'Die Giftentladung: im Kostüm von Miles Morales (J: Kostüm wechseln)',
+    en: 'The venom blast: in the Miles Morales suit (J: change suit)',
+    gsw: 'D Giftentladig: im Kostüm vom Miles Morales (J: Kostüm wächsle)' },
+  'Décharge de venin : encore {n} s': { de: 'Giftentladung: noch {n} s', en: 'Venom blast: {n} s left', gsw: 'Giftentladig: no {n} s' },
+  'Le camouflage : dans le costume de Miles Morales (J : changer de costume)': {
+    de: 'Die Tarnung: im Kostüm von Miles Morales (J: Kostüm wechseln)',
+    en: 'Camouflage: in the Miles Morales suit (J: change suit)',
+    gsw: 'D Tarnig: im Kostüm vom Miles Morales (J: Kostüm wächsle)' },
+  'Camouflage : encore {n} s': { de: 'Tarnung: noch {n} s', en: 'Camouflage: {n} s left', gsw: 'Tarnig: no {n} s' },
+  'CAMOUFLAGE': { de: 'TARNUNG', en: 'CAMOUFLAGE', gsw: 'TARNIG' },
+  'Les méchants ne te voient plus · <b>O</b> : réapparaître': {
+    de: 'Die Bösewichte sehen dich nicht mehr · <b>O</b>: wieder auftauchen',
+    en: 'The villains can\'t see you anymore · <b>O</b>: reappear',
+    gsw: 'D Bösewicht gsehnd di nüme · <b>O</b>: wider uftauche' },
+  'Camouflage fini : on te voit !': { de: 'Tarnung vorbei: Man sieht dich!', en: 'Camouflage over: they can see you!', gsw: 'Tarnig verbii: Me gseht di!' },
+  'Mets ton costume (H) pour appeler ta Spider-Mobile': { de: 'Zieh dein Kostüm an (H), um dein Spider-Mobil zu rufen', en: 'Put on your suit (H) to call your Spider-Mobile', gsw: 'Leg dis Kostüm aa (H), zum dis Spider-Mobil rüefe' },
+  'La Spider-Mobile t\'attend à la tour des Avengers (A sur la carte) : elle s\'achète au magasin': {
+    de: 'Das Spider-Mobil wartet im Avengers Tower auf dich (A auf der Karte): Es gibt es im Laden zu kaufen',
+    en: 'The Spider-Mobile is waiting for you at Avengers Tower (A on the map): it is sold in the store',
+    gsw: 'S Spider-Mobil wartet im Avengers Tower uf dich (A uf de Charte): Du chasch s im Lade chaufe' },
+  'Toile du capot : encore {n} s': { de: 'Netz der Motorhaube: noch {n} s', en: 'Hood web: {n} s left', gsw: 'Netz vo de Motorhaube: no {n} s' },
+  'Pas d\'immeuble devant toi pour accrocher ta toile !': { de: 'Kein Gebäude vor dir, um dein Netz festzumachen!', en: 'No building ahead to attach your web to!', gsw: 'Kei Huus vor dir, zum dis Netz feschtmache!' },
+  'ESQUIVE !': { de: 'AUSGEWICHEN!', en: 'DODGE!', gsw: 'UUSGWICHE!' },
+  'Ton sens d\'araignée picote : touche <b>Esquive</b> !': { de: 'Dein Spinnensinn kribbelt: Tipp auf <b>Ausweichen</b>!', en: 'Your spider-sense is tingling: tap <b>Dodge</b>!', gsw: 'Din Spinnesinn chribblet: Tipp uf <b>Uuswiiche</b>!' },
+  'Ton sens d\'araignée picote : <b>Ctrl</b> pour esquiver !': { de: 'Dein Spinnensinn kribbelt: <b>Strg</b> zum Ausweichen!', en: 'Your spider-sense is tingling: <b>Ctrl</b> to dodge!', gsw: 'Din Spinnesinn chribblet: <b>Strg</b> zum Uuswiiche!' },
+  'Garde <b>Maj</b> enfoncé pour planer avec tes ailes de toile': { de: 'Halte <b>Shift</b> gedrückt, um mit deinen Netzflügeln zu gleiten', en: 'Hold <b>Shift</b> to glide with your web wings', gsw: 'Heb <b>Shift</b> druckt, zum mit dine Netzflügel gleite' },
+  'APPAREIL PHOTO': { de: 'KAMERA', en: 'CAMERA', gsw: 'KAMERA' },
+  'Il photographie {super} en pleine action, à {n} m au plus · <b>I</b> tout près : le reprendre': {
+    de: 'Sie fotografiert {super} mitten in der Action, höchstens {n} m entfernt · <b>I</b> ganz nah: sie wieder nehmen',
+    en: 'It photographs {super} in action, {n} m away at most · <b>I</b> up close: pick it up',
+    gsw: 'Si fotografiert {super} mitten i de Action, höchschtens {n} m wiit weg · <b>I</b> ganz nöch: si wider neh' },
+  'Appareil photo repris': { de: 'Kamera wieder genommen', en: 'Camera picked up', gsw: 'Kamera wider gnoh' },
+  'Appareil plein : vends tes photos au Daily Bugle (B sur la carte) !': {
+    de: 'Kamera voll: Verkauf deine Fotos beim Daily Bugle (B auf der Karte)!',
+    en: 'Camera full: sell your photos at the Daily Bugle (B on the map)!',
+    gsw: 'Kamera voll: Verchauf dini Fotos bim Daily Bugle (B uf de Charte)!' },
+  'Clic ! Une photo : {prix} ({n}/{max})': { de: 'Klick! Ein Foto: {prix} ({n}/{max})', en: 'Click! A photo: {prix} ({n}/{max})', gsw: 'Klick! Es Foto: {prix} ({n}/{max})' },
+  'J. JONAH JAMESON': { de: 'J. JONAH JAMESON', en: 'J. JONAH JAMESON', gsw: 'J. JONAH JAMESON' },
+  '« {nom} ! Des photos de cette menace ? Montre-moi ça ! (E) »': { de: '„{nom}! Fotos von dieser Bedrohung? Zeig her! (E)“', en: '"{nom}! Photos of that menace? Show me! (E)"', gsw: '«{nom}! Fotos vo dere Gfahr? Zeig emal! (E)»' },
+  '« {nom} ! Où sont mes photos de {super} ? Pose ton appareil (I), et rapporte-moi cette menace ! »': {
+    de: '„{nom}! Wo sind meine Fotos von {super}? Stell deine Kamera auf (I) und bring mir diese Bedrohung!“',
+    en: '"{nom}! Where are my photos of {super}? Set down your camera (I), and bring me that menace!"',
+    gsw: '«{nom}! Wo sind mini Fotos vom {super}? Stell dini Kamera uf (I) und bring mer die Gfahr!»' },
+  '« Pas de photos, pas d\'argent ! Pose ton appareil (I) près de cette menace en collant ! »': {
+    de: '„Keine Fotos, kein Geld! Stell deine Kamera (I) neben diese Bedrohung in Strumpfhosen!“',
+    en: '"No photos, no money! Set your camera (I) near that menace in tights!"',
+    gsw: '«Kei Fotos, kei Gäld! Stell dini Kamera (I) näbe die Gfahr i de Strumpfhose!»' },
+  '{super} : MENACE ?': { de: '{super}: BEDROHUNG?', en: '{super}: MENACE?', gsw: '{super}: GFAHR?' },
+  '{n} photos · +{prix}': { de: '{n} Fotos · +{prix}', en: '{n} photos · +{prix}', gsw: '{n} Fotos · +{prix}' },
+  '1 photo · +{prix}': { de: '1 Foto · +{prix}', en: '1 photo · +{prix}', gsw: '1 Foto · +{prix}' },
+  '« {super}, UNE MENACE ! ... Bon. Je te les prends. {prix}. »': {
+    de: '„{super}, EINE BEDROHUNG! ... Na gut. Ich nehme sie. {prix}.“',
+    en: '"{super}, A MENACE! ... Fine. I\'ll take them. {prix}."',
+    gsw: '«{super}, E GFAHR! ... Also guet. Ich nimm si. {prix}.»' },
+  'Appuie sur <b>E</b> pour vendre tes photos à J. Jonah Jameson ({n})': {
+    de: 'Drück <b>E</b>, um deine Fotos an J. Jonah Jameson zu verkaufen ({n})',
+    en: 'Press <b>E</b> to sell your photos to J. Jonah Jameson ({n})',
+    gsw: 'Drück <b>E</b>, zum dini Fotos am J. Jonah Jameson verchaufe ({n})' },
+  'J. Jonah Jameson achète les photos de {super} : pose ton appareil photo (<b>I</b>) près de l\'action': {
+    de: 'J. Jonah Jameson kauft Fotos von {super}: Stell deine Kamera (<b>I</b>) in der Nähe der Action auf',
+    en: 'J. Jonah Jameson buys photos of {super}: set your camera down (<b>I</b>) near the action',
+    gsw: 'De J. Jonah Jameson chauft Fotos vom {super}: Stell dini Kamera (<b>I</b>) i de Nöchi vo de Action uf' },
+  '<b>I</b> : reprendre ton appareil photo (photos : {n}/{max})': { de: '<b>I</b>: deine Kamera wieder nehmen (Fotos: {n}/{max})', en: '<b>I</b>: pick up your camera (photos: {n}/{max})', gsw: '<b>I</b>: dini Kamera wider neh (Fotos: {n}/{max})' },
   // les missions de Superman (chapitre 4, missions 1 à 4) : la Forteresse de Solitude, Lois Lane, le grand pont, les missiles de Lex Luthor
   'Le Daily Planet t\'envoie en reportage tout au nord, où la glace brille d\'une lueur verte : monte dans l\'hélicoptère du journal, sur la place (E). Son pilote t\'emmène !': {
     de: 'Der Daily Planet schickt dich für eine Reportage ganz in den Norden, wo das Eis grün leuchtet: Steig in den Hubschrauber der Zeitung, auf dem Platz (E). Sein Pilot fliegt dich hin!',
@@ -3800,6 +4010,16 @@ const REGLAGES = {
   vitesseGrimpe: 5,          // m/s : Spiderman grimpe aux murs
   vitesseBalance: 35,        // m/s : au bout de sa toile, Spiderman ne va jamais plus vite que ça
   vitesseLancer: 35,         // m/s : la voiture que Spiderman fait tourner au bout de sa toile part à cette vitesse
+  // au chapitre de Spiderman, en costume : le sens d'araignée. Juste avant une attaque (une balle, un coup, une voiture lancée, une
+  // explosion), des traits autour de sa tête, et un petit bourdonnement : c'est le picotement. Ctrl, à ce moment-là, l'esquive d'un bond
+  sensAraignee: 0.6,         // secondes : il sent l'attaque arriver tant de temps avant (l'amélioration « Sens d'araignée » allonge ce temps)
+  esquive: 4,                // mètres : l'esquive (Ctrl pendant le picotement) est un bond de côté de tant de mètres...
+  dureeEsquive: 0.3,         // ...en tant de secondes. Pendant le bond, ce qui arrivait le rate
+  attenteEsquive: 1,         // secondes avant de pouvoir esquiver encore
+  // au chapitre de Spiderman : les photos du Daily Bugle (touche I : il pose son appareil photo, qui photographie Spiderman en pleine action)
+  photosMax: 5,              // l'appareil garde tant de photos, au plus : vends-les à J. Jonah Jameson, au Daily Bugle
+  photoPortee: 40,           // mètres : il ne photographie Spiderman que plus près que ça
+  photoPrix: [50, 500],      // dollars : ce que vaut une photo, au moins et au plus (plus d'action, Spiderman au milieu, de près, un boss : elle vaut plus)
   vitesseBatarang: 40,       // m/s : les batarangs et les filets volent à cette vitesse
   graviteVoiture: 9.8,       // la vraie gravité de la Terre pour les voitures qui sautent (mets 1.6 pour rouler sur la Lune !)
   degatsVoitures: 1,         // 1 = normal, 2 = les voitures s'abîment deux fois plus vite, 0 = jamais
@@ -3879,9 +4099,10 @@ const MENU_JEU = [
   { nom: 'Taper un code de triche (Entrée pour valider)', nomTactile: 'Codes de triche', touche: 'Enter' },
   { nom: 'Compteur de performances', touche: 'KeyP' },
   { nom: "Changer d'armure", touche: 'KeyJ', chapitres: [2], reste: true },
-  { nom: 'Changer de costume', touche: 'KeyJ', chapitres: [3, 4], reste: true },
+  { nom: 'Changer de costume', touche: 'KeyJ', chapitres: [3, 4, 5], reste: true },
   { nom: 'Changer de Batmobile', touche: 'KeyN', chapitres: [3], reste: true },
   { nom: 'Lever ou baisser le masque', touche: 'KeyL', chapitres: [2] },
+  { nom: "L'appareil photo : le poser, ou le reprendre", touche: 'KeyI', chapitres: [5] },
 ];
 
 // =====================================================================
@@ -3928,6 +4149,8 @@ const BOUTONS_TACTILES = [
   { nom: 'M', touche: 'KeyM', zone: 'haut', place: [0.9, 0], gros: 0.8, surCarte: true, fait: 'la carte du pays : un doigt la déplace, deux doigts zooment, M la ferme' },
   { nom: 'Tab', touche: REGLAGES.toucheMenu, signe: '.lignes', zone: 'haut', place: [1.8, 0], gros: 0.8, fait: 'le petit menu (changer de vue, DeLorean, code de triche…) : touche une ligne' },
   // les boutons des héros, en bas au milieu, dans cet ordre (la rangée du bas d'abord), seulement quand ils servent
+  // Ctrl : l'esquive de Spiderman, seulement pendant le picotement de son sens d'araignée (le premier, toujours jaune : vite !)
+  { nom: 'Ctrl', dit: 'Esquive', touche: 'ControlLeft', zone: 'milieu', si: () => peutEsquiver(), allume: () => true },
   // H : mettre ou enlever son costume (Batman, Superman), appeler son armure ou en sortir (Iron Man)
   { nom: 'H', dit: 'Costume', touche: 'KeyH', zone: 'milieu', si: () => peutCostume() },
   { nom: 'H', dit: 'Armure', touche: 'KeyH', zone: 'milieu', si: () => peutArmure() },
@@ -3962,15 +4185,23 @@ const BOUTONS_TACTILES = [
   { nom: 'R', dit: 'Saut', touche: 'KeyR', zone: 'milieu', si: () => !!J.voiture?.type.saut },
   { nom: 'R', dit: 'Virage', touche: 'KeyR', zone: 'milieu', si: () => !!J.voiture?.type.grappin },
   { nom: 'R', dit: 'Peaux', touche: 'KeyR', zone: 'milieu', si: () => !!J.voiture?.forme.rando && !J.telesiege, allume: () => !!J.voiture?.montee },
+  { nom: 'R', dit: 'Toile', touche: 'KeyR', zone: 'milieu', si: () => !!J.voiture?.type.toileCapot },   // (la Spider-Mobile : une toile du capot la catapulte en avant)
   // B : la Batmobile arrive à côté de toi (Batman en costume, dès qu'il en a une ; ou le code BATMAN) ; le super-cri de Superman
   { nom: 'B', dit: 'Batmobile', touche: 'KeyB', zone: 'milieu', si: () => !chezClark && TRICHES.some(t => t.actif && t.voiture) && (!sansBatmobile() || (!!entree && !entree.v)) && libreAPied() },   // (entree : la mission du mur de feu, où B la fait arriver la première fois)
   { nom: 'B', dit: 'Cri', touche: 'KeyB', zone: 'milieu', si: () => chezClark && enCostumeHeros() && achete('cri') && !J.voiture && !J.robot },
-  // K : un fumigène (Batman) ; Krypto, le super-chien (Superman : il vient, ou il rentre)
+  { nom: 'B', dit: 'Spider-Mobile', touche: 'KeyB', zone: 'milieu', si: () => chezPeter && enCostumeHeros() && achete('mobile') && libreAPied() },
+  // K : un fumigène (Batman) ; Krypto, le super-chien (Superman : il vient, ou il rentre) ; le drone araignée (Spiderman : pareil)
   { nom: 'K', dit: 'Fumigène', touche: 'KeyK', zone: 'milieu', si: () => chezWayne && enCostumeHeros() && achete('fumigene') && libreAPied() },
   { nom: 'K', dit: 'Krypto', touche: 'KeyK', zone: 'milieu', si: () => chezClark && achete('krypto'), allume: () => star.kryptoLa },
+  { nom: 'K', dit: 'Drone', touche: 'KeyK', zone: 'milieu', si: () => chezPeter && achete('drone'), allume: () => avengers.droneLa },
+  // X et O : les pouvoirs de Miles Morales (Spiderman, dans son costume) : la décharge de venin, le camouflage
+  { nom: 'X', dit: 'Venin', touche: 'KeyX', zone: 'milieu', si: () => chezPeter && enCostumeHeros() && !!costumePorte()?.miles && libreAPied() },
+  { nom: 'O', dit: 'Camouflage', touche: 'KeyO', zone: 'milieu', si: () => chezPeter && enCostumeHeros() && !!costumePorte()?.miles && libreAPied(), allume: () => avengers.camouflage > 0 },
   // O : la vision de détective (Batman), la vision à rayons X (Superman)
   { nom: 'O', dit: 'Détective', touche: 'KeyO', zone: 'milieu', si: () => chezWayne && (wayne.detective || (enCostumeHeros() && achete('vision'))), allume: () => wayne.detective },
   { nom: 'O', dit: 'Rayons X', touche: 'KeyO', zone: 'milieu', si: () => chezClark && (star.voitRayonsX || (enCostumeHeros() && achete('rayonsX'))), allume: () => star.voitRayonsX },
+  // I : l'appareil photo de Peter Parker (au chapitre de Spiderman, en civil comme en costume, à pied) : le poser, ou le reprendre
+  { nom: 'I', dit: 'Photo', touche: 'KeyI', zone: 'milieu', si: () => chezPeter && libreAPied(), allume: () => !!appareil },
   // L : le masque d'Iron Man (au chapitre d'Iron Man, il est dans le petit menu) ; 9 : les armes des héros (yeux laser, batarangs, filets, toile...)
   { nom: 'L', dit: 'Masque', touche: 'KeyL', zone: 'milieu', si: () => ironmanLibre() && !chezStark },
   { nom: '9', dit: 'Armes', touche: 'Digit9', zone: 'milieu', si: () => !J.voiture && !J.robot && ARMES.some((a, i) => pouvoirArme(a) && J.possede[i]) },
@@ -4027,6 +4258,14 @@ const ARMES = [
   // toile (la touche G fait pareil). Sur une voiture, à « porteeVoiture » mètres au plus : elle l'attrape. Garde le bouton enfoncé pour la
   // faire tourner autour de toi, lâche-le pour la lancer
   { nom: "Toile d'araignée",    modele: null,       degats: 0,   cadence: 0.35, portee: 300, porteeVoiture: 90, toile: true },
+  // les gadgets de toile de Spiderman (au chapitre de Spiderman, en costume, une fois achetés au magasin de la tour des Avengers : GADGETS_AVENGERS).
+  // Ils volent comme un filet, jusqu'à « portee » mètres :
+  //   impact: true : la toile d'impact, une boule de toile qui colle le méchant touché au mur (ou au sol) juste derrière lui : il est assommé,
+  //     emballé. Un grand méchant (un boss) perd seulement « degats » points, et reste collé « duree » secondes. Un passant est emballé, sans mal
+  //   bombe: true : la toile-bombe, qui éclate en arrivant et emballe tout le monde à moins de « rayon » mètres, « duree » secondes (comme un
+  //     filet : ils ne bougent plus et ne tirent plus) ; les méchants y perdent « degats » points, les passants rien
+  { nom: "Toile d'impact",      modele: null,       degats: 60,  cadence: 0.6,  portee: 40, impact: true, duree: 3 },
+  { nom: 'Toile-bombe',         modele: null,       degats: 25,  cadence: 1.5,  portee: 40, bombe: true, rayon: 5, duree: 10 },
 ];
 // Les objets de valeur qu'on vole dans les immeubles où l'on entre, et ce qu'ils rapportent. Change les prix, ou ajoute une ligne
 // avec une de ces formes : collier, montre, bague, diamant, lingot, billets, console, portable, telephone
@@ -4181,6 +4420,12 @@ const VOITURES = [
     son: { grave: 14, aigu: 24, rapports: 1, rauque: 1, volume: 0.09, petarade: true } },
   { nom: 'Bus de Metropolis', modele: 'bus', vitesse: 26, acceleration: 7, virage: 0.75, chance: 0, couleurs: ['#2f6fd0'],
     son: { grave: 30, aigu: 110, rapports: 5, rauque: 0.7, volume: 0.07 } },
+  // la Spider-Mobile (New York) : le buggy rouge et bleu des vieilles BD de Spiderman, une araignée sur le capot. On l'achète au magasin de la
+  // tour des Avengers (SPIDERMOBILE), puis, en costume, B la fait venir à côté de toi. toileCapot : la touche R tire une toile du capot vers
+  // un immeuble devant elle (à « portee » mètres au plus), qui la catapulte en avant (« elan » m/s de plus, jusqu'à « max » fois sa vitesse) ;
+  // puis il faut « recharge » secondes. La nuit, son projecteur dessine l'araignée rouge sur les murs et les nuages
+  { nom: 'Spider-Mobile', modele: 'spidermobile', vitesse: 44, acceleration: 22, virage: 1.3, chance: 0, couleurs: ['#c8141c'], toileCapot: { portee: 90, elan: 18, max: 1.5, recharge: 4 },
+    son: { grave: 48, aigu: 260, rapports: 5, rauque: 0.8, volume: 0.06, petarade: true } },
 ];
 
 // =====================================================================
@@ -4191,6 +4436,9 @@ const VOITURES = [
 //  precision : sa chance de te toucher quand tu es près (1 = il ne rate jamais) ; elle baisse quand tu es loin
 //  vue : jusqu'où il te voit, en mètres     tir : les secondes entre deux tirs (au hasard entre les deux nombres)
 //  vitesse : en m/s, quand il te court après
+//  sens: false : au chapitre de Spiderman, son sens d'araignée ne le sent pas venir (pas de picotement quand il va tirer ou frapper : Venom).
+//    Sans : le picotement vient juste avant chacun de ses tirs, coups ou morsures (voir REGLAGES.sensAraignee). Une mission peut aussi le
+//    déclencher elle-même, pour ce que lance un boss (picoter, dans « Le magasin de la tour des Avengers »)
 //  À la mitraillette ou au fusil d'assaut, les vigiles, les policiers d'élite, les gangs et les militaires tirent en rafales de 3 à 5 balles.
 // =====================================================================
 const ENNEMIS = {
@@ -6051,11 +6299,14 @@ const COSTUME_FAIT_MAISON_GWEN = { nom: 'Fait maison de Gwen', sweat: '#f2f2ee',
 // au chapitre de Spiderman, Peter Parker (ou Gwen Stacy) commence en civil : ni toile, ni murs, et tomber de haut fait mal. H : son costume
 const chezPeter = CHAPITRE.triche === 'SPIDERMAN';
 // le costume de Spiderman qu'il met : au chapitre de Spiderman, le fait maison (celui de Gwen, avec la fille du menu) ; ailleurs, le classique
-const costumeSpiderman = () => !chezPeter ? COSTUME_SPIDERMAN : fille() ? COSTUME_FAIT_MAISON_GWEN : COSTUME_FAIT_MAISON;
-// habille b (B.J.) en Spiderman, avec le costume C
+// (au chapitre de Spiderman : celui qu'il a choisi au magasin de la tour des Avengers, avec la touche J ; voir COSTUMES_AVENGERS)
+const costumeSpiderman = () => !chezPeter ? COSTUME_SPIDERMAN : costumeDeAvengers(avengers.costume);
+// habille b (B.J., ou un mannequin du magasin de la tour des Avengers) en Spiderman, avec le costume C
 function habillerSpiderman(b, C) {
   for (const o of [b.sac, b.serreTete, b.bataille, ...(b.tiges || [])]) if (o) o.visible = false;   // (ce qu'il porte en civil : son sac à dos...)
+  b.pattes = null;   // (les pattes de métal de l'Iron Spider : voir habillerCollant)
   if (C.sweat) { habillerFaitMaison(b, C); return; }
+  if (DESSINS_SPIDER[C.dessin]) { habillerCollant(b, C.dessin); return; }   // (les costumes du magasin de la tour des Avengers ; sinon, le classique)
   const rouge = '#c8141c', bleu = '#1a3a9a', noir = '#101014';
   // les fils de la toile, sur le tissu rouge : des traits de haut en bas, reliés par des petits arcs qui pendent
   const fils = (g, l, h) => {
@@ -6124,6 +6375,208 @@ function habillerFaitMaison(b, C) {
   GEO.capucheTete ||= new THREE.SphereGeometry(0.15, 16, 10, Math.PI / 2 + 0.95, 2 * Math.PI - 1.9, 0, Math.PI * 0.72).scale(0.98, 1.06, 1.08);
   if (C.capuche) accessoire(GEO.capucheTete, C.sweat, b.tete, 0, 0.012, -0.012).material = mat(C.capuche === true ? C.sweat : C.capuche, { side: THREE.DoubleSide, roughness: 1 });
   else accessoire(GEO.capucheDos, C.sweat, b.torse, 0, 0.27, -0.12).material = mat(C.sweat, { roughness: 1 });
+}
+// LE MAGASIN DE LA TOUR DES AVENGERS, au chapitre de Spiderman : dans le hall de la tour des Avengers (A sur la carte de New York), où Tony
+// Stark t'attend. Il n'ouvre qu'après ta première mission. E devant un stand : l'acheter, ou choisir ce que tu as déjà. Ce que tu achètes
+// reste à toi, même si tu changes de chapitre et que tu reviens. Tout va dans ces tableaux : change les prix, ou invente les tiens !
+// LES COSTUMES : le premier, tu l'as (le fait maison, celui de ta 1re mission ; avec la fille du menu, celui de Gwen) ; le classique, Tony
+// Stark te l'offre à la fin de la mission du ferry (mission: true : pas à vendre) ; les autres s'achètent. J : passer au costume suivant (en
+// costume, tu te changes tout de suite, dans ton cocon de toile ; en civil, H le mettra)
+//  nom, prix (0 : le premier) ; fille : ce qui change avec la fille du menu (les autres costumes lui vont aussi, sur son corps à elle)
+//  dessin : à quoi il ressemble (DESSINS_SPIDER, juste en dessous : 'gwen', 'iron spider', '2099', 'noir', 'punk', 'miles' ; sans : le classique)
+//  protection : la part des dégâts que tu prends (0.5 = la moitié ; sans : tout) ; poings : tes coups de poing font tant de fois plus mal
+//    (attention : au-delà de 50 points, un seul coup de poing assomme un passant, et c'est une victime) ; vitesse : à pied (1.2 = 20 % plus
+//    vite) ; grimpe : sur les murs (1.5 = 50 % plus vite) ; toile : ta toile porte tant de fois plus loin
+//  pattes : quatre pattes de métal dans ton dos frappent toutes seules les méchants tout près (Iron Spider) : à « portee » mètres, « degats »
+//    points, toutes les « cadence » secondes
+//  guitare : ta guitare, au corps à corps (les poings en main), fait un grand coup de son qui repousse les méchants autour de toi, à « rayon »
+//    mètres (« degats » points, « force » : comme ils volent loin ; puis il faut « recharge » secondes : entre deux, un coup de poing) (Spider-Punk)
+//  miles: true : le camouflage (touche O) et la décharge de venin (touche X) de Miles Morales (voir POUVOIRS_MILES)
+//  (les mannequins sont en rang au milieu du hall : plus il y a de costumes, plus ils sont serrés ; une dizaine au plus)
+const COSTUMES_AVENGERS = [
+  { ...COSTUME_FAIT_MAISON, prix: 0, fille: COSTUME_FAIT_MAISON_GWEN },
+  { nom: 'Costume classique', mission: true, protection: 0.8, fille: { nom: 'Spider-Gwen', dessin: 'gwen' } },
+  { nom: 'Iron Spider', prix: 90000, dessin: 'iron spider', protection: 0.45, grimpe: 1.6, pattes: { portee: 3.5, degats: 25, cadence: 0.8 } },
+  { nom: 'Spider-Man 2099', prix: 45000, dessin: '2099', poings: 1.6, vitesse: 1.25 },
+  { nom: 'Costume noir', prix: 35000, dessin: 'noir', poings: 1.4, toile: 1.4 },
+  { nom: 'Spider-Punk', prix: 25000, dessin: 'punk', guitare: { rayon: 4.5, degats: 30, force: 9, recharge: 1.2 } },
+  { nom: 'Miles Morales', prix: 65000, dessin: 'miles', miles: true },
+];
+// LES GADGETS DE TOILE : une fois achetés, ils marchent quand tu es en costume
+//  impact (touche 9) : les toiles d'impact, une arme de plus (dans ARMES : « Toile d'impact ») : le méchant touché est collé au mur derrière lui
+//  bombe (touche 9) : la toile-bombe (dans ARMES : « Toile-bombe ») : elle éclate et emballe tout le monde autour
+//  ailes : les ailes de toile, sous tes bras. En l'air, garde Maj enfoncé : tu planes (comme la cape de Batman), à « vitesse » m/s, en
+//    descendant de « chute » m/s
+//  drone (touche K) : le drone araignée, un petit drone rouge qui vole avec toi et pique d'une décharge les méchants à moins de « portee »
+//    mètres de toi (« degats » points, toutes les « decharge » secondes ; ils sont un instant paralysés). K : il vient, ou il s'en va
+//  (change leurs nombres et leurs prix ; un gadget de plus aurait son socle, mais il ne ferait rien : ce qu'il fait est dans le code)
+const GADGETS_AVENGERS = {
+  impact: { nom: "Toiles d'impact", prix: 20000 },
+  bombe:  { nom: 'Toile-bombe', prix: 30000 },
+  ailes:  { nom: 'Ailes de toile', prix: 25000, vitesse: 18, chute: 2.2 },
+  drone:  { nom: 'Drone araignée', prix: 50000, degats: 25, decharge: 1.2, portee: 30, vitesse: 24 },
+};
+// LES AMÉLIORATIONS, niveau par niveau (prix : celui de chaque niveau, à partir du 2e : ajoute un prix, tu as un niveau de plus !)
+//  vie : à chaque niveau, « vie » points de vie en plus (au 1er niveau : REGLAGES.viesJoueur)
+//  toile : à chaque niveau, ta toile porte « portee » fois plus loin, et tu te balances « vitesse » fois plus vite
+//  force : à chaque niveau, en costume, tes coups de poing font « poings » fois plus mal
+//  sens : ton sens d'araignée. À chaque niveau, le picotement vient « fenetre » fois plus tôt, et l'esquive va « esquive » fois plus loin
+//  (une amélioration de plus aurait son socle, mais ne changerait rien sans code : ajoute plutôt des niveaux. 5 socles au plus)
+const AMELIORATIONS_AVENGERS = {
+  vie:   { nom: 'Vie', prix: [10000, 20000, 40000], vie: 25 },
+  toile: { nom: 'Toile', prix: [8000, 15000, 25000], portee: 1.25, vitesse: 1.15 },
+  force: { nom: 'Force', prix: [8000, 15000, 25000], poings: 1.25 },
+  sens:  { nom: "Sens d'araignée", prix: [8000, 15000, 25000], fenetre: 1.15, esquive: 1.2 },
+};
+// LA SPIDER-MOBILE : le buggy rouge et bleu des vieilles BD (voir VOITURES : « Spider-Mobile », et son pouvoir, toileCapot). Une fois achetée,
+// en costume, la touche B la fait venir à côté de toi (comme la Batmobile)
+const SPIDERMOBILE = { voiture: 'Spider-Mobile', prix: 35000 };
+// LES POUVOIRS DE MILES MORALES (dans son costume : miles: true, dans COSTUMES_AVENGERS)
+//  camouflage (touche O) : pendant « duree » secondes, tu es presque invisible : les méchants ne te voient plus (comme le code INVISIBLE). Puis
+//    il faut « recharge » secondes
+//  venin (touche X) : une décharge électrique tout autour de toi : les méchants à moins de « rayon » mètres perdent « degats » points et sont
+//    paralysés « paralyse » secondes (les passants ont seulement peur). Puis il faut « recharge » secondes
+const POUVOIRS_MILES = { camouflage: { duree: 6, recharge: 12 }, venin: { rayon: 5, degats: 60, paralyse: 3, recharge: 5 } };
+// Ce que Peter Parker (ou Gwen Stacy) a au magasin de la tour des Avengers (la partie s'en souvient : voir « Le magasin de la tour des
+// Avengers », plus bas) : costumes (les numéros, dans COSTUMES_AVENGERS, de ceux qu'il a) et costume (celui qu'il a choisi, J) ; impact,
+// bombe, ailes, drone : les GADGETS_AVENGERS qu'il a ; vie, toile, force, sens : le niveau de chaque amélioration (de 1 au dernier) ; mobile :
+// il a la Spider-Mobile ; droneLa : le drone araignée est avec lui (K) ; photos : celles de l'appareil, pas encore vendues ({ v : son prix,
+// i : l'image }). Et pendant le jeu : camouflage (les secondes de camouflage qui restent), tCamouflage, tVenin, tGuitare (les secondes avant
+// le suivant)
+const avengers = { costumes: [0], costume: 0, mobile: false, droneLa: true, photos: [], camouflage: 0, tCamouflage: 0, tVenin: 0, tGuitare: 0 };
+for (const c in GADGETS_AVENGERS) avengers[c] = false;
+for (const c in AMELIORATIONS_AVENGERS) avengers[c] = 1;
+// un costume (son numéro dans COSTUMES_AVENGERS), tel qu'il le porte : avec la fille du menu, ce que « fille » y change
+const costumeDeAvengers = k => { const C = COSTUMES_AVENGERS[k] || COSTUMES_AVENGERS[0]; return fille() && C.fille ? { ...C, ...C.fille } : C; };
+// LES DESSINS DES AUTRES COSTUMES DE SPIDERMAN (COSTUMES_AVENGERS : dessin). La couleur de chaque partie :
+//  fond (le torse), fils (les fils de la toile, sur le fond ; sans : pas de fils), cotes (les côtés du torse, sous les bras), brasHaut, brasBas,
+//  mains, jambesHaut, jambesBas, pieds, bassin, ceinture ('tissu' : le tissu du costume, de la couleur « tissu », avec ses fils « filsTissu »),
+//  cagoule, filsCagoule (la tête), yeux, bordYeux (formeYeux : 'grands', ou '2099', en pointe)
+//  araignee : { forme, couleur } sur la poitrine (forme : 'petite', 'grande', '2099' ou 'miles') ; dos : la même dans le dos, de cette couleur
+//  metal: true : il brille comme du métal ; et ce qu'il a en plus : capuche (Spider-Gwen : { dehors, dedans, bord }), pattes (les quatre
+//  pattes de métal de l'Iron Spider : leur couleur), griffes (Spider-Man 2099), veste (la veste en jean de Spider-Punk), crete (sa crête
+//  iroquoise, qui dépasse du masque), guitare (sa guitare, dans son dos)
+const DESSINS_SPIDER = {
+  gwen: { fond: '#f2f2ee', cotes: '#18181d', brasHaut: '#f2f2ee', brasBas: 'tissu', mains: '#18181d', jambesHaut: '#f2f2ee', jambesBas: 'tissu', pieds: '#ff6ab0',
+    tissu: '#18181d', filsTissu: '#2ec8c8', bassin: '#f2f2ee', ceinture: '#f2f2ee', cagoule: '#f4f4f0', filsCagoule: '#2ec8c8', yeux: '#f8f8f4', bordYeux: '#18181d',
+    capuche: { dehors: '#f2f2ee', dedans: '#ff5aa8', bord: '#2ec8c8' } },
+  'iron spider': { fond: '#b31620', fils: '#d9a62a', cotes: '#d9a62a', brasHaut: '#d9a62a', brasBas: '#b31620', mains: '#b31620', jambesHaut: '#b31620', jambesBas: '#d9a62a',
+    pieds: '#b31620', bassin: '#b31620', ceinture: '#d9a62a', cagoule: '#b31620', filsCagoule: '#d9a62a', yeux: '#f6f6f2', bordYeux: '#d9a62a', metal: true,
+    araignee: { forme: 'grande', couleur: '#e8b838' }, dos: '#e8b838', pattes: '#d9a62a' },
+  '2099': { fond: '#18204c', cotes: '#0e1230', brasHaut: '#18204c', brasBas: '#18204c', mains: '#18204c', jambesHaut: '#18204c', jambesBas: '#18204c', pieds: '#c8141c',
+    bassin: '#18204c', ceinture: '#18204c', cagoule: '#18204c', yeux: '#e01818', formeYeux: '2099', araignee: { forme: '2099', couleur: '#d81a1a' }, dos: '#d81a1a', griffes: '#d81a1a' },
+  noir: { fond: '#121216', fils: '#24242c', brasHaut: '#121216', brasBas: 'tissu', mains: '#121216', jambesHaut: '#121216', jambesBas: 'tissu', pieds: '#121216',
+    tissu: '#121216', filsTissu: '#24242c', bassin: '#121216', ceinture: '#121216', cagoule: '#121216', filsCagoule: '#24242c', yeux: '#f6f6f2', bordYeux: '#121216',
+    araignee: { forme: 'grande', couleur: '#f2f2ee' }, dos: '#f2f2ee' },
+  punk: { fond: '#c8141c', fils: '#101014', veste: '#3c5e8e', brasHaut: 'tissu', brasBas: 'tissu', mains: '#101014', jambesHaut: '#1e2c58', jambesBas: '#1e2c58', pieds: '#101014',
+    tissu: '#c8141c', filsTissu: '#101014', bassin: '#1e2c58', ceinture: '#101014', cagoule: '#c8141c', filsCagoule: '#101014', yeux: '#f6f6f2', bordYeux: '#101014',
+    crete: '#141418', guitare: '#2a5ad8' },
+  miles: { fond: '#111115', fils: '#c8141c', brasHaut: '#111115', brasBas: 'tissu', mains: '#c8141c', jambesHaut: '#111115', jambesBas: 'tissu', pieds: '#111115',
+    tissu: '#111115', filsTissu: '#c8141c', bassin: '#111115', ceinture: '#111115', cagoule: '#111115', filsCagoule: '#c8141c', yeux: '#f6f6f2', bordYeux: '#111115',
+    araignee: { forme: 'miles', couleur: '#d01818' } },
+};
+// l'araignée d'un costume, dessinée autour du point (0, 0) d'une image (forme : 'petite', 'grande', '2099' ou 'miles')
+function dessinAraignee(g, forme, couleur) {
+  g.fillStyle = g.strokeStyle = couleur; g.lineCap = g.lineJoin = 'round';
+  if (forme === '2099') { // une araignée anguleuse, comme une tête de mort, ses pattes qui filent vers les épaules et vers les hanches
+    g.beginPath(); for (const [x, y] of [[-15, -22], [15, -22], [21, -6], [0, 30], [-21, -6]]) g.lineTo(x, y); g.closePath(); g.fill();
+    g.lineWidth = 7; for (const c of [-1, 1]) for (const [x0, y0, x1, y1, x2, y2] of [[12, -18, 30, -40, 58, -44], [16, -8, 40, -14, 62, -2], [12, 4, 34, 18, 56, 34], [6, 14, 18, 36, 34, 60]]) {
+      g.beginPath(); g.moveTo(x0 * c, y0); g.quadraticCurveTo(x1 * c, y1, x2 * c, y2); g.stroke(); }
+    g.globalCompositeOperation = 'destination-out';   // les yeux, troués (on voit le costume à travers)
+    for (const c of [-1, 1]) { g.beginPath(); g.moveTo(3 * c, -12); g.lineTo(13 * c, -16); g.lineTo(10 * c, -6); g.closePath(); g.fill(); }
+    g.globalCompositeOperation = 'source-over';
+    return;
+  }
+  const [tete, ventre, e, pattes] = forme === 'grande' ? [[0, -13, 11, 13], [0, 17, 14, 24], 7, [[-10, 30, -30, 52, -62], [-4, 42, -10, 64, -22], [4, 42, 14, 64, 34], [10, 28, 36, 40, 68]]]
+    : forme === 'miles' ? [[0, -9, 7, 9], [0, 12, 8, 16], 4, [[-7, 24, -24, 32, -46], [-3, 30, -10, 46, -24], [3, 30, 10, 46, 22], [7, 22, 26, 28, 50]]]
+    : [[0, -10, 9, 11], [0, 14, 11, 19], 5, [[-8, 24, -22, 34, -42], [-4, 30, -8, 47, -18], [2, 30, 12, 47, 26], [6, 22, 26, 30, 50]]];
+  g.lineWidth = e;
+  g.beginPath(); g.ellipse(tete[0], tete[1], tete[2], tete[3], 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(ventre[0], ventre[1], ventre[2], ventre[3], 0, 0, 7); g.fill();
+  for (const c of [-1, 1]) for (const [y0, x1, y1, x2, y2] of pattes) { g.beginPath(); g.moveTo(0, y0); g.lineTo(x1 * c, y1); g.lineTo(x2 * c, y2); g.stroke(); }   // les 8 pattes, pliées
+}
+// les fils de la toile, sur un tissu : des traits de haut en bas, reliés par de petits arcs qui pendent (pas : leur écart ; e : leur épaisseur)
+function filsToile(g, l, h, couleur, pas = 16, e = 1.2) {
+  g.strokeStyle = couleur; g.lineWidth = e;
+  for (let x = 0; x <= l; x += pas) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+  for (let y = 6; y < h; y += pas - 2) for (let x = 0; x < l; x += pas) { g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + pas / 2, y + 6, x + pas, y); g.stroke(); }
+}
+// habille b en Spiderman, avec le dessin d'un costume du magasin de la tour des Avengers (DESSINS_SPIDER[dessin])
+function habillerCollant(b, dessin) {
+  const P = DESSINS_SPIDER[dessin], cle = 'spider ' + dessin, M = P.metal ? { metalness: 0.65, roughness: 0.3 } : {};
+  const tissu = TISSUS[cle + ' tissu'] ||= std(toile(64, 64, (g, l, h) => { g.fillStyle = P.tissu || P.fond; g.fillRect(0, 0, l, h); if (P.filsTissu) filsToile(g, l, h, P.filsTissu); }), { bumpScale: 0.02, ...M });
+  const couleur = c => c === 'tissu' ? tissu : mat(c, M);
+  // le torse : le devant est à gauche de l'image (et tout à droite), le dos au milieu
+  b.torse.material = TISSUS[cle + ' torse'] ||= std(toile(128, 128, (g, l, h) => {
+    g.fillStyle = P.fond; g.fillRect(0, 0, l, h);
+    if (P.fils) filsToile(g, l, h, P.fils);
+    if (P.cotes) { g.fillStyle = P.cotes; for (const x of [32, 96]) g.fillRect(x - 15, 46, 30, h); }   // les côtés, sous les bras
+    if (P.dos) { g.save(); g.translate(64, 46); g.scale(0.48, 0.48); dessinAraignee(g, P.araignee.forme, P.dos); g.restore(); }   // l'araignée, dans le dos
+    if (P.veste) { // la veste en jean sans manches de Spider-Punk, ouverte sur le tissu rouge : ses coutures, ses clous, ses épingles et ses badges
+      g.fillStyle = P.veste; g.fillRect(14, 0, 100, h); grain(g, l, h, 500, 0.07);
+      g.fillStyle = P.fond; for (const x of [0, l]) g.fillRect(x - 14, 0, 28, h);   // (ouverte devant : le tissu rouge au milieu)
+      if (P.fils) { g.save(); g.beginPath(); g.rect(0, 0, 14, h); g.rect(l - 14, 0, 14, h); g.clip(); filsToile(g, l, h, P.fils); g.restore(); }
+      g.strokeStyle = 'rgba(240,220,160,.7)'; g.setLineDash([3, 2]); g.lineWidth = 1.2;
+      for (const x of [16, 112, 64]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } g.setLineDash([]);
+      g.fillStyle = '#d8d8dc'; for (let y = 6; y < h; y += 9) for (const x of [18, 110]) { g.beginPath(); g.arc(x, y, 2, 0, 7); g.fill(); }   // les clous, le long des bords
+      for (let x = 22; x < 108; x += 8) { g.beginPath(); g.arc(x, 4, 1.8, 0, 7); g.fill(); }                                                  // et sur les épaules
+      g.strokeStyle = '#e8e8ec'; g.lineWidth = 1.5; for (const [x, y] of [[26, 30], [100, 40], [56, 70], [80, 24]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 7, y + 9); g.stroke(); }   // les épingles à nourrice
+      for (const [x, y, c] of [[28, 56, '#f0c020'], [98, 64, '#e8e8e8'], [64, 30, '#d82020']]) { g.fillStyle = c; g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); g.fillStyle = '#101014'; g.fillRect(x - 3, y - 1, 6, 2); }   // les badges
+    }
+  }), { bumpScale: 0.02, ...M });
+  b.bassin.material = couleur(P.bassin); b.ceinture.material = couleur(P.ceinture);
+  for (const m of [b.brasD, b.brasG]) { m.haut.material = couleur(P.brasHaut); m.bas.material = couleur(P.brasBas); m.main.material = couleur(P.mains); }
+  for (const j of [b.jambeD, b.jambeG]) { j.haut.material = couleur(P.jambesHaut); j.bas.material = couleur(P.jambesBas); j.chaussure.material = couleur(P.pieds); }
+  // l'araignée, sur la poitrine (là où rien n'est dessiné, on voit le costume à travers)
+  if (P.araignee) accessoire(GEO.blason, P.araignee.couleur, b.torse, 0, 0, 0).material = TISSUS[cle + ' araignée'] ||= std(toile(128, 128, g => {
+    g.translate(64, 58); dessinAraignee(g, P.araignee.forme, P.araignee.couleur);
+  }), { alphaTest: 0.5, bumpScale: 0.01, ...M });
+  // la cagoule : toute la tête (et le cou), ses fils, et ses yeux (le devant de la tête est au quart de l'image)
+  b.cheveux.visible = false; if (b.lunettes) b.lunettes.visible = false;
+  b.cou.material = couleur(P.cagoule); for (const o of b.tete.children) if (o.userData.habit && o !== b.cheveux) o.material = couleur(P.cagoule);
+  b.tete.material = TISSUS[cle + ' cagoule'] ||= new THREE.MeshStandardMaterial({ roughness: P.metal ? 0.3 : 0.75, metalness: P.metal ? 0.55 : 0, map: toile(256, 128, (g, l, h) => {
+    g.fillStyle = P.cagoule; g.fillRect(0, 0, l, h);
+    if (P.filsCagoule) filsToile(g, l, h, P.filsCagoule);
+    for (const c of [-1, 1]) {
+      g.save(); g.translate(64 + 17 * c, 58);
+      if (P.formeYeux === '2099') { g.beginPath(); for (const [x, y] of [[-10, 2], [12, -9], [9, 4], [-6, 8]]) g.lineTo(x * c, y); g.closePath(); g.fillStyle = P.yeux; g.fill(); }   // en pointe
+      else { g.rotate(-0.42 * c); g.beginPath(); g.ellipse(0, 0, 13, 8, 0, 0, 7); g.fillStyle = P.yeux; g.fill(); g.lineWidth = 3.5; g.strokeStyle = P.bordYeux; g.stroke(); }
+      g.restore();
+    }
+  }) });
+  if (P.capuche) { // Spider-Gwen : sa capuche sur la tête, blanche dehors, rose dedans, bordée de turquoise
+    GEO.capucheTete ||= new THREE.SphereGeometry(0.15, 16, 10, Math.PI / 2 + 0.95, 2 * Math.PI - 1.9, 0, Math.PI * 0.72).scale(0.98, 1.06, 1.08);
+    GEO.capucheDedans ||= GEO.capucheTete.clone().scale(0.95, 0.96, 0.95);
+    GEO.bordCapuche ||= new THREE.TorusGeometry(0.118, 0.011, 5, 22, Math.PI * 1.45).rotateZ(-Math.PI * 0.225).scale(0.85, 1.05, 1).translate(0, 0.012, 0.088);
+    accessoire(GEO.capucheTete, P.capuche.dehors, b.tete, 0, 0.012, -0.012).material = mat(P.capuche.dehors, { side: THREE.DoubleSide, roughness: 1 });
+    accessoire(GEO.capucheDedans, P.capuche.dedans, b.tete, 0, 0.012, -0.012).material = mat(P.capuche.dedans, { side: THREE.DoubleSide, roughness: 1 });
+    accessoire(GEO.bordCapuche, P.capuche.bord, b.tete, 0, 0, 0);
+  }
+  if (P.pattes) { // l'Iron Spider : quatre pattes de métal dorées qui sortent du dos, et montent au-dessus de ses épaules (patte : le haut ; pointe : le bas)
+    GEO.patteIron ||= new THREE.CylinderGeometry(0.016, 0.026, 0.48, 6).translate(0, 0.24, 0);
+    GEO.pointeIron ||= mergeGeometries([new THREE.SphereGeometry(0.03, 8, 6), new THREE.ConeGeometry(0.02, 0.5, 6).translate(0, 0.25, 0)]);
+    const or = mat(P.pattes, { metalness: 0.85, roughness: 0.25 });
+    b.pattes = [[-1, 0.07, 0], [1, 0.07, 0], [-1, -0.05, 1], [1, -0.05, 1]].map(([c, y, bas]) => {
+      const p = accessoire(GEO.patteIron, P.pattes, b.torse, 0.06 * c, 0.2 + y, -0.14); p.material = or;
+      const q = accessoire(GEO.pointeIron, P.pattes, p, 0, 0.48, 0); q.material = or;
+      const repos = { px: -0.55 - 0.5 * bas, pz: -0.85 * c, qz: 2.0 * c, qx: 0.3 };   // (repliées : elles montent derrière lui, puis redescendent vers l'extérieur)
+      p.rotation.set(repos.px, 0, repos.pz); q.rotation.set(repos.qx, 0, repos.qz);
+      return { p, q, c, repos, frappe: 0 };
+    });
+  }
+  if (P.griffes) { // Spider-Man 2099 : trois griffes rouges sur le dessus de chaque avant-bras, près du poignet
+    GEO.griffe ||= new THREE.ConeGeometry(0.012, 0.09, 5).rotateX(Math.PI / 2);
+    for (const [m, c] of [[b.brasD, -1], [b.brasG, 1]]) for (const k of [-1, 0, 1]) accessoire(GEO.griffe, P.griffes, m.pli, 0.045 * c, -0.2 + 0.02 * k, 0.012 * k).rotation.set(0.9, 0.5 * c, 0);
+  }
+  if (P.crete) { // Spider-Punk : sa crête iroquoise, des piques qui dépassent du masque, de l'avant à l'arrière
+    GEO.pique ||= new THREE.ConeGeometry(0.022, 0.12, 5).translate(0, 0.06, 0);
+    for (let k = 0; k < 7; k++) { const a = -0.9 + k * 0.3; accessoire(GEO.pique, P.crete, b.tete, 0, Math.cos(a) * 0.118, Math.sin(a) * 0.118 - 0.005).rotation.x = a; }
+  }
+  if (P.guitare) { // et sa guitare, dans son dos, de travers : le corps bleu, le manche noir
+    GEO.guitare ||= mergeGeometries([new THREE.CylinderGeometry(0.15, 0.15, 0.06, 18).rotateX(Math.PI / 2).scale(1, 1.2, 1), new THREE.CylinderGeometry(0.11, 0.11, 0.06, 16).rotateX(Math.PI / 2).translate(0, 0.2, 0)]);
+    GEO.manche ||= new THREE.BoxGeometry(0.045, 0.5, 0.025).translate(0, 0.5, 0);
+    const corps = accessoire(GEO.guitare, P.guitare, b.torse, 0.04, -0.04, -0.21); corps.rotation.z = 0.75; corps.material = mat(P.guitare, { metalness: 0.3, roughness: 0.35 });
+    accessoire(GEO.manche, '#141418', corps, 0, 0, 0);
+  }
 }
 const cacheBatman = {};   // (les dessins de l'écusson et de la cagoule, faits une fois pour toutes)
 // LE MAGASIN DE LUCIUS FOX, au chapitre de Batman : dans le grand hall de Wayne Enterprises, au pied de la tour Wayne (⚙ sur la carte de
@@ -6558,7 +7011,7 @@ function graine(n) { return () => { n = (n + 0x6D2B79F5) | 0; let t = Math.imul(
 const hasardR = (l, rnd) => l[Math.floor(rnd() * l.length)];
 const indexArme = nom => ARMES.findIndex(a => a.nom === nom);
 // une arme qu'on n'a qu'avec un code de triche : le pouvoir que ce code doit avoir ('laser', 'eclair', 'batarang'...). Pour les autres armes : rien
-const POUVOIRS_ARMES = ['laser', 'eclair', 'grappin', 'batarang', 'filet', 'toile'];
+const POUVOIRS_ARMES = ['laser', 'eclair', 'grappin', 'batarang', 'filet', 'toile', 'impact', 'bombe'];
 const pouvoirArme = a => POUVOIRS_ARMES.find(k => a[k]) || null;
 // La construction du pays prend quelques secondes (bien plus sur un vieil ordinateur). D'un seul bloc, elle gelait la page : l'écran du
 // chapitre s'arrêtait, le menu ne répondait plus, et on croyait que le jeu avait planté. Alors elle s'arrête de temps en temps, pour rendre
@@ -8901,6 +9354,7 @@ const presentoirs = [];   // les vitrines de l'atelier de Tony Stark : une armur
 const standsStark = [];   // le magasin de Stark Industries : une armure (k) ou une amélioration sur chaque stand (voir ouvrirMagasin)
 const standsWayne = [];   // le magasin de Lucius Fox : un costume, une Batmobile, un gadget ou une amélioration sur chaque stand (voir ouvrirMagasinWayne)
 const standsStar = [];    // le magasin de S.T.A.R. Labs : un costume, un pouvoir, une amélioration ou Krypto sur chaque stand (voir ouvrirMagasinStar)
+const standsAvengers = [];   // le magasin de la tour des Avengers : un costume, un gadget, une amélioration ou la Spider-Mobile (voir ouvrirMagasinAvengers)
 const lits = [];   // les lits où B.J. dort (voir « Le jour et la nuit ») : ceux de ses villas (v dans la CARTE), de la villa de Michael et de la maison de Franklin
 const autresLits = [];   // les autres (appartements, caravane de Trevor, hôpital) : l'aide dit d'aller dormir dans une de ses villas
 let chateau = null, bunker = null;
@@ -9964,7 +10418,7 @@ function escalierRuelle(x, z, n, X) {
   }
 }
 // Le Daily Bugle (ð), le journal de J. Jonah Jameson : un vieil immeuble de pierre, et sur son toit, sa grande enseigne DAILY BUGLE sur sa
-// charpente d'acier. En bas, le hall (on y entre : c'est là que Peter vendra ses photos : dailyBugle.hall)
+// charpente d'acier. En bas, le hall (on y entre : c'est là que Peter vend ses photos à J. Jonah Jameson : dailyBugle.hall)
 let dailyBugle = null;
 function construireBugle(X, Z, rnd) {
   sol('paves', X(30), 0.21, Z(54), 56, 10);
@@ -9980,12 +10434,13 @@ function construireBugle(X, Z, rnd) {
   for (const x of [12, 30, 48]) for (const z of [20, 24]) boite('metal', X(x), yt + 0.6, Z(z), 0.3, 9, 0.3, true);
   for (const h of [3, 6.5]) boite('metal', X(30), yt + 0.6 + h, Z(22), 37, 0.25, 4.3);
   panneau('bugleGrande', X(30), yt + 6.4, Z(24.2), 36, 6);
-  dailyBugle = { x: X(30), z: Z(30), y: Y0 + 0.2, hall: b, porte: b.point(0, 0, b.iw - 1), toit: { x: X(30), z: Z(36), y: Y0 + yt + 0.6 } };
+  // (jameson : là où J. Jonah Jameson attend, derrière l'accueil : il achète les photos de Peter, voir vendrePhotos)
+  dailyBugle = { x: X(30), z: Z(30), y: Y0 + 0.2, hall: b, porte: b.point(0, 0, b.iw - 1), toit: { x: X(30), z: Z(36), y: Y0 + yt + 0.6 }, jameson: b.point(0, 0, 2.6) };
   Object.assign(lieux['ð'].find(q => q.x === X(30) && q.z === Z(30)), { z: Z(54) });
 }
 // La tour des Avengers (æ) : l'ancienne tour Stark, en verre bleu sombre, qui s'évase un peu en haut ; sur le toit, le grand A des Avengers,
-// qui brille la nuit, et la piste du Quinjet (le Quinjet y est garé : pour l'instant, un décor). En bas, le hall (le magasin de l'étape
-// suivante y sera : tourAvengers.hall). Un ascenseur monte du hall au toit
+// qui brille la nuit, et la piste du Quinjet (le Quinjet y est garé : pour l'instant, un décor). En bas, le hall, et le magasin de Spiderman
+// (tourAvengers.hall). Un ascenseur monte du hall au toit
 let tourAvengers = null;
 function construireAvengers(X, Z, rnd) {
   sol('paves', X(30), 0.21, Z(54), 56, 10);
@@ -10014,7 +10469,21 @@ function construireAvengers(X, Z, rnd) {
   ajouterGeo('lampeNuit', mergeGeometries(A).translate(X(30), Y0 + yA + 8.6, Z(28)));
   boite('metal', X(30), y, Z(28), 1, 1, 1);
   ascenseurs.push({ bas: b.point(0, 0, -b.iw + 1.2), haut: { x: X(30), z: Z(36), y: Y0 + y } });
-  tourAvengers = { x: X(30), z: Z(28), y: Y0 + 0.2, hall: b, porte: b.point(0, 0, b.iw - 1), toit: { x: X(30), z: Z(36), y: Y0 + y }, piste: { x: X(30), z: Z(53), y: Y0 + yp + 0.6 } };
+  // le magasin de la tour des Avengers (voir COSTUMES_AVENGERS, GADGETS_AVENGERS, AMELIORATIONS_AVENGERS et SPIDERMOBILE) : les costumes sur des
+  // mannequins, en rang au milieu du hall, face à la porte ; près de la porte, les gadgets (à gauche en entrant) et les améliorations (à droite)
+  // sur des socles ; la Spider-Mobile au fond, à droite de l'ascenseur. Tony Stark attend derrière l'accueil (ouvrirMagasinAvengers). On ne
+  // passe pas à travers un mannequin ni la Spider-Mobile
+  const nc = COSTUMES_AVENGERS.length;
+  COSTUMES_AVENGERS.forEach((C, k) => {
+    const q = b.point(nc > 1 ? -12 + 24 * k / (nc - 1) : 0, 0, 0.5);
+    standsAvengers.push({ sorte: 'costume', k, ...q }); ajouterCollision(q.x - 0.6, q.z - 0.6, q.x + 0.6, q.z + 0.6, q.y + 2.4, Y0);
+  });
+  Object.keys(GADGETS_AVENGERS).forEach((c, i) => standsAvengers.push({ sorte: 'gadget', cle: c, ...b.point(-6.5 - 3.2 * i, 0, 9) }));
+  Object.keys(AMELIORATIONS_AVENGERS).forEach((c, i) => standsAvengers.push({ sorte: 'amelioration', cle: c, ...b.point(6.5 + 3.2 * i, 0, 9) }));
+  { const q = b.point(-12, 0, -6.5); standsAvengers.push({ sorte: 'mobile', ...q }); ajouterCollision(q.x - 3.4, q.z - 3.4, q.x + 3.4, q.z + 3.4, q.y + 1.6, Y0); }
+  const c1 = b.point(-b.iu, 0, -b.iw), c2 = b.point(b.iu, 0, b.iw);   // (les coins du hall)
+  tourAvengers = { x: X(30), z: Z(28), y: Y0 + 0.2, hall: b, porte: b.point(0, 0, b.iw - 1), toit: { x: X(30), z: Z(36), y: Y0 + y }, piste: { x: X(30), z: Z(53), y: Y0 + yp + 0.6 },
+    tony: b.point(0, 0, 4.6), zone: { x1: Math.min(c1.x, c2.x), x2: Math.max(c1.x, c2.x), z1: Math.min(c1.z, c2.z), z2: Math.max(c1.z, c2.z) } };   // (tony : là où Tony Stark attend, derrière l'accueil)
   Object.assign(lieux['æ'].find(q => q.x === X(30) && q.z === Z(30)), { z: Z(54) });
 }
 // le Quinjet, garé (le nez vers le nord) : son fuselage gris, ses ailes, ses deux dérives, son cockpit sombre
@@ -14774,6 +15243,27 @@ const MODELES = {
       f.feux.push(bloc(0.22, 0.04, 0.04, 0, 1.02, -0.76, 0.01));
       f.guidon.push(...deux(c => new THREE.CylinderGeometry(0.022, 0.022, 0.36, 6).rotateZ(Math.PI / 2).translate(0.2 * c, 0.6, -0.55)), tube(0.02, 0.5, 0, 0.5, -0.4, 'y'));
     } },
+  // la Spider-Mobile (New York) : le buggy rouge et bleu des vieilles BD de Spiderman. Sans toit : on voit Spiderman au volant (siege, mais
+  // pas ouvert : un accident ne l'éjecte pas, et sa carrosserie le protège comme une voiture) ; ses flancs bleus, son arceau noir, une
+  // araignée noire sur le capot, et sur l'arceau, son gros projecteur (projecteur : d'où sort sa lumière, [x, y, z] : la nuit, il dessine
+  // l'araignée rouge sur les murs et les nuages, voir majSpiderMobile)
+  spidermobile: { longueur: 4, largeur: 1.9, hauteur: 1.85, roue: 0.42, essieux: [-1.3, 1.3], garde: 0.3, arrondi: 0.12, oeil: [0, 1.6, -0.45], plaque: false, pareChocs: 'noir',
+    siege: [0.72, -0.4], deco: '#1a3a9a', projecteur: [0, 1.85, -0.75],
+    profil: [[-2, 0.82], [-1.7, 0.98], [-1.05, 0.98], [-0.85, 0.74], [0.25, 0.74], [0.6, 0.92], [1.6, 0.9], [2, 0.6]],
+    plus: f => {
+      f.deco.push(...deux(c => bloc(0.04, 0.3, 3.3, 0.951 * c, 0.62, 0)), bloc(1.5, 0.03, 1.0, 0, 0.92, 1.1, 0.01));   // les flancs bleus, et le capot
+      // l'araignée noire, sur le capot : sa tête, son ventre, et ses 8 pattes pliées
+      f.noir.push(new THREE.SphereGeometry(0.07, 10, 6).scale(1, 0.3, 1.1).translate(0, 0.94, 1.32), new THREE.SphereGeometry(0.1, 10, 6).scale(1, 0.3, 1.5).translate(0, 0.94, 1.05));
+      for (const c of [-1, 1]) for (const [z, a] of [[1.28, 0.5], [1.2, 0.2], [1.1, -0.2], [1.0, -0.55]]) f.noir.push(bloc(0.42, 0.012, 0.025, 0.22 * c, 0.945, z).rotateY(c * a));
+      // l'arceau, derrière le siège, et ses deux jambes vers l'arrière ; le pare-brise (son cadre noir) ; le volant
+      f.noir.push(...deux(c => tube(0.04, 0.95, 0.62 * c, 1.32, -0.95, 'y')), tube(0.04, 1.28, 0, 1.8, -0.95), ...deux(c => new THREE.CylinderGeometry(0.035, 0.035, 1.25, 8).rotateX(0.75).translate(0.62 * c, 1.36, -1.42)));
+      f.vitres.push(new THREE.BoxGeometry(1.3, 0.34, 0.02).rotateX(-0.35).translate(0, 1.05, 0.5)); f.noir.push(bloc(1.36, 0.03, 0.05, 0, 1.22, 0.45));
+      f.noir.push(new THREE.TorusGeometry(0.16, 0.022, 6, 20).rotateX(-0.9).translate(0, 1.0, 0.12));
+      f.chrome.push(tube(0.2, 0.3, 0, 1.85, -0.95, 'z'));                                     // le gros projecteur, sur l'arceau...
+      f.phares.push(rond(0.17, 0, 1.85, -0.79), ...deux(c => rond(0.11, 0.62 * c, 0.74, 2.0)));   // ...sa lumière, et les deux phares
+      f.feux.push(...deux(c => bloc(0.22, 0.08, 0.05, 0.62 * c, 0.78, -2.01, 0.02)));
+      f.chrome.push(...deux(c => tube(0.05, 0.4, 0.35 * c, 0.42, -2.0, 'z')));                 // les pots d'échappement
+    } },
   // le bus scolaire du Joker : long et jaune, des bandes noires, des vitres tout du long, un petit capot devant
   bus: { longueur: 10.4, largeur: 2.5, hauteur: 3.1, roue: 0.5, essieux: [-3.2, 3.4], garde: 0.45, arrondi: 0.08, oeil: [0.5, 2.3, 3.6], pareChocs: 'noir', plaque: false,
     profil: [[-5.2, 1.65], [3.9, 1.65], [4.1, 1.35], [5.1, 1.3], [5.2, 1.0]],
@@ -16072,6 +16562,7 @@ function creerObjet(o) {
   if (o.stark) g.add(vitrineStark(o));   // un stand du magasin de Stark Industries
   else if (o.wayne) g.add(vitrineWayne(o));   // un stand du magasin de Lucius Fox
   else if (o.star) g.add(vitrineStar(o));     // un stand du magasin de S.T.A.R. Labs
+  else if (o.avengers) g.add(vitrineAvengers(o));   // un stand du magasin de la tour des Avengers
   else if (o.type === 'arme' || o.type === 'stand') { const a = o.masque ? creerMasque() : creerArme(o.arme); a.scale.setScalar(2.2); g.add(a); }
   if (o.type === 'tresor') g.add(formeTresor(TRESORS[o.tresor].forme));
   if (o.type === 'munitions') { // une caisse kaki, des cartouches dessus
@@ -16095,12 +16586,12 @@ function creerObjet(o) {
   g.add(anneau);
   if (o.type === 'stand') {
     // une armure du magasin de Stark Industries, un costume ou une Batmobile de celui de Lucius Fox : sur son plateau, pas sur un socle
-    const armure = (o.stark && o.k !== undefined) || ((o.wayne || o.star) && o.fixe);
-    if (!armure && !o.star) { const piedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 1, 16), MAT.metal); piedestal.position.y = -0.6; piedestal.castShadow = true; g.add(piedestal); }
-    anneau.position.y = armure ? -0.82 : -1.08; anneau.visible = !(o.wayne && o.fixe) && !o.star;   // (un mannequin, une Batmobile : leur plateau a déjà son anneau bleu ; à S.T.A.R. Labs, pas d'anneau : le socle est dans le décor du magasin, voir construireDecorStar)
+    const armure = (o.stark && o.k !== undefined) || ((o.wayne || o.star || o.avengers) && o.fixe);
+    if (!armure && !o.star && !o.avengers) { const piedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 1, 16), MAT.metal); piedestal.position.y = -0.6; piedestal.castShadow = true; g.add(piedestal); }
+    anneau.position.y = armure ? -0.82 : -1.08; anneau.visible = !(o.wayne && o.fixe) && !o.star && !o.avengers;   // (un mannequin, une Batmobile : leur plateau a déjà son anneau bleu ; à S.T.A.R. Labs, pas d'anneau : le socle est dans le décor du magasin, voir construireDecorStar)
     o.etiquette = new THREE.Sprite(new THREE.SpriteMaterial()); etiqueter(o);
-    o.etiquette.scale.set(2.4, 0.6, 1); o.etiquette.position.y = (o.wayne || o.star) && o.fixe ? hauteurEtiquette(o) : armure ? 1.2 + 2.1 * ((armureDe(o.k).taille || 1) - 1) : 1; g.add(o.etiquette);
-    if (o.sorte === 'batmobile') o.etiquette.scale.set(3.4, 0.85, 1);
+    o.etiquette.scale.set(2.4, 0.6, 1); o.etiquette.position.y = (o.wayne || o.star || o.avengers) && o.fixe ? hauteurEtiquette(o) : armure ? 1.2 + 2.1 * ((armureDe(o.k).taille || 1) - 1) : 1; g.add(o.etiquette);
+    if (o.sorte === 'batmobile' || o.sorte === 'mobile') o.etiquette.scale.set(3.4, 0.85, 1);
   }
   o.m = g; o.base = (o.type === 'stand' ? 1.1 : 0.85) + (o.y ?? hauteurSol(o.x, o.z));
   g.position.set(o.x, o.base, o.z);
@@ -16135,7 +16626,7 @@ function majCachettes() {
 // Celle qu'aucun stand ne montre plus (une autre langue, un prix qui a changé) est jetée
 const ETIQUETTES = {};
 function etiqueter(o) {
-  const texte = o.stark ? texteStark(o) : o.wayne ? texteWayne(o) : o.star ? texteStar(o) : o.masque ? `${tr('Masque à gaz')} ${R_.prixMasque} $` : `${tr(ARMES[o.arme].nom)} ${ARMES[o.arme].prix} $`;
+  const texte = o.stark ? texteStark(o) : o.wayne ? texteWayne(o) : o.star ? texteStar(o) : o.avengers ? texteAvengers(o) : o.masque ? `${tr('Masque à gaz')} ${R_.prixMasque} $` : `${tr(ARMES[o.arme].nom)} ${ARMES[o.arme].prix} $`;
   const avant = o.etiquette.material.map; o.langue = langue;
   o.etiquette.material.map = ETIQUETTES[texte] ||= Object.assign(toile(256, 64, (c) => { c.fillStyle = 'rgba(0,0,0,.7)'; c.fillRect(0, 0, 256, 64); c.fillStyle = '#7fcf6f'; c.font = 'bold 30px Arial'; c.textAlign = 'center'; c.fillText(texte, 128, 42, 248); }), { name: texte });
   if (avant && avant !== o.etiquette.material.map && !objets.some(p => p.etiquette?.material.map === avant)) { delete ETIQUETTES[avant.name]; avant.dispose(); }
@@ -16302,9 +16793,11 @@ const M_FILET = mailles(28, 8), M_FILET_ELEC = mailles(28, 8, true);            
 const M_FILET_COCON = mailles(9, 7), M_FILET_COCON_ELEC = mailles(9, 7, true);       // le filet qui emballe quelqu'un
 const M_FILET_PLIE_ELEC = mat('#8fdcff', { emissive: '#2a9aff', roughness: 1 });      // le filet électrique plié, qui vole
 function lancer(depart, vers, a) {
-  const m = a.filet ? new THREE.Mesh(GEO_FILET_PLIE, a.electrique ? M_FILET_PLIE_ELEC : M_TOILE) : creerBatarang(a.batarang);
+  const boule = a.filet || a.impact || a.bombe;   // (un filet plié, ou une boule de toile de Spiderman : voir arriverToile)
+  const m = boule ? new THREE.Mesh(GEO_FILET_PLIE, a.electrique ? M_FILET_PLIE_ELEC : M_TOILE) : creerBatarang(a.batarang);
   m.position.copy(depart); m.lookAt(vers); m.rotateZ(Math.PI / 2);   // à plat, comme un frisbee
-  if (!a.filet) m.scale.setScalar(1.5);                              // (un peu plus gros que dans sa main : on le voit voler)
+  if (!boule) m.scale.setScalar(1.5);                                // (un peu plus gros que dans sa main : on le voit voler)
+  else if (a.impact) m.scale.setScalar(0.6);
   scene.add(m);
   lances.push({ m, a, dir: vers.clone().sub(depart).normalize(), reste: a.portee });
 }
@@ -16332,7 +16825,7 @@ function majLances(dt) {
     // à Gotham, Batman sait lancer ses batarangs explosifs : celui qui explose à moins de 3 m de sa main (contre un mur, un pilier tout proche :
     // REGLAGES.explosifsPres) ne lui fait rien
     const epargne = l.a.batarang === 'explosif' && CHAPITRE.neTuePas && l.a.portee - l.reste < R_.explosifsPres;
-    if (touche || parTerre || l.a.batarang === 'explosif') arriver(l.a, pos.clone(), epargne);
+    if (touche || parTerre || l.a.batarang === 'explosif' || l.a.bombe) arriver(l.a, pos.clone(), epargne, l.dir);   // (la toile-bombe éclate aussi au bout de sa portée)
   }
   for (let k = lances.length - 1; k >= 0; k--) if (lances[k].fini) lances.splice(k, 1);
   // les filets ouverts (par terre, ou sur une voiture) : ils se déplient d'un coup, et s'en vont à la fin. Le filet électrique grésille : il clignote
@@ -16360,13 +16853,14 @@ function majLances(dt) {
   for (let k = feux.length - 1; k >= 0; k--) if (feux[k].reste <= 0) feux.splice(k, 1);
 }
 // un batarang ou un filet arrive au point pos : ce qu'il fait à tout ce qui est à moins de a.rayon mètres
-function arriver(a, pos, epargne = false) {   // (epargne : Batman ne prend rien de l'explosion d'un batarang explosif)
+function arriver(a, pos, epargne = false, dir = null) {   // (epargne : Batman ne prend rien de l'explosion d'un batarang explosif ; dir : d'où il vient)
   if (brouillage) toucherAntennes(pos);   // (une antenne du Pingouin : un batarang, un filet la brouille aussi)
   if (parade) toucherBallons(pos);        // (un ballon du Joker, à la parade : il crève)
   if (farces.length) toucherDentiers(pos);   // (un dentier du Joker : il saute avant d'arriver)
   const fort = clamp(1.2 - dist(pos, J) / 100, 0, 1);   // (de loin, on l'entend moins)
   for (const p of personnes) if (p.type === 'pieton' && dist(p, pos) < 15) p.peur = 8;   // les passants d'à côté s'enfuient
   if (a.filet) { ouvrirFilet(a, pos); return; }
+  if (a.impact || a.bombe) { arriverToile(a, pos, dir); return; }   // les toiles d'impact, la toile-bombe (au chapitre de Spiderman)
   if (a.batarang === 'explosif') { exploser(pos, a.rayon, a.degats, epargne ? 0 : R_.degatsExplosion * (CHAPITRE.neTuePas ? R_.explosifsBatman : 1)); return; }   // (à Gotham, Batman sait les lancer : de tout près, il n'en prend que le quart, ou rien)
   const pres = personnes.filter(p => p.vie > 0 && Math.hypot(p.x - pos.x, p.y + 1 - pos.y, p.z - pos.z) < a.rayon);
   const autos = voitures.filter(v => !v.detruite && !v.coule && Math.abs(v.y - pos.y) < 3 && dist(v, pos) < a.rayon + v.rayon);
@@ -18600,19 +19094,22 @@ const enCostume = () => chezWayne && !!tricheHeros()?.actif;   // au chapitre de
 const costumeDeStar = k => { const C = COSTUMES_STAR[k] || COSTUMES_STAR[0]; return fille() ? { ...C, cheveux: true, ...C.fille } : C; };
 const costumeSuperman = () => chezClark ? costumeDeStar(star.costume) : COSTUME_SUPERMAN;
 const enCostumeSuper = () => chezClark && !!tricheHeros()?.actif;
-// le costume qu'il porte (null : en civil, ou ailleurs) : celui de Batman qu'il a choisi, ou celui de Superman
-const costumePorte = () => enCostume() ? costumeDe(wayne.costume) : enCostumeSuper() ? costumeDeStar(star.costume) : null;
+// le costume qu'il porte (null : en civil, ou ailleurs) : celui de Batman qu'il a choisi, celui de Superman, ou celui de Spiderman
+const costumePorte = () => enCostume() ? costumeDe(wayne.costume) : enCostumeSuper() ? costumeDeStar(star.costume) : enCostumeSpider() ? costumeDeAvengers(avengers.costume) : null;
 // ce que changent son costume et ses améliorations (1 : rien ne change ; hors du chapitre de Batman, rien ne change jamais)
 const niveauWayne = (c, cle) => chezWayne ? AMELIORATIONS_WAYNE[c][cle] ** (wayne[c] - 1) : 1;
-function vieMax() { return R_.viesJoueur + (chezWayne ? (wayne.vie - 1) * AMELIORATIONS_WAYNE.vie.vie : 0) + (chezClark ? (star.vie - 1) * AMELIORATIONS_STAR.vie.vie : 0); }
+function vieMax() { return R_.viesJoueur + (chezWayne ? (wayne.vie - 1) * AMELIORATIONS_WAYNE.vie.vie : 0) + (chezClark ? (star.vie - 1) * AMELIORATIONS_STAR.vie.vie : 0) + (chezPeter ? (avengers.vie - 1) * AMELIORATIONS_AVENGERS.vie.vie : 0); }
 const protectionCostume = () => costumePorte()?.protection ?? 1;
 const vitesseCostume = () => costumePorte()?.vitesse ?? 1;
-const poingsCostume = () => (costumePorte()?.poings || 1) * (enCostumeSuper() ? niveauStar('force', 'poings') : 1);   // (au chapitre de Superman, en costume, la force du magasin de S.T.A.R. Labs)
+const poingsCostume = () => (costumePorte()?.poings || 1) * (enCostumeSuper() ? niveauStar('force', 'poings') : enCostumeSpider() ? niveauAvengers('force', 'poings') : 1);   // (au chapitre de Superman ou de Spiderman, en costume, la force du magasin)
 let tailleFarce = 1;   // (Mister Mxyzptlk l'a rapetissé : voir « Les missions de Superman »)
 const tailleHeros = () => tailleIronman() * (costumePorte()?.taille || 1) * tailleFarce;   // (la Hulkbuster, l'armure anti-Superman le grandissent : la caméra, les murs, les plafonds)
-const chuteCape = () => R_.chuteCape / ((costumePorte()?.cape ?? 1) * niveauWayne('cape', 'chute'));
-const vitesseCape = () => R_.vitesseCape * niveauWayne('cape', 'vitesse');
+// (au chapitre de Spiderman : ses ailes de toile, GADGETS_AVENGERS.ailes)
+const chuteCape = () => enCostumeSpider() ? GADGETS_AVENGERS.ailes.chute : R_.chuteCape / ((costumePorte()?.cape ?? 1) * niveauWayne('cape', 'chute'));
+const vitesseCape = () => enCostumeSpider() ? GADGETS_AVENGERS.ailes.vitesse : R_.vitesseCape * niveauWayne('cape', 'vitesse');
 const vitesseGrappin = () => R_.vitesseGrappin * niveauWayne('grappin', 'vitesse');
+// la toile de Spiderman porte plus loin : avec le costume noir, et l'amélioration « Toile » (au chapitre de Spiderman)
+const porteeToile = () => (costumePorte()?.toile || 1) * niveauAvengers('toile', 'portee');
 const typeBatmobile = k => VOITURES.find(t => t.nom === BATMOBILES_WAYNE[k]?.voiture) || VOITURES.find(t => t.nom === 'Batmobile');
 // la Batmobile que B fait venir : au chapitre de Batman, celle qu'il a choisie (N) ; ailleurs, la Batmobile du code BATMAN
 const voitureTriche = nom => nom === 'Batmobile' && chezWayne ? typeBatmobile(wayne.batmobile).nom : nom;
@@ -18620,25 +19117,27 @@ const voitureTriche = nom => nom === 'Batmobile' && chezWayne ? typeBatmobile(wa
 function effetsCostume(C) {
   return [C.protection < 1 && tr('dégâts : {n} %', { n: Math.round(C.protection * 100) }), C.cape > 1 && tr('tu planes plus loin'), C.cape < 1 && tr('tu planes moins loin'),
     C.vol > 1 && tr('tu voles plus vite'), C.vol < 1 && tr('tu voles moins vite'), C.vitesse > 1 && tr('plus rapide'), C.vitesse < 1 && tr('plus lent'),
-    C.laser > 1 && tr('yeux laser plus forts'), C.poings > 1 && tr('coups de poing très forts')].filter(Boolean).join(' · ');
+    C.laser > 1 && tr('yeux laser plus forts'), C.poings > 1 && tr('coups de poing très forts'), C.grimpe > 1 && tr('tu grimpes plus vite'), C.toile > 1 && tr('ta toile porte plus loin'),
+    C.pattes && tr('quatre pattes de métal frappent les méchants tout près'), C.guitare && tr('ta guitare repousse les méchants (coup de poing)'),
+    C.miles && tr('X : décharge de venin · O : camouflage')].filter(Boolean).join(' · ');
 }
 // ce que sait faire une Batmobile, avec la touche R
 const pouvoirBatmobile = t => t.cable ? tr('R : le câble') : t.vitesseVol ? tr('R : voler') : t.turbo ? tr('R : le turbo') : t.saut ? tr('R : sauter') : t.grappin ? tr('R + Q ou D : le virage au grappin') : '';
 
-// J, au chapitre de Batman (ou de Superman) : le costume suivant, parmi ceux qu'il a. En costume, il se change tout de suite, dans sa nuée de
-// chauves-souris (ou son tourbillon)
+// J, au chapitre de Batman (ou de Superman, ou de Spiderman) : le costume suivant, parmi ceux qu'il a. En costume, il se change tout de suite,
+// dans sa nuée de chauves-souris (ou son tourbillon, ou des fils de toile)
 function costumeSuivant() {
-  if (!chezWayne && !chezClark) return;
+  if (!chezWayne && !chezClark && !chezPeter) return;
   if (sansCostume()) { pasEncoreDeCostume(); return; }
-  const S = chezClark ? star : wayne, l = S.costumes;
-  if (l.length < 2) { annonce('', tr(chezClark ? "Tu n'as que ce costume : les autres s'achètent à S.T.A.R. Labs (★ sur la carte)" : "Tu n'as que ce costume : les autres s'achètent chez Lucius Fox, à Wayne Enterprises (⚙ sur la carte)"), 3); bip(300, 200, 0.1, 'square', 0.1); return; }
+  const S = chezClark ? star : chezPeter ? avengers : wayne, l = S.costumes;
+  if (l.length < 2) { annonce('', tr(chezClark ? "Tu n'as que ce costume : les autres s'achètent à S.T.A.R. Labs (★ sur la carte)" : chezPeter ? "Tu n'as que ce costume : les autres s'achètent à la tour des Avengers (A sur la carte)" : "Tu n'as que ce costume : les autres s'achètent chez Lucius Fox, à Wayne Enterprises (⚙ sur la carte)"), 3); bip(300, 200, 0.1, 'square', 0.1); return; }
   S.costume = l[(l.indexOf(S.costume) + 1) % l.length];
   mettreCostumeChoisi();
 }
 // le costume qu'il vient de choisir (ou d'acheter) : en costume, il se change tout de suite ; en civil, H le mettra
 function mettreCostumeChoisi(titre) {
-  const C = chezClark ? costumeDeStar(star.costume) : costumeDe(wayne.costume), porte = enCostume() || enCostumeSuper();
-  if (porte) { rhabillerBJ(); if (chezClark) tourbillon(J); else voleeDeChauvesSouris(J, 26); }
+  const C = chezClark ? costumeDeStar(star.costume) : chezPeter ? costumeDeAvengers(avengers.costume) : costumeDe(wayne.costume), porte = enCostume() || enCostumeSuper() || enCostumeSpider();
+  if (porte) { rhabillerBJ(); if (chezClark) tourbillon(J); else if (chezPeter) filsDeToile(); else voleeDeChauvesSouris(J, 26); }
   annonce(titre || tr(C.nom).toUpperCase(), [porte ? '' : tr('H : tu le mets'), effetsCostume(C)].filter(Boolean).join(' · '), 3);
   bip(600, 900, 0.12, 'sine', 0.06);
   sauverPartie();
@@ -18915,7 +19414,8 @@ function formeCoeur() {
   return new THREE.ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2 }).translate(0, 0, -0.025);
 }
 // la hauteur de l'étiquette d'un mannequin, d'une Batmobile ou de Krypto (au-dessus de sa tête, ou de son toit)
-const hauteurEtiquette = o => o.sorte === 'costume' ? 1.55 + 1.9 * (((o.star ? COSTUMES_STAR : COSTUMES_WAYNE)[o.k].taille || 1) - 1) : o.sorte === 'krypto' ? 0.75 : MODELES[typeBatmobile(o.k).modele].hauteur + 0.5;
+const hauteurEtiquette = o => o.sorte === 'costume' ? 1.55 + 1.9 * (((o.star ? COSTUMES_STAR : o.avengers ? COSTUMES_AVENGERS : COSTUMES_WAYNE)[o.k].taille || 1) - 1) : o.sorte === 'krypto' ? 0.75
+  : o.sorte === 'mobile' ? MODELES.spidermobile.hauteur + 0.5 : MODELES[typeBatmobile(o.k).modele].hauteur + 0.5;
 // ce qu'on lit au-dessus d'un stand (des magasins de Lucius Fox et de S.T.A.R. Labs) : le nom et le prix, ou « à toi » ; pour une amélioration
 // U, dont on a le niveau n : le niveau suivant et son prix, ou « niveau maximum »
 const etiquetteAchat = (nom, prix, aToi) => aToi ? tr('{nom} : à toi', { nom }) : `${nom} ${enDollars(prix)}`;
@@ -19164,7 +19664,8 @@ function basculerSuperVitesse() {
 const vitesseSuper = court => star.superVitesse && court && !J.nage && enCostumeSuper() ? POUVOIRS_STAR.vitesse.course / R_.vitesseCourse : 1;
 
 // --- Le super-cri (B) : tout ce qui est devant lui vole (les gens, les voitures), et les méchants y laissent des points ---
-const M_ONDE = chezClark ? new THREE.SpriteMaterial({ transparent: true, depthWrite: false, map: toile(64, 64, g => {
+// (au chapitre de Spiderman : les ondes de la guitare de Spider-Punk)
+const M_ONDE = chezClark || chezPeter ? new THREE.SpriteMaterial({ transparent: true, depthWrite: false, map: toile(64, 64, g => {
   g.strokeStyle = '#ffffff'; for (const [r, a] of [[28, 0.9], [24, 0.45]]) { g.globalAlpha = a; g.lineWidth = 4; g.beginPath(); g.arc(32, 32, r, 0, 7); g.stroke(); }
 }) }) : null;
 function superCri() {
@@ -19415,6 +19916,7 @@ function lancerVoiture() {
   a.vel.copy(regard().multiplyScalar(R_.lancerForce)).add(S.vel); a.vel.y += 3;
   a.rot.set(entre(-1.5, 1.5), entre(-1, 1), entre(-1.5, 1.5));
   a.tenue = false; a.duree = 0; v.faute = true; v.lancee = temps; souleve = null;
+  actionPhoto(60);   // (Spiderman lance une voiture : belle photo !)
   J.frappe = 1; J.secousse = Math.max(J.secousse || 0, 0.05);
   bruit(0.7, 300, 0.4); bip(200, 90, 0.3, 'sawtooth', 0.08);
   return true;
@@ -19606,6 +20108,841 @@ function majStar(dt) {
 }
 
 // =====================================================================
+//  Le magasin de la tour des Avengers (le hall de la tour, au chapitre de Spiderman) : ce qu'il y a acheté, ce que changent les costumes et
+//  les améliorations, les gadgets de toile (les toiles d'impact, la toile-bombe, les ailes de toile, le drone araignée), les pouvoirs de
+//  Miles Morales, les pattes de l'Iron Spider, la guitare de Spider-Punk, la Spider-Mobile, les stands et Tony Stark. Et aussi : le sens
+//  d'araignée et l'esquive (Ctrl) ; l'appareil photo (I) et J. Jonah Jameson, au Daily Bugle ; « Spiderman ne tue jamais » (les méchants
+//  emballés dans la toile). Les tableaux du magasin sont en haut du fichier, juste après COSTUME_FAIT_MAISON_GWEN
+// =====================================================================
+// Ce que Peter Parker (ou Gwen Stacy) y a acheté, que la partie retient par leur nom (voir sauverPartie) : voir avengers, en haut du fichier
+if (chezPeter) { // (par leur nom : on peut ajouter un costume au tableau sans tout casser)
+  const m = partie.magasin?.[chapitre] || {};
+  avengers.costumes = numerosParNom(COSTUMES_AVENGERS, m.costumes, C => C.nom);
+  // le costume que donne une mission (mission: true : le classique, que Tony Stark offre à la fin de la mission du ferry, celle qui aura
+  // « donne: 'Costume classique' » dans les missions de New York) : une partie d'avant qui l'a passée l'a déjà
+  COSTUMES_AVENGERS.forEach((C, k) => {
+    if (C.mission && MISSIONS_CH.some(x => x.donne === C.nom) && missionPassee(x => x.donne === C.nom) && !avengers.costumes.includes(k)) avengers.costumes = [...avengers.costumes, k].sort((a, b) => a - b);
+  });
+  avengers.costume = avengers.costumes.find(k => COSTUMES_AVENGERS[k].nom === m.costume) ?? 0;
+  for (const c in GADGETS_AVENGERS) avengers[c] = !!m[c];
+  for (const c in AMELIORATIONS_AVENGERS) avengers[c] = clamp(Math.round(m[c]) || 1, 1, AMELIORATIONS_AVENGERS[c].prix.length + 1);
+  avengers.mobile = !!m.mobile; avengers.droneLa = m.droneLa !== false;
+  avengers.photos = (Array.isArray(m.photos) ? m.photos : []).filter(f => Number.isFinite(f?.v)).slice(0, R_.photosMax);
+  J.vie = vieMax();
+}
+// en costume, au chapitre de Spiderman ? (ailleurs, le code SPIDERMAN ne change rien)
+function enCostumeSpider() { return chezPeter && !!tricheHeros()?.actif; }
+// ce que changent ses améliorations (1 : rien ne change ; hors du chapitre de Spiderman, rien ne change jamais)
+function niveauAvengers(c, cle) { return chezPeter ? AMELIORATIONS_AVENGERS[c][cle] ** (avengers[c] - 1) : 1; }
+// un pouvoir que donne le magasin, en costume (voir pouvoir) : les toiles d'impact et la toile-bombe (deux armes de la touche 9), les ailes de
+// toile (« cape » : il plane comme Batman avec sa cape)
+function pouvoirAvengers(cle) {
+  if (!chezPeter || !enCostumeSpider()) return false;
+  return cle === 'impact' || cle === 'bombe' ? !!avengers[cle] : cle === 'cape' ? !!avengers.ailes : false;
+}
+// Miles Morales camouflé : les méchants ne le voient plus (voir invisible)
+function camoufle() { return chezPeter && avengers.camouflage > 0; }
+// une mission qui donne un costume (donne: 'Costume classique' : à la fin de la mission du ferry, Tony Stark l'offre) : il est à lui, et choisi
+function donnerCostumeAvengers(nom) {
+  const k = COSTUMES_AVENGERS.findIndex(C => C.nom === nom);
+  if (k < 0) return;
+  if (!avengers.costumes.includes(k)) avengers.costumes = [...avengers.costumes, k].sort((a, b) => a - b);
+  avengers.costume = k;
+  mettreCostumeChoisi(tr('{nom} : à toi !', { nom: tr(costumeDeAvengers(k).nom) }));
+  for (const o of objetsAvengers) etiqueter(o);
+}
+// les fils de toile qui s'envolent autour de lui (le cocon qui se déchire : voir majCocon ; ou il change de costume, J)
+function filsDeToile() {
+  for (let n = 0; n < R_.traitsTourbillon; n++) {
+    const sp = new THREE.Sprite(M_FILS); sp.scale.set(0.04, entre(0.3, 0.6), 1); scene.add(sp);
+    chauvesSouris.push({ s: sp, trait: true, c: { x: J.x, z: J.z }, a: entre(0, 2 * Math.PI), r: entre(0.2, 0.5), y: J.y + entre(0.2, 1.8), vy: entre(-1, 2), vr: entre(3, 6), va: entre(-1, 1), vie: entre(0.35, 0.7), phase: 0 });
+  }
+  bruit(0.25, 3200, 0.3);
+}
+
+// --- Les stands (standsAvengers, voir construireAvengers) : un costume sur un mannequin, la Spider-Mobile sur son plateau, un gadget ou une
+// amélioration qui flotte au-dessus de son socle ; leur nom et leur prix au-dessus ---
+// un mannequin habillé du costume k (avec la fille du menu : celui de Gwen), les poings sur les hanches
+function statueSpider(k) {
+  const h = creerHumain({ peau: PEAU_BJ, haut: '#333', bas: '#333', chaussures: '#111', cheveux: '#111' });
+  h.g.traverse(o => o.userData.habit = o.material);
+  habillerSpiderman(h, costumeDeAvengers(k));
+  animerHumain(h, 0, 0);
+  for (const [b, c] of [[h.brasD, -1], [h.brasG, 1]]) { b.rotation.set(0.1, 0, 0.75 * c); b.pli.rotation.set(0, 0, -1.7 * c); }
+  return figer(h.g);
+}
+// Le décor du magasin, qui ne bouge pas, d'un seul bloc par matière (figer) : les plateaux des mannequins, les mannequins, les socles des
+// gadgets et des améliorations. Refait quand on change de héros dans le menu (les costumes de Gwen)
+let decorAvengers = null;
+function construireDecorAvengers() {
+  if (decorAvengers) { decorAvengers.removeFromParent(); decorAvengers.traverse(x => x.geometry?.dispose()); }
+  const g = new THREE.Group(), m = (geo, matiere, x, y, z) => { const e = new THREE.Mesh(geo, matiere); e.position.set(x, y, z); g.add(e); return e; };
+  for (const s of standsAvengers) {
+    if (s.sorte === 'mobile') continue;   // (la Spider-Mobile tourne sur son plateau : voir vitrineAvengers)
+    if (s.sorte === 'costume') {
+      m(new THREE.CylinderGeometry(0.62, 0.68, 0.22, 28), M_PLATEAU_WAYNE, s.x, s.y + 0.11, s.z); m(new THREE.TorusGeometry(0.65, 0.018, 6, 40).rotateX(Math.PI / 2), M_BORD_AVENGERS, s.x, s.y + 0.22, s.z);
+      const f = statueSpider(s.k); f.position.set(s.x, s.y + 0.22, s.z); g.add(f);
+    } else m(new THREE.CylinderGeometry(0.5, 0.6, 1, 16), MAT.metal, s.x, s.y + 0.5, s.z);   // le socle
+  }
+  decorAvengers = figer(g); decorAvengers.traverse(x => x.castShadow = false); scene.add(decorAvengers);
+}
+const M_BORD_AVENGERS = chezPeter ? new THREE.MeshBasicMaterial({ color: '#ff3a2a', toneMapped: false }) : null;   // (le bord rouge des plateaux)
+// ce qui flotte au-dessus d'un socle (deux fois et demie plus grand que nature), ou la Spider-Mobile sur son grand plateau
+function vitrineAvengers(o) {
+  const g = new THREE.Group(), y0 = -1.1;   // (le groupe de l'objet est à 1,10 m au-dessus du sol)
+  const m = (geo, matiere, x = 0, y = 0, z = 0) => { const e = new THREE.Mesh(geo, matiere); e.position.set(x, y, z); g.add(e); return e; };
+  if (o.sorte === 'costume') return g;   // (le mannequin et son plateau : dans le décor du magasin, voir construireDecorAvengers)
+  if (o.sorte === 'mobile') { // la Spider-Mobile, sur un grand plateau bordé de rouge
+    m(new THREE.CylinderGeometry(3.3, 3.4, 0.2, 48), M_PLATEAU_WAYNE, 0, y0 + 0.1); m(new THREE.TorusGeometry(3.35, 0.035, 6, 64).rotateX(Math.PI / 2), M_BORD_AVENGERS, 0, y0 + 0.2);
+    const t = VOITURES.find(x => x.nom === SPIDERMOBILE.voiture), v = figer(modeleVoiture(t, t.couleurs[0]).m); v.position.y = y0 + 0.2; g.add(v);
+    return g;
+  }
+  const c = o.cle, rouge = mat('#c8141c', { metalness: 0.4, roughness: 0.4 });
+  if (c === 'impact') { // une boule de toile, et ses fils qui partent
+    m(new THREE.IcosahedronGeometry(0.09, 1), M_TOILE);
+    for (let k = 0; k < 6; k++) m(new THREE.CylinderGeometry(0.006, 0.006, 0.16, 4).translate(0, 0.08, 0), M_TOILE).rotation.set(entre(-1.4, 1.4), 0, k * 1.05);
+  } else if (c === 'bombe') { // une grosse boule de toile, et son cœur rouge qui clignote
+    m(new THREE.IcosahedronGeometry(0.13, 1), M_FILET_COCON); m(new THREE.SphereGeometry(0.05, 12, 8), mat('#ff2a1a', { emissive: '#ff2a1a', emissiveIntensity: 1.5 }));
+  } else if (c === 'ailes') { // deux ailes de toile, en triangle
+    for (const s of [-1, 1]) { const f = new THREE.BufferGeometry().setFromPoints([V3(0, 0.08, 0), V3(s * 0.26, 0.04, 0), V3(s * 0.05, -0.14, 0)]); f.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 0, 0], 2)); f.computeVertexNormals(); m(f, M_FILET_COCON); }
+  } else if (c === 'drone') { // le drone araignée, en petit
+    const d = creerDroneA(); d.g.scale.setScalar(0.5); g.add(d.g);
+  } else if (c === 'vie') { // un cœur rouge
+    m(formeCoeur(), mat('#d0182a', { emissive: '#600', roughness: 0.4 }));
+  } else if (c === 'toile') { // le lance-toile, au poignet, et son fil blanc
+    m(new THREE.CylinderGeometry(0.045, 0.045, 0.1, 14).rotateZ(Math.PI / 2), MAT.metal); m(new THREE.BoxGeometry(0.03, 0.02, 0.05), rouge, 0, 0.05, 0);
+    m(new THREE.CylinderGeometry(0.005, 0.005, 0.3, 4).rotateZ(Math.PI / 2).translate(0.2, 0, 0), M_TOILE);
+  } else if (c === 'sens') { // une tête rouge, et les traits du sens d'araignée autour
+    m(new THREE.SphereGeometry(0.06, 14, 10).scale(1, 1.2, 1), rouge); const t = new THREE.Mesh(GEO_SENS, M_SENS); t.scale.setScalar(0.45); t.position.y = -0.03; g.add(t);
+  } else { // la force (ou une amélioration qu'on a inventée) : un gros haltère
+    m(new THREE.CylinderGeometry(0.015, 0.015, 0.3, 8).rotateZ(Math.PI / 2), MAT.metal);
+    for (const x of [-0.12, 0.12]) m(new THREE.CylinderGeometry(0.07, 0.07, 0.04, 16).rotateZ(Math.PI / 2), mat('#2a2c32', { metalness: 0.6, roughness: 0.35 }), x, 0, 0);
+  }
+  g.scale.setScalar(2.5);
+  return g;
+}
+// ce qu'on lit au-dessus d'un stand : le nom et le prix, ou « à toi », ou le niveau suivant d'une amélioration
+function texteAvengers(o) {
+  if (o.sorte === 'costume') {
+    const C = COSTUMES_AVENGERS[o.k], a = avengers.costumes.includes(o.k);
+    return C.mission && !a ? tr('Offert par Tony Stark après le ferry') : etiquetteAchat(tr(costumeDeAvengers(o.k).nom), C.prix, a);
+  }
+  if (o.sorte === 'gadget') return etiquetteAchat(tr(GADGETS_AVENGERS[o.cle].nom), GADGETS_AVENGERS[o.cle].prix, avengers[o.cle]);
+  if (o.sorte === 'mobile') return etiquetteAchat(tr(SPIDERMOBILE.voiture), SPIDERMOBILE.prix, avengers.mobile);
+  return etiquetteNiveau(AMELIORATIONS_AVENGERS[o.cle], avengers[o.cle]);
+}
+const TOUCHES_AVENGERS = { impact: '9', bombe: '9', ailes: 'Maj', drone: 'K' };
+// l'aide, près d'un stand (« Appuie sur E pour acheter... »)
+function aideAvengers(s) {
+  if (sansCostume()) return tr('Le magasin de la tour des Avengers ouvre après ta première mission (suis le point jaune)');
+  if (s.sorte === 'costume') {
+    const C = COSTUMES_AVENGERS[s.k], nom = tr(costumeDeAvengers(s.k).nom), a = avengers.costumes.includes(s.k);
+    if (C.mission && !a) return tr("{costume} : Tony Stark te l'offrira, à la fin de la mission du ferry", { costume: nom });
+    return aideCostume(nom, C.prix, a, avengers.costume === s.k, enCostumeSpider());
+  }
+  if (s.sorte === 'gadget') {
+    const G = GADGETS_AVENGERS[s.cle], nom = tr(G.nom);
+    return !avengers[s.cle] ? aideAcheter(nom, G.prix) : tr('{nom} : déjà à toi (en costume, <b>{touche}</b>)', { nom, touche: TOUCHES_AVENGERS[s.cle] });
+  }
+  if (s.sorte === 'mobile') return !avengers.mobile ? aideAcheter(tr(SPIDERMOBILE.voiture), SPIDERMOBILE.prix) : tr("{voiture} : déjà à toi (en costume, <b>B</b> pour l'appeler)", { voiture: tr(SPIDERMOBILE.voiture) });
+  return aideNiveau(AMELIORATIONS_AVENGERS[s.cle], avengers[s.cle]);
+}
+// E près d'un stand : il achète, ou il choisit ce qu'il a déjà. Les étiquettes changent, et la partie s'en souvient tout de suite
+function acheterAvengers(s) {
+  if (sansCostume()) { annonce(tr('MAGASIN FERMÉ'), tr('Il ouvre après ta première mission : suis le point jaune !'), 3); bip(300, 200, 0.2, 'square', 0.2); return; }
+  if (s.sorte === 'costume') {
+    const C = COSTUMES_AVENGERS[s.k], neuf = !avengers.costumes.includes(s.k);
+    if (neuf && C.mission) { annonce('', aideAvengers(s), 3); bip(300, 200, 0.1, 'square', 0.1); return; }   // (pas à vendre : un cadeau)
+    if (neuf && !payer(C.prix)) return;
+    if (neuf) avengers.costumes = [...avengers.costumes, s.k].sort((a, b) => a - b);
+    if (!neuf && avengers.costume === s.k) { annonce('', aideAvengers(s), 2); return; }
+    avengers.costume = s.k;
+    mettreCostumeChoisi(neuf ? tr('{nom} : à toi !', { nom: tr(costumeDeAvengers(s.k).nom) }) : '');
+  } else if (s.sorte === 'gadget') {
+    const c = s.cle, G = GADGETS_AVENGERS[c];
+    if (avengers[c]) { annonce('', aideAvengers(s), 2); return; }
+    if (!payer(G.prix)) return;
+    avengers[c] = true;
+    if (c === 'impact' || c === 'bombe') ARMES.forEach((a, i) => { const don = pouvoirArme(a); if (don) J.possede[i] = pouvoir(don); });   // (en costume, la touche 9 l'a tout de suite)
+    if (c === 'drone') { avengers.droneLa = true; if (!droneA) appelerDrone(true); }
+    annonce(tr('{nom} : à toi !', { nom: tr(G.nom) }), { impact: tr("En costume, touche 9 : la toile d'impact colle les méchants au mur"), bombe: tr('En costume, touche 9 : la toile-bombe emballe tout le monde autour'),
+      ailes: tr("En costume, en l'air : garde Maj enfoncé, tu planes"), drone: tr('Il te suit partout, et pique les méchants · K : le renvoyer, ou le rappeler') }[c] || '', 4);
+  } else if (s.sorte === 'mobile') {
+    if (avengers.mobile) { annonce('', aideAvengers(s), 2); return; }
+    if (!payer(SPIDERMOBILE.prix)) return;
+    avengers.mobile = true;
+    annonce(tr('{nom} : à toi !', { nom: tr(SPIDERMOBILE.voiture) }), tr('En costume, B : elle arrive à côté de toi · dedans, R : une toile la catapulte en avant'), 4);
+  } else {
+    const c = s.cle, U = AMELIORATIONS_AVENGERS[c], prix = U.prix[avengers[c] - 1];
+    if (prix === undefined) { annonce('', tr('{nom} : niveau maximum', { nom: tr(U.nom) }), 2); return; }
+    if (!payer(prix)) return;
+    avengers[c]++;
+    if (c === 'vie') J.vie = vieMax();   // (et il est soigné)
+    annonce(tr('{nom} niveau {n} !', { nom: tr(U.nom), n: avengers[c] }), { vie: tr('Tu as {n} points de vie', { n: vieMax() }), toile: tr('Ta toile porte plus loin, et tu te balances plus vite'),
+      force: tr('Tes coups de poing font plus mal'), sens: tr("Ton sens d'araignée picote plus tôt, et tu esquives plus loin") }[c] || '', 3.5);
+  }
+  for (const o of objetsAvengers) etiqueter(o);
+  sauverPartie();
+}
+
+// --- Tony Stark, derrière l'accueil : sa veste sombre sur un t-shirt, ses lunettes de soleil, sa barbiche. Il se tourne vers Peter quand il
+// approche, et lui parle (comme Lucius Fox : voir majVendeur ; on ne peut pas le blesser) ---
+let tony = null;
+function creerTony() {
+  const p = tourAvengers.tony, h = creerHumain({ peau: '#dcaa84', haut: '#2b2d34', bas: '#2b2d34', chaussures: '#141418', cheveux: '#3b2717' });
+  h.torse.material = veste({ veste: '#2b2d34', chemise: '#7a1e24', tshirt: true });
+  piece(GEO.lunettes, '#000', h.tete, 0, 0.026, 0.124).material = mat('#8a2c14', { metalness: 0.6, roughness: 0.15 });   // ses lunettes de soleil
+  piece(GEO.barbiche, '#2a1a10', h.tete, 0, 0, 0);                                                                       // sa barbiche
+  h.g.position.set(p.x, p.y, p.z); scene.add(h.g);
+  ajouterCollision(p.x - 0.35, p.z - 0.35, p.x + 0.35, p.z + 0.35, p.y + 1.8, p.y);
+  tony = { h, x: p.x, y: p.y, z: p.z, angle: 0, parle: false };
+}
+function majTony(dt, pres) {
+  majVendeur(tony, dt, pres, () => annonce('TONY STARK', sansCostume() ? tr('« Pas si vite. Fais d\'abord tes preuves : ta première mission ! »')
+    : enCostumeSpider() ? tr("« Salut, {super} ! J'ai quelques jouets pour toi. »", { super: nomSuper() }) : tr('« Salut, {nom} ! Viens voir mes nouveaux costumes. »', { nom: fille() ? 'Gwen' : 'Peter' }), 4));
+}
+
+// au chapitre de Spiderman, le magasin ouvre ses stands, et Tony Stark prend sa place
+const objetsAvengers = [];
+function ouvrirMagasinAvengers() {
+  if (!chezPeter || !tourAvengers?.tony) return;
+  for (const s of standsAvengers) objetsAvengers.push(creerObjet({ type: 'stand', avengers: true, sorte: s.sorte, k: s.k, cle: s.cle, x: s.x, y: s.y, z: s.z,
+    fixe: s.sorte === 'costume' || s.sorte === 'mobile', tourne: s.sorte === 'mobile' ? 0.25 : 0, portee: s.sorte === 'mobile' ? 5.2 : undefined }));   // (un mannequin ne tourne pas : il est dans le décor)
+  construireDecorAvengers(); creerTony();
+  // dans le hall, les stands ne font pas d'ombre : la tour cache déjà le soleil (sinon, il faudrait tout dessiner une 2e fois, pour les ombres)
+  for (const o of objetsAvengers) o.m.traverse(x => x.castShadow = false);
+}
+// on a changé de héros dans le menu : les mannequins se changent aussi (les costumes de Gwen), et leurs étiquettes
+addEventListener('heros', () => {
+  if (!decorAvengers) return;
+  const vu = decorAvengers.visible; construireDecorAvengers(); decorAvengers.visible = vu;
+  for (const o of objetsAvengers) if (o.sorte === 'costume') etiqueter(o);
+});
+
+// --- Les ailes de toile (GADGETS_AVENGERS.ailes) : en l'air, en costume, Maj enfoncé, il plane (comme Batman avec sa cape : voir planer).
+// Une toile tendue de chaque côté, de l'épaule à la main, et jusqu'à la hanche ---
+let ailesA = null;
+function majAiles() {
+  if (!(J.plane && chezPeter && joueurH.g.visible && !J.mort)) { if (ailesA) ailesA.visible = false; return; }
+  if (!ailesA) {
+    const f = new THREE.BufferGeometry();
+    f.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(18), 3)); f.setAttribute('normal', new THREE.Float32BufferAttribute(new Float32Array(18), 3));
+    f.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0], 2));
+    ailesA = new THREE.Mesh(f, M_FILET_COCON); ailesA.frustumCulled = false; ailesA.raycast = () => {}; joueurH.g.add(ailesA);
+  }
+  ailesA.visible = true;
+  joueurH.g.updateMatrixWorld(true);
+  const P = ailesA.geometry.attributes.position, pt = (o, y = 0) => joueurH.g.worldToLocal(o.localToWorld(V3(0, y, 0)));
+  let k = 0;
+  for (const [b, j] of [[joueurH.brasD, joueurH.jambeD], [joueurH.brasG, joueurH.jambeG]]) for (const v of [pt(b), pt(b.main), pt(j, -0.2)]) P.setXYZ(k++, v.x, v.y, v.z);
+  P.needsUpdate = true; ailesA.geometry.computeVertexNormals();
+}
+
+// --- Le drone araignée (GADGETS_AVENGERS.drone) : un petit drone rouge à quatre hélices, une araignée noire sur le dos. Il vole à côté de
+// lui, au-dessus de son épaule ; il fonce sur le méchant le plus proche (à moins de « portee » mètres de lui) et le pique d'une décharge.
+// Il ne touche jamais un passant. K : il vient, ou il rentre à la tour des Avengers (comme Krypto) ---
+const GEO_DRONE = chezPeter ? { corps: new THREE.SphereGeometry(0.2, 16, 10).scale(1.2, 0.5, 1.4), bras: new THREE.BoxGeometry(0.62, 0.03, 0.04), helice: new THREE.CylinderGeometry(0.13, 0.13, 0.01, 14),
+  oeil: new THREE.SphereGeometry(0.03, 8, 6), araignee: new THREE.SphereGeometry(0.05, 8, 6).scale(1, 0.5, 1.4) } : null;
+// (d'un seul bloc par matière : trois formes au lieu de dix, à dessiner à chaque image ; ses hélices sont des disques, qui ont l'air de
+// tourner même immobiles)
+GEO_DRONE && Object.assign(GEO_DRONE, {
+  noir: mergeGeometries([GEO_DRONE.araignee.clone().translate(0, 0.1, 0), ...[Math.PI / 4, -Math.PI / 4].map(a => GEO_DRONE.bras.clone().rotateY(a).translate(0, 0.03, 0)),
+    ...[[0.22, 0.22], [-0.22, 0.22], [0.22, -0.22], [-0.22, -0.22]].map(([x, z]) => GEO_DRONE.helice.clone().translate(x, 0.07, z))]),
+  yeux: mergeGeometries([-0.07, 0.07].map(x => GEO_DRONE.oeil.clone().translate(x, 0.02, 0.26))),
+});
+function creerDroneA() {
+  const g = new THREE.Group(), rouge = mat('#c8141c', { metalness: 0.5, roughness: 0.35 }), noir = mat('#16161a', { metalness: 0.4, roughness: 0.5 });
+  const m = (geo, matiere, ombre = true) => { const e = new THREE.Mesh(geo, matiere); e.castShadow = ombre; g.add(e); return e; };
+  m(GEO_DRONE.corps, rouge); m(GEO_DRONE.noir, noir); m(GEO_DRONE.yeux, mat('#f4f4f0', { emissive: '#ffffff', emissiveIntensity: 0.8 }), false);
+  return { g };
+}
+let droneA = null;   // { g, x, y, z, cible, tCible, cd, part }
+// il arrive (ici : tout de suite au-dessus de son épaule, au chargement de la page ou au magasin ; sinon, il descend du ciel)
+function appelerDrone(ici = false) {
+  const d = creerDroneA();
+  droneA = { ...d, x: J.x, y: J.y + (ici ? 2.4 : 25), z: J.z, cible: null, tCible: 0, cd: 0, part: 0 };
+  scene.add(d.g);
+}
+// K : il s'en va, ou il revient
+function basculerDrone() {
+  if (!chezPeter) return;
+  if (!avengers.drone) { annonce('', tr("Le drone araignée t'attend à la tour des Avengers (A sur la carte) : il s'achète au magasin"), 3); bip(300, 200, 0.1, 'square', 0.1); return; }
+  avengers.droneLa = !avengers.droneLa;
+  if (avengers.droneLa) { if (!droneA || droneA.part) { if (droneA) scene.remove(droneA.g); appelerDrone(); } annonce(tr('DRONE ARAIGNÉE'), tr('Il arrive · <b>K</b> : le renvoyer'), 2.5); }
+  else { if (droneA) droneA.part = 2.5; annonce(tr('DRONE ARAIGNÉE'), tr('Il rentre à la tour des Avengers · <b>K</b> : le rappeler'), 2.5); }
+  bip(700, 1100, 0.12, 'sine', 0.05);
+  sauverPartie();
+}
+function majDroneA(dt) {
+  const D = droneA, G = GADGETS_AVENGERS.drone;
+  if (!D) return;
+  let c = null;
+  if (D.part) { // il s'en va : tout droit vers le ciel
+    D.y += 14 * dt;
+    if ((D.part -= dt) <= 0) { scene.remove(D.g); droneA = null; return; }
+  } else {
+    // sa cible : le méchant le plus proche de Spiderman, à moins de « portee » mètres (jamais un passant)
+    if ((D.tCible -= dt) <= 0) {
+      D.tCible = 0.4; D.cible = null;
+      let mieux = G.portee;
+      for (const p of personnes) { if (!ennemi(p) || p.vol || p.pris) continue; const d = Math.hypot(p.x - J.x, p.y - J.y, p.z - J.z); if (d < mieux) { mieux = d; D.cible = p; } }
+    }
+    if (D.cible && (D.cible.vie <= 0 || D.cible.supprimer)) D.cible = null;
+    c = D.cible;
+    const a = J.angleCorps + 2.4;   // (sans cible : au-dessus de son épaule gauche, un peu en arrière)
+    const but = c ? V3(c.x + Math.sin(temps * 1.5) * 2.2, c.y + 3, c.z + Math.cos(temps * 1.5) * 2.2) : V3(J.x + Math.sin(a) * 1.3, J.y + 2.3, J.z + Math.cos(a) * 1.3);
+    const d = but.clone().sub(V3(D.x, D.y, D.z)), l = d.length(), v = Math.min(Math.max(G.vitesse, J.vitesse + 6, J.voiture ? Math.abs(J.voiture.vitesse) + 6 : 0), l * 3);
+    const avant = { x: D.x, z: D.z };
+    if (l > 0.01) { D.x += d.x / l * v * dt; D.y += d.y / l * v * dt; D.z += d.z / l * v * dt; }
+    if (resoudre(D, 0.3, 0.4, avant)) D.y += 6 * dt;   // (contre un mur : il monte par-dessus)
+    D.y = Math.max(D.y, hauteurSol(D.x, D.z, D.y + 0.5) + 0.4);
+    if (Math.hypot(D.x - J.x, D.z - J.z) > 120) Object.assign(D, { x: J.x, y: J.y + 3, z: J.z });   // (trop loin : il le rejoint d'un coup)
+    // la décharge : un petit éclair sur le méchant, de près, s'il n'y a pas de mur entre les deux
+    D.cd -= dt;
+    if (c && D.cd <= 0 && Math.hypot(c.x - D.x, c.y + 1 - D.y, c.z - D.z) < 7 && butee(V3(D.x, D.y, D.z), V3(c.x, c.y + 1, c.z)) > 0.97) {
+      D.cd = G.decharge;
+      foudre(V3(D.x, D.y - 0.1, D.z), V3(c.x, c.y + 1.1, c.z), 0.3, 0.15, 1);
+      blesser(c, G.degats); if (c.vie > 0) prendre(c, 'choc', 0.6);
+      bip(1800, 300, 0.15, 'sawtooth', 0.05 * clamp(1 - Math.hypot(D.x - J.x, D.z - J.z) / 50, 0, 1));
+    }
+  }
+  D.g.visible = Math.hypot(D.x - J.x, D.z - J.z) < 250;
+  if (!D.g.visible) return;
+  D.g.position.set(D.x, D.y + Math.sin(temps * 3) * 0.08, D.z);
+  D.g.rotation.y = lerpAngle(D.g.rotation.y, c ? angleVers(D, c) : J.angleCorps, 4 * dt);
+}
+
+// --- Les pouvoirs de Miles Morales (dans son costume : miles: true ; POUVOIRS_MILES) ---
+// X : la décharge de venin, tout autour de lui. Les méchants pris dedans perdent des points, et restent paralysés ; les passants ont peur
+function dechargeVenin() {
+  const P = POUVOIRS_MILES.venin;
+  if (sansGadgets()) { enCivilSans('Mets ton costume (H) pour tes pouvoirs'); return; }
+  if (!costumePorte()?.miles) { annonce('', tr('La décharge de venin : dans le costume de Miles Morales (J : changer de costume)'), 2.5); bip(300, 200, 0.1, 'square', 0.1); return; }
+  if (avengers.tVenin > 0) { annonce('', tr('Décharge de venin : encore {n} s', { n: Math.ceil(avengers.tVenin) }), 1.5); return; }
+  if (!libreAPied()) { annonce('', tr("Descends d'abord !"), 1.5); return; }
+  avengers.tVenin = P.recharge;
+  const o = V3(J.x, J.y + 1.1, J.z);
+  let n = 0;
+  for (const p of personnes) {
+    if (p.vie <= 0 || p.secours || p.invincible || Math.hypot(p.x - J.x, p.y - J.y, p.z - J.z) > P.rayon) continue;
+    if (!ennemi(p)) { p.peur = 8; continue; }
+    foudre(o, V3(p.x, p.y + 1, p.z), 0.4, 0.2, 2);
+    blesser(p, P.degats); if (p.vie > 0) prendre(p, 'choc', P.paralyse);
+    n++;
+  }
+  for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; foudre(o, V3(J.x + Math.sin(a) * P.rayon * 0.6, J.y + entre(0.3, 1.8), J.z + Math.cos(a) * P.rayon * 0.6), 0.3, 0.15, 1); }
+  flash(o, 3, scene, M_FLASH_FOUDRE); J.secousse = Math.max(J.secousse || 0, 0.06);
+  bip(1500, 120, 0.4, 'sawtooth', 0.12); bruit(0.5, 6000, 0.25);
+  if (n) actionPhoto(50 + 20 * n);
+}
+// O : le camouflage. Il disparaît (on ne voit plus que des étincelles là où il est), et les méchants ne le voient plus (voir invisible)
+function basculerCamouflage() {
+  const P = POUVOIRS_MILES.camouflage;
+  if (avengers.camouflage > 0) { finirCamouflage(); return; }   // (O encore : il réapparaît)
+  if (sansGadgets()) { enCivilSans('Mets ton costume (H) pour tes pouvoirs'); return; }
+  if (!costumePorte()?.miles) { annonce('', tr('Le camouflage : dans le costume de Miles Morales (J : changer de costume)'), 2.5); bip(300, 200, 0.1, 'square', 0.1); return; }
+  if (avengers.tCamouflage > 0) { annonce('', tr('Camouflage : encore {n} s', { n: Math.ceil(avengers.tCamouflage) }), 1.5); return; }
+  avengers.camouflage = P.duree;
+  for (const p of personnes) if (ennemi(p)) p.voitJ = false;
+  annonce(tr('CAMOUFLAGE'), tr('Les méchants ne te voient plus · <b>O</b> : réapparaître'), 2);
+  bip(900, 2200, 0.3, 'sine', 0.05);
+}
+function finirCamouflage() {
+  avengers.camouflage = 0; avengers.tCamouflage = POUVOIRS_MILES.camouflage.recharge;
+  annonce('', tr('Camouflage fini : on te voit !'), 1.5); bip(2200, 900, 0.25, 'sine', 0.05);
+}
+function majCamouflage(dt) {
+  avengers.tCamouflage = Math.max(0, avengers.tCamouflage - dt);
+  if (!(avengers.camouflage > 0)) return;
+  if (!costumePorte()?.miles || J.mort || (avengers.camouflage -= dt) <= 0) { finirCamouflage(); return; }
+  if (J.vue === 3 && !J.voiture && Math.random() < dt * 30) { // des étincelles là où il est : on devine où il est
+    const s = new THREE.Sprite(M_FILS); s.scale.set(0.05, 0.05, 1); s.position.set(J.x + entre(-0.3, 0.3), J.y + entre(0.1, 1.8), J.z + entre(-0.3, 0.3)); scene.add(s); effets.push({ o: s, vie: 0.12 });
+  }
+}
+
+// --- Les quatre pattes de métal de l'Iron Spider (pattes, dans COSTUMES_AVENGERS) : à pied, elles frappent toutes seules le méchant le plus
+// proche (à « portee » mètres), une patte après l'autre ---
+function majPattes(dt) {
+  const P = costumePorte()?.pattes, l = joueurH.pattes;
+  if (!P || !l?.length) return;
+  for (const q of l) q.frappe = Math.max(0, q.frappe - dt * 4);
+  avengers.tPattes = (avengers.tPattes || 0) - dt;
+  if (avengers.tPattes <= 0 && libreAPied()) {
+    let cible = null, mieux = P.portee;
+    for (const p of personnes) { if (!ennemi(p) || p.vol || Math.abs(p.y - J.y) > 2) continue; const d = dist(p, J); if (d < mieux) { mieux = d; cible = p; } }
+    if (cible) {
+      avengers.tPattes = P.cadence; avengers.kPatte = ((avengers.kPatte || 0) + 1) % l.length;
+      l[avengers.kPatte].frappe = 1;
+      const a = angleVers(J, cible);
+      blesser(cible, P.degats); if (cible.vie > 0) { cible.x += Math.sin(a) * 0.15; cible.z += Math.cos(a) * 0.15; }   // (un petit recul : il reste à portée)
+      etincelles(V3(cible.x, cible.y + 1.2, cible.z), 4, 3); bruit(0.3, 2500, 0.08); bip(900, 300, 0.08, 'square', 0.04);
+    }
+  }
+  for (const q of l) { // (elle se déplie vers l'avant, frappe, et revient)
+    const f = Math.sin(q.frappe * Math.PI);
+    q.p.rotation.set(q.repos.px + f * 1.7, 0, q.repos.pz * (1 - 0.7 * f)); q.q.rotation.set(q.repos.qx - 0.3 * f, 0, q.repos.qz * (1 - f));
+  }
+}
+
+// --- La guitare de Spider-Punk (guitare, dans COSTUMES_AVENGERS) : au corps à corps, les poings en main, un grand coup de son tout autour
+// de lui, qui repousse les méchants (les passants ont peur, sans mal). Appelé par frapper ---
+function coupDeGuitare(G, fort) {
+  const o = V3(J.x, J.y + 1.2, J.z);
+  let n = 0;
+  for (const p of personnes) {
+    if (p.vie <= 0 || p.secours || p.invincible) continue;
+    const d = Math.hypot(p.x - J.x, p.z - J.z);
+    if (d > G.rayon || Math.abs(p.y - J.y) > 2.5) continue;
+    if (!ennemi(p)) { p.peur = 8; continue; }
+    const k = 1 - d / G.rayon, dx = d > 0.01 ? (p.x - J.x) / d : Math.sin(J.lacet), dz = d > 0.01 ? (p.z - J.z) / d : Math.cos(J.lacet);
+    blesser(p, G.degats * fort * (0.5 + 0.5 * k));
+    projeter(p, dx * G.force * (0.5 + k), 2 + 3 * k, dz * G.force * (0.5 + k), -5);
+    n++;
+  }
+  for (let k = 0; k < 4; k++) { // les ondes : des cercles blancs qui grandissent autour de lui
+    const s = new THREE.Sprite(M_ONDE.clone()); s.position.copy(o); s.scale.setScalar(0.5); scene.add(s);
+    souffles.push({ s, v: V3(), vie: 0.35 + k * 0.08, duree: 0.35 + k * 0.08, grandit: G.rayon * 2.2 });
+  }
+  bruit(0.8, 300, 0.35); bip(196, 98, 0.45, 'sawtooth', 0.1); bip(247, 123, 0.45, 'square', 0.05);   // un gros accord, qui grince
+  J.secousse = Math.max(J.secousse || 0, 0.06);
+}
+
+// --- La Spider-Mobile (SPIDERMOBILE ; VOITURES : « Spider-Mobile ») : B la fait venir à côté de lui (en costume, une fois achetée) ; dedans,
+// R tire une toile de son capot vers un immeuble devant elle (ou au bord de la rue), qui la catapulte en avant (toileCapot) ; la nuit, son
+// projecteur dessine l'araignée rouge sur le mur devant elle, ou sur les nuages ---
+function appelerSpiderMobile() {
+  if (sansGadgets()) { enCivilSans('Mets ton costume (H) pour appeler ta Spider-Mobile'); return; }
+  if (!avengers.mobile) { annonce('', tr("La Spider-Mobile t'attend à la tour des Avengers (A sur la carte) : elle s'achète au magasin"), 3); bip(300, 200, 0.1, 'square', 0.1); return; }
+  rappelerVoiture(SPIDERMOBILE.voiture);
+}
+// R, dedans : la toile du capot
+function catapulter(v) {
+  const T = v.type.toileCapot;
+  if (v.accident || v.vol || v.enVol) return;
+  if (v.tToile > 0) { annonce('', tr('Toile du capot : encore {n} s', { n: Math.ceil(v.tToile) }), 1.2); return; }
+  // l'immeuble droit devant, sinon un peu à gauche ou à droite (dans une rue, ceux du bord), jusqu'à « portee » mètres
+  const nez = local(v, 0, v.forme.longueur / 2), de = V3(nez.x, v.y + 0.9, nez.z);
+  let hit = null;
+  for (const a of [0, 0.35, -0.35, 0.6, -0.6]) {
+    rayonRoquette.set(de, V3(Math.sin(v.angle + a), 0.15, Math.cos(v.angle + a)).normalize()); rayonRoquette.far = T.portee;
+    if ((hit = rayonRoquette.intersectObjects(batiments, false)[0])) break;
+  }
+  if (!hit) { annonce('', tr("Pas d'immeuble devant toi pour accrocher ta toile !"), 1.5); bip(300, 200, 0.1, 'square', 0.1); return; }
+  v.tToile = T.recharge; v.catapulte = 1.5; v.vitesse = Math.max(v.vitesse, 0) + T.elan;   // (pendant 1,5 s, elle peut dépasser sa vitesse : voir conduire)
+  v.filCapot = { point: hit.point.clone(), t: 0.45 };
+  bruit(0.3, 5000, 0.12); bip(1800, 600, 0.08, 'triangle', 0.06);   // « thwip ! »
+  actionPhoto(40);
+}
+// l'araignée du projecteur : rouge, dans un rond de lumière
+const M_PROJECTEUR = chezPeter ? new THREE.MeshBasicMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, map: toile(128, 128, (g, l, h) => {
+  const r = g.createRadialGradient(64, 64, 10, 64, 64, 62); r.addColorStop(0, 'rgba(255,240,210,.55)'); r.addColorStop(0.8, 'rgba(255,220,180,.35)'); r.addColorStop(1, 'rgba(255,220,180,0)');
+  g.fillStyle = r; g.fillRect(0, 0, l, h);
+  g.save(); g.translate(64, 62); g.scale(0.85, 0.85); dessinAraignee(g, 'grande', '#ff1a10'); g.restore();
+}) }) : null;
+let tacheSpider = null, tProjecteur = 0;
+function majSpiderMobile(dt) {
+  let v = null;
+  for (const o of voitures) if (o.type.toileCapot) {
+    o.tToile = Math.max(0, (o.tToile || 0) - dt); o.catapulte = Math.max(0, (o.catapulte || 0) - dt);
+    // la toile du capot : un fil blanc du nez jusqu'à l'immeuble, le temps qu'elle tire
+    const F = o.filCapot;
+    if (F) {
+      F.m ||= Object.assign(new THREE.Mesh(GEO_BALLE, M_FIL), { raycast: () => {} });
+      if (!F.m.parent) scene.add(F.m);
+      const nez = local(o, 0, o.forme.longueur / 2), a = V3(nez.x, o.y + 0.9, nez.z);
+      F.m.position.copy(a); F.m.lookAt(F.point); F.m.scale.set(0.35, 0.35, a.distanceTo(F.point));
+      if ((F.t -= dt) <= 0) { F.m.removeFromParent(); o.filCapot = null; }
+    }
+    if (!o.detruite && !o.coule && (!v || o === J.voiture) && dist(o, J) < 150) v = o;
+  }
+  // la nuit, le projecteur (tous les dixièmes de seconde : où il touche)
+  if (!v || lumiere.nuit < 0.5) { if (tacheSpider) tacheSpider.visible = false; return; }
+  if (!tacheSpider) { tacheSpider = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), M_PROJECTEUR); tacheSpider.raycast = () => {}; scene.add(tacheSpider); }
+  if ((tProjecteur -= dt) > 0) return;
+  tProjecteur = 0.1;
+  const [px, py, pz] = v.forme.projecteur || [0, 1, 2], p = local(v, px, pz), de = V3(p.x, v.y + py, p.z), dir = V3(Math.sin(v.angle), 0.08, Math.cos(v.angle)).normalize();
+  rayonRoquette.set(de, dir); rayonRoquette.far = 70;
+  const hit = rayonRoquette.intersectObjects(batiments, false)[0];
+  tacheSpider.visible = true;
+  if (hit) { // sur le mur : de plus en plus grande, plus elle est loin
+    const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
+    tacheSpider.position.copy(hit.point).addScaledVector(n, 0.08); tacheSpider.lookAt(tacheSpider.position.clone().add(n));
+    tacheSpider.scale.setScalar(2 + hit.distance * 0.12);
+  } else { // sur les nuages : loin devant, en haut, face à la caméra
+    tacheSpider.position.set(v.x + Math.sin(v.angle) * 160, v.y + 90, v.z + Math.cos(v.angle) * 160);
+    tacheSpider.lookAt(camera.position); tacheSpider.scale.setScalar(40);
+  }
+}
+
+// --- Le sens d'araignée : en costume, juste avant une attaque, des traits rouges ondulent autour de sa tête, avec un petit bourdonnement
+// aigu (à la 1re personne, les bords de l'écran rougissent). Il sent venir un méchant qui va tirer, frapper ou mordre (sauf s'il a
+// « sens: false », dans ENNEMIS : Venom), une roquette, une voiture qui fonce sur lui (lancée, ou qui roule vite), une voiture en feu qui va
+// sauter, et ce qu'une mission lui annonce (picoter). La fenêtre : REGLAGES.sensAraignee (plus longue avec l'amélioration) ---
+// sens : { t : le picotement dure encore t secondes ; attaque : dans combien de secondes ça arrive ; de : d'où ça vient }
+const sens = { t: 0, attaque: Infinity, de: null };
+const fenetreSens = () => R_.sensAraignee * niveauAvengers('sens', 'fenetre');
+// quelque chose (de : un personnage, une voiture, un point) va le toucher dans « dans » secondes : le picotement
+function declarerMenace(de, dans) {
+  if (sens.t <= 0) { // il commence : le bourdonnement, et les boutons (l'esquive) se mettent à jour tout de suite
+    bip(2600, 3300, 0.16, 'sawtooth', 0.022); bip(3300, 2700, 0.16, 'square', 0.012);
+    T.prochainSi = 0; etatBarre.prochain = 0;
+    sens.attaque = Infinity;
+  }
+  sens.t = Math.max(sens.t, dans + 0.15); sens.attaque = Math.min(sens.attaque, dans); sens.de = de;
+}
+// une mission : « ça arrive dans « dans » secondes, de là » (un boss qui lance quelque chose) : le picotement, s'il est dans la fenêtre
+function picoter(de, dans = 0.3) { if (sensActif() && dans <= fenetreSens()) declarerMenace(de, dans); }
+const sensActif = () => enCostumeSpider() && !J.mort && !J.voiture && !J.robot && !J.monorail && !J.telesiege && !voyage;
+function chercherMenaces() {
+  const F = fenetreSens();
+  for (const p of personnes) { // un méchant qui va tirer, frapper ou mordre (son compte à rebours, p.cooldown, est presque fini, et il le vise)
+    if (p.vie <= 0 || p.pris || p.vol || !ennemi(p) || fiche(p)?.sens === false || !(p.cooldown > 0) || p.cooldown > F) continue;
+    const dx = J.x - p.x, dz = J.z - p.z, d = Math.hypot(dx, dz);
+    if (d > 90 || Math.abs(p.y - J.y) > 25) continue;
+    const face = Math.abs(diffAngle(p.angle, Math.atan2(dx, dz))) < 0.45;
+    if (p.h.chien ? d < 2.5 && p.alerte : face && (p.voitJ || d < 3)) declarerMenace(p, p.cooldown);
+  }
+  for (const r of roquettes) { // une roquette qui vient sur lui (pas les siennes)
+    if (!r.tireur) continue;
+    const pos = r.m.position, v = V3(J.x, J.y + 1, J.z).sub(pos), avant = v.dot(r.dir);
+    if (avant < 0) continue;
+    const dans = avant / R_.vitesseRoquette;
+    if (dans <= F && v.addScaledVector(r.dir, -avant).length() < 4) declarerMenace(pos.clone(), dans);
+  }
+  for (const v of voitures) {
+    if (v === J.voiture || v.detruite || v.coule || v.supprimer) continue;
+    if (v.brule > 0 && v.brule <= F + 0.1 && dist(v, J) < 9) { declarerMenace(v, v.brule); continue; }   // en feu : elle va sauter
+    // elle fonce sur lui : dans combien de secondes elle est là ?
+    const a = v.accident, vx = a ? a.vel.x : Math.sin(v.angle) * v.vitesse, vz = a ? a.vel.z : Math.cos(v.angle) * v.vitesse, s = Math.hypot(vx, vz);
+    if (s < 8 || Math.abs((a ? a.c.y : v.y) - J.y) > 3) continue;
+    const dx = J.x - v.x, dz = J.z - v.z, avant = (dx * vx + dz * vz) / s, demi = v.forme.longueur / 2;
+    if (avant < -demi || avant - demi > s * F || Math.abs(dx * vz - dz * vx) / s > v.forme.largeur / 2 + 0.8) continue;
+    declarerMenace(v, Math.max(0, avant - demi) / s);
+  }
+}
+// les traits rouges autour de sa tête (une seule forme : 6 traits en zigzag qui partent de sa tête)
+const M_SENS = chezPeter ? new THREE.MeshBasicMaterial({ color: '#ff3424', toneMapped: false }) : null;
+const GEO_SENS = chezPeter ? mergeGeometries([-1.15, -0.6, -0.05, 0.05, 0.6, 1.15].map((a, k) => {
+  const u = V3(Math.sin(a), Math.cos(a), k % 2 ? 0.25 : -0.25).normalize(), n = V3(Math.cos(a), -Math.sin(a), 0), pts = [];
+  for (let i = 0; i <= 8; i++) pts.push(u.clone().multiplyScalar(0.19 + i * 0.03).addScaledVector(n, (i % 2 ? 1 : -1) * 0.018));
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.007, 4);
+})) : null;
+let sensH = null;
+function majSens(dt) {
+  const actif = sensActif();
+  sens.t = actif ? Math.max(0, sens.t - dt) : 0; sens.attaque -= dt;
+  J.tEsquive = Math.max(0, (J.tEsquive || 0) - dt);
+  if (J.esquive && (J.esquive.t += dt) >= J.esquive.garde) J.esquive = null;   // (fini : ce qui arrive le touche de nouveau)
+  if (actif) chercherMenaces();
+  if (!sensH && chezPeter) { sensH = new THREE.Mesh(GEO_SENS, M_SENS); sensH.raycast = () => {}; sensH.position.y = 0.06; joueurH.tete.add(sensH); }
+  if (sensH) { sensH.visible = sens.t > 0; if (sensH.visible) sensH.scale.setScalar(1 + 0.12 * Math.sin(temps * 45)); }
+  $('sens').style.display = sens.t > 0 && (J.vue === 1 || tropPres) ? 'block' : 'none';
+}
+// --- L'esquive : Ctrl pendant le picotement. Il bondit de côté (de REGLAGES.esquive mètres, en REGLAGES.dureeEsquive secondes) en faisant la
+// roue ; ce qui arrivait le rate. Q ou D : de ce côté ; sinon, de côté par rapport à ce qui arrive (pas vers un mur) ---
+const peutEsquiver = () => chezPeter && sens.t > 0 && enCostumeSpider() && libreAPied() && !J.nage && !J.superman && !J.esquive && !(J.tEsquive > 0) && !J.roule && !J.echelle && !cocon;   // (en volant, Ctrl descend toujours)
+function esquiver() {
+  const D = R_.esquive * niveauAvengers('sens', 'esquive'), de = sens.de, lat = touche('KeyD', 'ArrowRight') - touche('KeyA', 'ArrowLeft');
+  const a = de && Number.isFinite(de.x) ? Math.atan2(J.x - de.x, J.z - de.z) : J.lacet + Math.PI;   // (d'où ça vient, vers lui)
+  let dx, dz, face;
+  if (lat) { dx = -Math.cos(J.lacet) * lat; dz = Math.sin(J.lacet) * lat; face = J.lacet; }
+  else {
+    const c = Math.random() < 0.5 ? -1 : 1; dx = Math.cos(a) * c; dz = -Math.sin(a) * c; face = a + Math.PI;
+    if (dansBatiment(J.x + dx * D, J.y + 1, J.z + dz * D)) { dx = -dx; dz = -dz; }
+  }
+  Object.assign(J, { mur: null, balance: null, prise: null, plane: null, grappin: null, lance: null, accroupi: false, danse: 0, angleCorps: face });
+  const duree = R_.dureeEsquive, droite = -dx * Math.cos(face) + dz * Math.sin(face);   // (de quel côté de son corps il part : la roue tourne dans ce sens)
+  J.esquive = { t: 0, duree, vx: dx * D / duree, vz: dz * D / duree, cote: droite > 0 ? 1 : -1, garde: Math.max(duree, Math.min(sens.attaque, 2)) + 0.15 };
+  J.tEsquive = J.esquive.garde + R_.attenteEsquive;
+  sens.t = 0;
+  annonce(tr('ESQUIVE !'), '', 1); bruit(0.35, 1400, 0.25);
+  actionPhoto(60);
+}
+// pendant le bond (appelé par majJoueur)
+function bondir(dt) {
+  const E = J.esquive, k = Math.min(1, E.t / E.duree), avant = { x: J.x, z: J.z };
+  J.x += E.vx * dt; J.z += E.vz * dt;
+  if (resoudre(J, 0.35, 1.7, avant)) { E.vx *= 0.2; E.vz *= 0.2; }
+  const hs = hauteurSol(J.x, J.z, J.y + 0.6);
+  if (J.sol && J.y - hs < 0.6) { J.y = hs; J.vy = 0; } else { J.vy -= R_.gravite * dt; J.y = Math.max(hs, J.y + J.vy * dt); if (J.y <= hs) { J.vy = 0; J.sol = true; } }
+  J.vitesse = Math.hypot(E.vx, E.vz);
+  joueurH.g.rotation.y = J.angleCorps;
+  if (joueurH.arme) joueurH.arme.visible = false;
+  animerHumain(joueurH, 0, dt, { roulis: E.cote * 2 * Math.PI * k, plie: 0.2, ecarte: 0.9 });
+  poserCorps(joueurH, J.x, J.y + 0.95 + Math.sin(k * Math.PI) * 0.6, J.z, 0.95);   // (il tourne autour de ses hanches, en faisant un petit saut)
+}
+
+// --- L'appareil photo de Peter Parker (touche I) : il le pose (en costume, d'un fil de toile, sur le mur qu'il regarde ; sinon sur le mur ou
+// le lampadaire le plus proche, ou par terre), tourné vers lui. Il photographie tout seul Spiderman en pleine action (des coups, des
+// méchants emballés, une esquive, en se balançant...), à moins de REGLAGES.photoPortee mètres, s'il n'y a pas de mur entre eux. Une photo
+// vaut plus quand il y a plus d'action, que Spiderman est au milieu, de près, ou contre un boss (REGLAGES.photoPrix). REGLAGES.photosMax
+// au plus : ensuite, une meilleure photo remplace la moins bonne. I tout près : il le reprend. Il les vend à J. Jonah Jameson, au Daily Bugle ---
+let appareil = null;   // { m : le support, tete : l'appareil, x, y, z, lacet, tangage }
+const photo = { action: 0, boss: 0, t: 0, faire: false };   // action : ce qui se passe en ce moment (des points, qui s'effacent vite)
+// de l'action : des points (un coup, un méchant emballé...), contre un boss ou pas
+function actionPhoto(points, boss = false) { if (!chezPeter) return; photo.action = Math.min(400, photo.action + points); if (boss) photo.boss = 2; }
+function creerAppareil() {
+  const g = new THREE.Group(), tete = new THREE.Group(), noir = mat('#1a1a1e', { roughness: 0.5 });
+  const m = (parent, geo, matiere, x = 0, y = 0, z = 0) => { const e = new THREE.Mesh(geo, matiere); e.position.set(x, y, z); e.castShadow = true; parent.add(e); return e; };
+  m(tete, new THREE.BoxGeometry(0.16, 0.1, 0.07), noir); m(tete, new THREE.BoxGeometry(0.04, 0.025, 0.03), noir, -0.04, 0.062, 0);
+  m(tete, new THREE.CylinderGeometry(0.035, 0.04, 0.08, 14).rotateX(Math.PI / 2), mat('#2a2a30', { metalness: 0.5, roughness: 0.3 }), 0, 0, 0.07);
+  m(tete, new THREE.CircleGeometry(0.028, 14), mat('#3a5a8a', { metalness: 0.8, roughness: 0.1 }), 0, 0, 0.111);
+  g.add(tete);
+  return { g, tete };
+}
+// un mur à moins de r mètres du point (x, y, z), le plus proche : { d : à quelle distance, a : dans quelle direction }
+function murProche(x, y, z, r) {
+  let m = null;
+  for (let k = 0; k < 16; k++) {
+    const a = k * Math.PI / 8, sx = Math.sin(a), sz = Math.cos(a);
+    for (let d = 0.2; d <= r && (!m || d < m.d); d += 0.15) if (dansBatiment(x + sx * d, y, z + sz * d)) { m = { d, a }; break; }
+  }
+  return m;
+}
+// le lampadaire debout le plus proche du point (x, z), à moins de r mètres
+function lampadaireProche(x, z, r) {
+  let l = null, mieux = r;
+  const cx = Math.floor(x / MORCEAU), cz = Math.floor(z / MORCEAU);
+  for (let a = cx - 1; a <= cx + 1; a++) for (let b = cz - 1; b <= cz + 1; b++) for (const e of morceaux.get(a * 100 + b)?.lampadaires || []) {
+    if (!(e.boite?.h > -Infinity)) continue;   // (renversé)
+    const d = Math.hypot(e.x - x, e.z - z); if (d < mieux) { mieux = d; l = e; }
+  }
+  return l;
+}
+function poserAppareil() {
+  if (!chezPeter) return;
+  if (appareil && Math.hypot(appareil.x - J.x, appareil.y - J.y - 1, appareil.z - J.z) < 3.2) { reprendreAppareil(); return; }
+  if (!libreAPied() || J.nage) { annonce('', tr("Descends d'abord !"), 1.5); return; }
+  let ou = null;
+  if (enCostumeSpider()) { // d'un fil de toile, sur le mur qu'il regarde (à 25 m au plus)
+    const epaule = V3(J.x, J.y + 1.5, J.z);
+    raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
+    raycaster.near = J.vue === 3 ? camera.position.distanceTo(epaule) : 0; raycaster.far = raycaster.near + 25;
+    const hit = raycaster.intersectObjects(batiments, false)[0];
+    if (hit && hit.point.y > hauteurSol(hit.point.x, hit.point.z, hit.point.y) + 0.3) { const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld); ou = { p: hit.point.clone().addScaledVector(n, 0.1), toile: true }; }
+  }
+  if (!ou) { // le mur le plus proche (à 2,5 m au plus), à hauteur de ses yeux
+    const m = murProche(J.x, J.y + 1.6, J.z, 2.5);
+    if (m) ou = { p: V3(J.x + Math.sin(m.a) * (m.d - 0.12), J.y + 1.6, J.z + Math.cos(m.a) * (m.d - 0.12)) };
+  }
+  if (!ou) { // le lampadaire le plus proche (à 6 m au plus), sur son poteau, à 3 m de haut
+    const l = lampadaireProche(J.x, J.z, 6);
+    if (l && Math.abs(l.y - J.y) < 2) { const a = Math.atan2(J.x - l.x, J.z - l.z); ou = { p: V3(l.x + Math.sin(a) * 0.22, l.y + 3, l.z + Math.cos(a) * 0.22) }; }
+  }
+  if (!ou) ou = { p: V3(J.x + Math.sin(J.angleCorps) * 0.6, hauteurSol(J.x, J.z, J.y + 0.5) + 0.12, J.z + Math.cos(J.angleCorps) * 0.6), sol: true };   // par terre, à ses pieds
+  if (!appareil) { const A = creerAppareil(); appareil = { m: A.g, tete: A.tete, lacet: J.angleCorps + Math.PI, tangage: 0 }; }
+  Object.assign(appareil, { x: ou.p.x, y: ou.p.y, z: ou.p.z }); appareil.m.position.copy(ou.p); scene.add(appareil.m);
+  if (ou.toile) fil(V3(J.x, J.y + 1.4, J.z), ou.p, 0.25);
+  photo.t = 0;
+  annonce(tr('APPAREIL PHOTO'), tr('Il photographie {super} en pleine action, à {n} m au plus · <b>I</b> tout près : le reprendre', { super: nomSuper(), n: R_.photoPortee }), 3.5);
+  bip(1200, 1500, 0.08, 'square', 0.04);
+}
+function reprendreAppareil() { appareil.m.removeFromParent(); appareil = null; annonce('', tr('Appareil photo repris'), 1.5); bip(1500, 1200, 0.08, 'square', 0.04); }
+const appareilProche = () => !!appareil && Math.hypot(appareil.x - J.x, appareil.y - J.y - 1, appareil.z - J.z) < 3.2;
+function majAppareil(dt) {
+  photo.action *= Math.pow(0.5, dt); photo.boss = Math.max(0, photo.boss - dt); photo.t += dt;
+  if (enCostumeSpider()) photo.action += (J.balance ? 30 : J.plane ? 20 : J.mur && J.vitesse > 0.5 ? 10 : J.esquive ? 30 : 0) * dt;   // (en pleine voltige, ça fait de belles photos)
+  const A = appareil;
+  if (!A) return;
+  const d = Math.hypot(A.x - J.x, A.y - J.y - 1, A.z - J.z);
+  A.m.visible = d < 150;
+  // il se tourne vers lui, un peu en retard : quand il file, il n'est plus tout à fait au milieu de la photo
+  const dx = J.x - A.x, dy = J.y + 1.1 - A.y, dz = J.z - A.z;
+  A.lacet = lerpAngle(A.lacet, Math.atan2(dx, dz), 3 * dt); A.tangage += (Math.atan2(dy, Math.hypot(dx, dz)) - A.tangage) * Math.min(1, 3 * dt);
+  A.tete.rotation.set(-A.tangage, A.lacet, 0, 'YXZ');
+  if (photo.t > 2.5 && photo.action > 40 && enCostumeSpider() && !J.mort && !J.voiture && d < R_.photoPortee && butee(V3(A.x, A.y, A.z), V3(J.x, J.y + 1.1, J.z)) > 0.97) photo.faire = true;   // (la photo : juste avant l'image, voir boucle)
+}
+// la photo, juste avant de dessiner l'image (voir boucle) : le pays, vu de l'appareil, dessiné dans un coin de l'écran, copié aussitôt dans
+// une petite image, puis effacé (l'image du jeu passe par-dessus). Les ombres ne sont pas refaites pour elle
+const imagePhoto = document.createElement('canvas'), camPhoto = new THREE.PerspectiveCamera(45, 1.5, 0.3, 200), tailleRendu = new THREE.Vector2();
+imagePhoto.width = 192; imagePhoto.height = 128;
+function prendrePhoto() {
+  const A = appareil; photo.faire = false;
+  if (!A) return;
+  // ce qu'elle vaut
+  const vise = V3(Math.sin(A.lacet) * Math.cos(A.tangage), Math.sin(A.tangage), Math.cos(A.lacet) * Math.cos(A.tangage)), vers = V3(J.x - A.x, J.y + 1.1 - A.y, J.z - A.z);
+  const d = vers.length(), ecart = Math.acos(clamp(vise.dot(vers.normalize()), -1, 1));
+  const centre = clamp(1.15 - ecart / 0.35, 0.4, 1.15), pres = clamp(1.4 - d / R_.photoPortee, 0.5, 1.3), [min, max] = R_.photoPrix;
+  const v = clamp(Math.round(((50 + photo.action) * centre * pres + (photo.boss > 0 ? 150 : 0)) / 10) * 10, min, max);
+  photo.action *= 0.3; photo.t = 0;
+  const l = avengers.photos, pire = l.reduce((m, f, k) => !l[m] || f.v < l[m].v ? k : m, -1);
+  if (l.length >= R_.photosMax && l[pire].v >= v) { annonce('', tr('Appareil plein : vends tes photos au Daily Bugle (B sur la carte) !'), 2); return; }
+  // l'image : le pays vu de l'appareil (sans l'appareil lui-même ; Spiderman, même à la 1re personne)
+  camPhoto.position.set(A.x, A.y, A.z); camPhoto.rotation.set(A.tangage, A.lacet + Math.PI, 0, 'YXZ'); camPhoto.layers.mask = camera.layers.mask;
+  camPhoto.far = camera.far; camPhoto.updateProjectionMatrix(); camPhoto.updateMatrixWorld();   // (aussi loin que la caméra du jeu : le ciel, les tours au loin)
+  const vu = joueurH.g.visible, ombres = renderer.shadowMap.autoUpdate, cv = renderer.domElement, pr = renderer.getPixelRatio(), lp = 192, hp = 128;
+  joueurH.g.visible = !camoufle(); A.m.visible = false; renderer.shadowMap.autoUpdate = false;
+  try {
+    renderer.setScissorTest(true); renderer.setScissor(0, 0, lp, hp); renderer.setViewport(0, 0, lp, hp);
+    renderer.clear(); renderer.render(scene, camPhoto);
+    imagePhoto.getContext('2d').drawImage(cv, 0, cv.height - hp * pr, lp * pr, hp * pr, 0, 0, 192, 128);
+  } finally {
+    renderer.setScissorTest(false); renderer.getSize(tailleRendu); renderer.setViewport(0, 0, tailleRendu.x, tailleRendu.y);
+    renderer.shadowMap.autoUpdate = ombres; joueurH.g.visible = vu; A.m.visible = true;
+  }
+  const f = { v, i: imagePhoto.toDataURL('image/jpeg', 0.7) };
+  if (l.length < R_.photosMax) l.push(f); else l[pire] = f;
+  flash(V3(A.x, A.y, A.z), 0.5); bip(2400, 1800, 0.05, 'square', 0.05); bruit(0.15, 4000, 0.06);   // clic !
+  annonce('', tr('Clic ! Une photo : {prix} ({n}/{max})', { prix: montant(v), n: l.length, max: R_.photosMax }), 1.6);
+}
+
+// --- J. Jonah Jameson, le patron du Daily Bugle, derrière l'accueil : sa chemise blanche, sa cravate, ses cheveux gris en brosse, sa
+// moustache et son cigare. E près de lui : il achète les photos (il déteste Spiderman, mais il paie), et les met à la une ---
+let jameson = null;
+const GEO_CIGARE = chezPeter ? new THREE.CylinderGeometry(0.009, 0.009, 0.09, 6).rotateX(Math.PI / 2).translate(0, 0, 0.045) : null;
+function creerJameson() {
+  const p = dailyBugle.jameson, h = creerHumain({ peau: '#e6b694', haut: '#ece8de', bas: '#3e3e46', chaussures: '#1a1410', cheveux: '#56565c' });
+  h.torse.material = veste({ veste: '#ece8de', chemise: '#ece8de', cravate: '#7a2418' });
+  piece(GEO.moustache, '#2c2c30', h.tete, 0, -0.045, 0.118).scale.set(1.7, 1.1, 1);   // sa moustache
+  piece(GEO_CIGARE, '#6a4426', h.tete, 0.03, -0.075, 0.12).rotation.y = 0.35;         // son cigare
+  h.g.position.set(p.x, p.y, p.z); scene.add(h.g);
+  ajouterCollision(p.x - 0.35, p.z - 0.35, p.x + 0.35, p.z + 0.35, p.y + 1.8, p.y);
+  jameson = { h, x: p.x, y: p.y, z: p.z, angle: 0, parle: false };
+}
+if (chezPeter && dailyBugle?.jameson) creerJameson();
+const jamesonProche = () => !!jameson && !J.voiture && dist(jameson, J) < 3.6 && Math.abs(J.y - jameson.y) < 2;
+let tUne = 0;
+function majJameson(dt) {
+  if ((tUne -= dt) <= 0 && $('une').style.display === 'block') $('une').style.display = 'none';
+  if (!jameson) return;
+  const pres = Math.hypot(J.x - dailyBugle.porte.x, J.z - dailyBugle.porte.z) < 25 || dist(jameson, J) < 14;
+  const nom = fille() ? 'Stacy' : 'Parker';
+  majVendeur(jameson, dt, pres, () => annonce('J. JONAH JAMESON', avengers.photos.length ? tr('« {nom} ! Des photos de cette menace ? Montre-moi ça ! (E) »', { nom })
+    : tr('« {nom} ! Où sont mes photos de {super} ? Pose ton appareil (I), et rapporte-moi cette menace ! »', { nom, super: nomSuper() }), 4));
+}
+// E près de lui : il les achète toutes, et met la meilleure à la une
+function vendrePhotos() {
+  const l = avengers.photos;
+  if (!l.length) { annonce('J. JONAH JAMESON', tr("« Pas de photos, pas d'argent ! Pose ton appareil (I) près de cette menace en collant ! »"), 4); bip(300, 200, 0.15, 'square', 0.1); return; }
+  const total = l.reduce((s, f) => s + f.v, 0), meilleure = l.reduce((m, f) => f.v > m.v ? f : m);
+  J.argent += total;
+  $('une-photo').src = meilleure.i || ''; $('une-photo').style.display = meilleure.i ? 'block' : 'none';
+  $('une-titre').textContent = tr('{super} : MENACE ?', { super: nomSuper().toUpperCase() }); $('une-prix').textContent = tr(l.length > 1 ? '{n} photos · +{prix}' : '1 photo · +{prix}', { n: l.length, prix: montant(total) });
+  $('une').style.display = 'block'; tUne = 7;
+  annonce('J. JONAH JAMESON', tr('« {super}, UNE MENACE ! ... Bon. Je te les prends. {prix}. »', { super: nomSuper().toUpperCase(), prix: montant(total) }), 5);
+  avengers.photos = [];
+  bip(500, 1500, 0.4, 'triangle', 0.25);
+  sauverPartie();
+}
+
+// --- « Spiderman ne tue jamais » (CHAPITRES : neTuePas, comme Batman) : un méchant assommé finit emballé dans la toile (un cocon de mailles,
+// la tête dehors). Près d'un lampadaire (à 4,5 m), il y est pendu par les pieds, sous son bras ; près d'un mur (à 1,6 m), il y est collé,
+// debout ; sinon, il reste couché dans son cocon. Touché par une toile d'impact, il est collé au mur juste derrière lui (ou au sol). La
+// police vient le chercher, comme à Gotham (elle le décroche de son lampadaire) ; un passant assommé se relève, sans cocon ---
+// (appelé par assommer : où il finit n'est décidé qu'une fois qu'il ne vole plus, voir poserEmballe)
+function emballer(p) {
+  const c = p.assomme.toile = { ou: null, colle: p.colle };
+  delete p.colle; p.chute = -1;   // (sur le dos : quand la police vient, il se relève comme ça, voir majMenotte)
+  c.cocon = new THREE.Mesh(GEO.cocon, M_FILET_COCON); c.cocon.position.y = 0.78; c.cocon.raycast = () => {}; p.h.g.add(c.cocon);
+}
+// où il finit : collé au mur, pendu à un lampadaire, ou couché par terre
+function placerEmballe(p) {
+  const E = p.assomme.toile, sol = hauteurSol(p.x, p.z, p.y + 0.5);
+  E.ou = 'sol';
+  if (E.colle) { // (une toile d'impact : le mur juste derrière lui, dans le sens du tir, à 3 m au plus)
+    for (let d = 0.2; d <= 3; d += 0.2) if (dansBatiment(p.x + Math.sin(E.colle.a) * d, sol + 1, p.z + Math.cos(E.colle.a) * d)) { E.ou = 'mur'; E.a = E.colle.a; E.d = d; break; }
+  } else {
+    const l = lampadaireProche(p.x, p.z, 4.5), m = !l && murProche(p.x, sol + 1, p.z, 1.6);
+    if (l && Math.abs(l.y - sol) < 1.5 && !p.assomme.flic) { E.ou = 'lampadaire'; E.l = l; }
+    else if (m) { E.ou = 'mur'; E.a = m.a; E.d = m.d; }
+  }
+  if (E.ou === 'mur') { // un vrai mur : plus haut que lui (pas un muret, ni le bac d'un arbre), et le sol au même niveau jusqu'à lui
+    const x = p.x + Math.sin(E.a) * (E.d - 0.34), z = p.z + Math.cos(E.a) * (E.d - 0.34);
+    if (!dansBatiment(p.x + Math.sin(E.a) * (E.d + 0.1), sol + 2.2, p.z + Math.cos(E.a) * (E.d + 0.1)) || Math.abs(hauteurSol(x, z, sol + 0.5) - sol) > 0.25) E.ou = 'sol';
+  }
+  if (E.ou === 'mur') { // il est poussé contre le mur, dos au mur, et la toile l'y colle
+    p.x += Math.sin(E.a) * (E.d - 0.34); p.z += Math.cos(E.a) * (E.d - 0.34); p.angle = E.a + Math.PI;
+    E.toile = new THREE.Mesh(GEO_TOILE_MUR, M_FILET_COCON); E.toile.position.set(0, 1.05, -0.3); E.toile.raycast = () => {}; p.h.g.add(E.toile);
+  }
+  if (E.ou === 'lampadaire') { // pendu par les pieds, au bout d'un fil de toile, sous le bras du lampadaire
+    const L = E.l; E.haut = V3(L.x + Math.sin(L.a) * 1.1, L.y + 6.7, L.z + Math.cos(L.a) * 1.1);
+    p.x = E.haut.x; p.z = E.haut.z;
+    E.fil = new THREE.Mesh(GEO_BALLE, M_FIL); E.fil.raycast = () => {}; E.fil.position.copy(E.haut); E.fil.lookAt(E.haut.x, E.haut.y - 1, E.haut.z); E.fil.scale.set(0.3, 0.3, 0.4); scene.add(E.fil);
+  }
+  p.y = hauteurSol(p.x, p.z, sol + 0.5);
+  E.y = E.ou === 'lampadaire' ? E.haut.y - 0.4 : p.y; E.vy = 0;
+  actionPhoto(30);
+}
+const GEO_TOILE_MUR = chezPeter ? new THREE.CircleGeometry(0.95, 10).scale(0.85, 1.2, 1) : null;   // (la toile collée sur le mur, derrière lui)
+// chaque image, à la place de sa pose d'assommé (voir majAssomme)
+function poserEmballe(p, dt) {
+  const E = p.assomme.toile, h = p.h;
+  if (!E.ou) placerEmballe(p);
+  // pendu : un policier vient le chercher (ou le lampadaire est renversé) : le fil est coupé, il tombe par terre
+  if (E.ou === 'lampadaire' && (!(E.l.boite?.h > -Infinity) || (p.assomme.flic && dist(p.assomme.flic, p) < 4))) { E.fil?.removeFromParent(); E.fil = null; E.ou = 'sol'; }
+  if (E.fil) E.fil.visible = h.g.visible;
+  if (E.ou === 'sol' && E.y > p.y) { E.vy -= R_.gravite * dt; E.y = Math.max(p.y, E.y + E.vy * dt); }   // (il tombe de son lampadaire)
+  if (!h.g.visible) return;
+  animerHumain(h, 0, dt, { bascule: E.ou === 'lampadaire' ? Math.PI : E.ou === 'mur' ? 0 : -Math.PI / 2 });
+  h.g.position.set(p.x, E.ou === 'lampadaire' ? E.y : E.ou === 'mur' ? p.y + 0.2 : E.y + 0.27, p.z); h.g.rotation.y = p.angle;
+  h.g.rotation.z = E.ou === 'lampadaire' ? Math.sin(temps * 1.3 + p.x) * 0.07 : 0;   // (pendu, il se balance un peu)
+}
+// les menottes : la toile s'en va (voir majFlicEmbarque)
+function deballer(p) {
+  const E = p.assomme?.toile;
+  if (!E) return;
+  for (const o of [E.cocon, E.toile, E.fil]) o?.removeFromParent();
+  p.assomme.toile = null; p.h.g.rotation.z = 0;
+  if (E.ou === 'mur' && p.assomme.menotte) p.assomme.menotte.t = 1;   // (debout contre le mur : il n'a pas à se relever)
+}
+
+// --- Les toiles d'impact et la toile-bombe (ARMES : impact: true, bombe: true), quand elles arrivent (voir arriver) ---
+function arriverToile(a, pos, dir) {
+  if (a.bombe) { // elle éclate : tout le monde à moins de « rayon » mètres est emballé (comme dans un filet) ; les méchants y laissent des points
+    const y = hauteurSol(pos.x, pos.z, pos.y + 0.5);
+    let n = 0;
+    for (const p of personnes) {
+      if (p.vie <= 0 || p.secours || p.invincible || dist(p, pos) > a.rayon || Math.abs(p.y - y) > 2.5) continue;
+      if (ennemi(p)) blesser(p, a.degats); else p.peur = 8;
+      if (p.vie > 0) prendre(p, 'filet', ennemi(p) ? a.duree : a.duree / 2);
+      n++;
+    }
+    for (const v of voitures) {
+      if (v.detruite || v.coule || v.accident || v === J.voiture || pasDeTole(v) || v.type.glisse || Math.abs(v.y - y) > 3) continue;
+      if (Math.min(...v.cercles.map(lz => dist(local(v, 0, lz), pos))) < a.rayon + v.rayon) prendreVoiture(v, { duree: a.duree });
+    }
+    const m = new THREE.Mesh(GEO_FILET, M_FILET); m.position.set(pos.x, y, pos.z); m.rotation.y = entre(0, 6.3); m.scale.setScalar(0.01); scene.add(m);   // la toile qui s'ouvre
+    filets.push({ m, age: 0, duree: Math.min(a.duree, 4), taille: V3(a.rayon, 1.2, a.rayon) });
+    bruit(0.5, 1800, 0.3); bip(700, 200, 0.2, 'triangle', 0.06);
+    if (n) actionPhoto(40 + 20 * n);
+    return;
+  }
+  // la toile d'impact : celui qui est touché (à 1,3 m au plus du point d'arrivée)
+  let p = null, mieux = 1.3;
+  for (const q of personnes) { if (q.vie <= 0) continue; const d = Math.hypot(q.x - pos.x, q.y + 1 - pos.y, q.z - pos.z); if (d < mieux) { mieux = d; p = q; } }
+  bruit(0.4, 2200, 0.15);
+  if (!p || p.secours || p.invincible) return;
+  if (innocent(p)) { prendre(p, 'filet', 6); p.peur = 8; return; }   // un passant : emballé un moment, sans mal
+  if (fiche(p)?.boss || p.lourd || p.h.machine || p.h.drone || p.h.helico) { blesser(p, a.degats); if (p.vie > 0) prendre(p, 'filet', a.duree); return; }   // un grand méchant : des points, et collé un moment
+  p.colle = { a: dir ? Math.atan2(dir.x, dir.z) : angleVers(J, p) };   // collé au mur derrière lui : assommé, emballé
+  blesser(p, p.vie + 1);
+  delete p.colle;
+}
+
+// à chaque image, au chapitre de Spiderman : le magasin (qu'on ne dessine que de près), Tony Stark, J. Jonah Jameson, le sens d'araignée,
+// l'appareil photo, les pouvoirs de Miles Morales, les pattes de l'Iron Spider, les ailes de toile, le drone araignée, les ondes de la
+// guitare, la Spider-Mobile
+const dansHallAvengers = p => { const H = tourAvengers.zone; return p.x > H.x1 && p.x < H.x2 && p.z > H.z1 && p.z < H.z2 && p.y < tourAvengers.y + 9; };   // (le hall : voir construireAvengers)
+function majAvengers(dt) {
+  avengers.tVenin = Math.max(0, avengers.tVenin - dt); avengers.tGuitare = Math.max(0, avengers.tGuitare - dt);
+  const pres = !!tourAvengers?.zone && (Math.hypot(J.x - tourAvengers.porte.x, J.z - tourAvengers.porte.z) < 25 || dansHallAvengers(J));
+  for (const o of objetsAvengers) o.m.visible = pres;
+  if (decorAvengers) decorAvengers.visible = pres;
+  if (tony) majTony(dt, pres);
+  majJameson(dt);
+  majSens(dt);
+  majAppareil(dt);
+  majCamouflage(dt);
+  majPattes(dt);
+  majAiles();
+  if (avengers.drone && avengers.droneLa && !droneA) appelerDrone(true);   // (au chargement : il est là, au-dessus de son épaule)
+  majDroneA(dt);
+  majSouffles(dt);
+  majSpiderMobile(dt);
+}
+ouvrirMagasinAvengers();
+
+// =====================================================================
 //  État du jeu
 // =====================================================================
 await respirer(0.94);   // (voir respirer)
@@ -19672,10 +21009,11 @@ addEventListener('keydown', e => {
   if (J.ironman && suiteIronman(e.code)) return;   // A Z E (Q W E sur un clavier anglais) : l'armure d'Iron Man arrive, ou il en sort
   if ((J.ironman?.anim || J.ironman?.tour) && e.code !== 'KeyV') return;   // pendant ce temps (et pendant le tour du laser des bras), il ne fait rien d'autre
   if (e.code === 'KeyH') costume();   // H : l'armure d'Iron Man arrive, ou il en sort
-  if (e.code === 'KeyJ') { if (chezWayne || chezClark) costumeSuivant(); else changerArmure(); }   // J : il choisit une autre armure d'Iron Man (celles du magasin de Stark Industries), ou un autre costume de Batman (celui de Lucius Fox) ou de Superman (celui de S.T.A.R. Labs)
+  if (e.code === 'KeyJ') { if (chezWayne || chezClark || chezPeter) costumeSuivant(); else changerArmure(); }   // J : il choisit une autre armure d'Iron Man (celles du magasin de Stark Industries), ou un autre costume de Batman (celui de Lucius Fox), de Superman (celui de S.T.A.R. Labs) ou de Spiderman (de la tour des Avengers)
   if (e.code === 'KeyN') batmobileSuivante();   // N : au chapitre de Batman, une autre Batmobile (B la fera venir)
-  if (e.code === 'KeyO') { if (chezClark) basculerRayonsX(); else basculerVision(); }   // O : au chapitre de Batman, la vision de détective ; de Superman, la vision à rayons X
-  if (e.code === 'KeyK') { if (chezClark) basculerKrypto(); else lancerFumigene(); }     // K : au chapitre de Batman, un fumigène ; de Superman, Krypto vient (ou s'en va)
+  if (e.code === 'KeyO') { if (chezClark) basculerRayonsX(); else if (chezPeter) basculerCamouflage(); else basculerVision(); }   // O : au chapitre de Batman, la vision de détective ; de Superman, la vision à rayons X ; de Spiderman, le camouflage de Miles Morales
+  if (e.code === 'KeyK') { if (chezClark) basculerKrypto(); else if (chezPeter) basculerDrone(); else lancerFumigene(); }     // K : au chapitre de Batman, un fumigène ; de Superman, Krypto vient (ou s'en va) ; de Spiderman, le drone araignée (pareil)
+  if (e.code === 'KeyI' && chezPeter) poserAppareil();   // I : au chapitre de Spiderman, l'appareil photo (le poser, ou le reprendre)
   suite = (suite + e.code + ' ').slice(-SUITE_DANSE.length);
   if (suite === SUITE_DANSE) { suite = ''; danser(); }
   if (e.key === 'Shift') { tapesMaj = [...tapesMaj, temps].slice(-3); if (tapesMaj[2] - tapesMaj[0] < R_.tripleMaj) { tapesMaj = []; decoller(); } else if (J.superman) J.superman.appui = true; }   // en volant : cet appui le fera aller plus vite quand on relâchera Maj, sauf s'il a servi à une figure
@@ -19688,6 +21026,7 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyV') J.vue = J.vue === 1 ? 3 : 1;
   if (e.code === 'KeyR' && im) tirerPlastron();   // Iron Man : le rayon du plastron
   else if (e.code === 'KeyR' && chezClark && !J.voiture) basculerSuperVitesse();   // au chapitre de Superman, à pied : la super-vitesse
+  else if (e.code === 'KeyR' && J.voiture?.type.toileCapot) catapulter(J.voiture);   // dans la Spider-Mobile : la toile du capot
   else if (e.code === 'KeyR') changerMode();   // en skis de rando : coller ou enlever les peaux
   if (e.code === 'KeyL' && im) leverMasque();   // Iron Man : L lève ou baisse le masque
   if (e.code === 'KeyG' && im && chezStark) tirerMissiles();   // Iron Man, au chapitre d'Iron Man : les mini-missiles
@@ -19698,10 +21037,14 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyX' && im && chezStark) lancerLaser();   // Iron Man, au chapitre d'Iron Man : le laser des bras
   else if (e.code === 'KeyX' && chezWayne) gelExplosif();   // Batman, au chapitre de Batman : le gel explosif (X encore : il explose)
   else if (e.code === 'KeyX' && chezClark) soufflerGlace();   // Superman, au chapitre de Superman : le souffle glacé
+  else if (e.code === 'KeyX' && chezPeter) dechargeVenin();   // au chapitre de Spiderman, dans le costume de Miles Morales : la décharge de venin
   if (e.code === 'KeyB' && chezClark) superCri();   // au chapitre de Superman : le super-cri
+  else if (e.code === 'KeyB' && chezPeter) { if (!J.voiture) appelerSpiderMobile(); }   // au chapitre de Spiderman : la Spider-Mobile arrive
   else if (e.code === 'KeyB') { if (sansBatmobile() && !entree && !J.voiture) pasEncoreDeBatmobile(); else if (sansGadgets() && chezWayne) enCivilSans('Mets ton costume (H) pour appeler ta Batmobile'); else rappelerVoiture(); }   // Batman rappelle sa Batmobile (pas en civil, ni avant la mission 2)
   if (e.code === 'KeyT' && !voyage) appuyerT();   // la DeLorean : choisir le chapitre où aller (dedans), ou la faire venir
-  if ((e.code === 'ControlLeft' || e.code === 'ControlRight' || e.code === 'KeyC') && !J.voiture && !J.robot && !J.superman) J.accroupi = !J.accroupi;
+  // Ctrl : au chapitre de Spiderman, pendant le picotement de son sens d'araignée, il esquive (et ne s'accroupit pas) ; sinon (et C, toujours), il s'accroupit
+  if ((e.code === 'ControlLeft' || e.code === 'ControlRight') && peutEsquiver()) esquiver();
+  else if ((e.code === 'ControlLeft' || e.code === 'ControlRight' || e.code === 'KeyC') && !J.voiture && !J.robot && !J.superman) J.accroupi = !J.accroupi;
   if (e.code === 'Digit9' && sansGadgets() && !J.robot) enCivilSans(chezClark ? 'Mets ton costume (H) pour avoir tes yeux laser' : chezPeter ? 'Mets ton costume (H) pour avoir ta toile et tes filets' : 'Mets ton costume (H) pour avoir tes batarangs et tes filets');   // en civil
   else if (e.code.startsWith('Digit') && !J.robot) choisirArme((+e.code.slice(5) + 9) % 10);
 });
@@ -19888,9 +21231,9 @@ function rendreInvisible(g) {
 }
 // ce que les codes actifs changent au jeu : leurs nombres se multiplient (1 = rien ne change)
 const parTriche = cle => TRICHES.reduce((k, t) => t.actif && t[cle] !== undefined ? k * t[cle] : k, 1);
-const pouvoir = cle => TRICHES.some(t => t.actif && t[cle]);   // un code actif donne-t-il ce pouvoir ? ('laser', 'eclair', 'ecrase')
+const pouvoir = cle => TRICHES.some(t => t.actif && t[cle]) || pouvoirAvengers(cle);   // un code actif donne-t-il ce pouvoir ? ('laser', 'eclair', 'ecrase' ; au chapitre de Spiderman, en costume, ses gadgets de toile aussi)
 const invincible = () => pouvoir('invincible');   // le code DIEU
-const invisible = () => pouvoir('invisible');     // le code INVISIBLE
+const invisible = () => pouvoir('invisible') || camoufle();     // le code INVISIBLE (ou Miles Morales camouflé)
 const voitBJ = a => !invisible() && !(fumees.length && fumeeEntre(a, J)) && voit(a, J);   // a voit-il B.J. ? Jamais quand il est invisible, ni à travers la fumée d'un fumigène
 const accroche = () => !!(J.grappin || J.balance || J.mur || J.plane);   // au bout de son grappin ou de sa toile, sur un mur, ou la cape déployée
 // la danse (gauche, arrière, droite, 3 fois de suite) : B.J. se met de profil, pour qu'on voie bien le moonwalk
@@ -19990,7 +21333,7 @@ function placerBoutons() {
 // Les petites questions des « si » de BOUTONS_TACTILES (les boutons des héros), pour qu'ils restent courts
 const libreAPied = () => !J.voiture && !J.robot && !J.telesiege && !J.monorail && !J.mort;   // à pied (ou en l'air, ou dans l'eau)
 const enCostumeHeros = () => (chezWayne || chezClark || chezPeter) && !sansGadgets();   // au chapitre de Batman, de Superman ou de Spiderman, en costume
-const achete = c => !!(chezStark ? stark : chezWayne ? wayne : chezClark ? star : {})[c];   // acheté au magasin du chapitre (stark, wayne, star)
+const achete = c => !!(chezStark ? stark : chezWayne ? wayne : chezClark ? star : chezPeter ? avengers : {})[c];   // acheté au magasin du chapitre (stark, wayne, star, avengers)
 const armureIron = () => armureDe(J.ironman?.armure);   // la fiche de l'armure d'Iron Man qu'il porte (ARMURES_STARK)
 // H fera-t-il quelque chose ? Au chapitre de Batman ou de Superman, une fois le costume gagné : le mettre (même en l'air), ou l'enlever (posé
 // par terre) ; à pied, pas sur une remontée. Iron Man : son armure vient, ou il en sort (à pied, debout, par terre : en volant, H ne fait rien)
@@ -20319,6 +21662,7 @@ function action() {
   if (an) { brouiller(an); return true; }   // une antenne du Pingouin (mission « Les pingouins-missiles »)
   const bo = bombeProche();
   if (bo) { desamorcer(bo); return true; }   // une bombe de Double-Face (mission « Pile ou face »)
+  if (jamesonProche()) { vendrePhotos(); return true; }   // au Daily Bugle : J. Jonah Jameson achète les photos (au chapitre de Spiderman)
   const s = standProche();
   if (s) { acheter(s); return true; }
   const g = garagisteProche();
@@ -20362,6 +21706,7 @@ function acheter(s) {
   if (s.stark) { acheterStark(s); return; }   // le magasin de Stark Industries
   if (s.wayne) { acheterWayne(s); return; }   // le magasin de Lucius Fox
   if (s.star) { acheterStar(s); return; }     // le magasin de S.T.A.R. Labs
+  if (s.avengers) { acheterAvengers(s); return; }   // le magasin de la tour des Avengers
   if (s.masque) { // le masque à gaz : on n'en a besoin que d'un
     if (J.masque) { annonce('', tr('Tu as déjà un masque à gaz'), 2); return; }
     if (J.argent < R_.prixMasque) { annonce(tr("Pas assez d'argent"), tr('Il te faut {prix} $', { prix: R_.prixMasque }), 2); bip(300, 200, 0.2, 'square', 0.2); return; }
@@ -20517,7 +21862,7 @@ function tirer(a = ARMES[J.arme], depart0 = null) {
   if (stock[k] <= 0) { bip(1000, 900, 0.05, 'square', 0.15); annonce('', tr('Plus de munitions'), 1); if (!rb) J.cooldown = 0.3; return; }
   stock[k]--;
   const depart = rb ? boutRobot(rb, a.explosion) : depart0 || positionTir().clone();
-  const jet = a.batarang || a.filet;   // ça se lance (un batarang, un filet) : ça ne fait presque pas de bruit
+  const jet = a.batarang || a.filet || a.impact || a.bombe;   // ça se lance (un batarang, un filet, une boule de toile) : ça ne fait presque pas de bruit
   if (a.laser) bip(2400, 1700, 0.08, 'sawtooth', 0.04);   // les yeux laser grésillent : ni coup de feu, ni recul, ni éclair
   else if (jet) { J.recul = 1; bruit(0.3, 5000, 0.12); }   // ça siffle
   else if (a.eclair) { // la foudre claque au bout du sceptre (le tonnerre, c'est là où elle tombe : voir exploser)
@@ -20585,6 +21930,8 @@ function frapper(a) {
   J.frappe = 1;
   const fort = !a.modele && armureIronman() ? armureDe(J.ironman.armure).poings || 1 : !a.modele ? poingsCostume() : 1;   // (la Hulkbuster, ou l'armure anti-Superman de Batman)
   bruit(0.15, a.modele ? 6000 : 800, 0.1);
+  const G = !a.modele && costumePorte()?.guitare;   // (Spider-Punk : un grand coup de guitare, voir coupDeGuitare)
+  if (G && !(avengers.tGuitare > 0)) { avengers.tGuitare = G.recharge; coupDeGuitare(G, fort); return; }
   let cible = null, best = a.portee + 0.5;
   if (farces.length && casserDentier({ x: J.x + Math.sin(J.lacet) * 0.9, z: J.z + Math.cos(J.lacet) * 0.9 })) { J.secousse = Math.max(J.secousse || 0, 0.04); return; }   // (le dentier du Joker, à ses pieds)
   for (const p of personnes) {
@@ -20635,6 +21982,7 @@ function blesser(p, degats, parJoueur = true) {
   if (p.type === 'doomsday') degats = degatsDoomsday(p, degats, parJoueur);   // (sans la lance de kryptonite, presque rien)
   if (p.affaibli && !parJoueur) degats = Math.min(degats, Math.max(0, p.vie - fiche(p).vie * 0.25));   // (à la revanche, ni la police ni une voiture qui explose ne l'achèvent : c'est Batman qui finit le travail)
   p.vie -= degats; alerter(p);   // un vigile ou un chien touché : l'alarme sonne ; un membre de gang : tout le gang attaque
+  if (parJoueur && degats > 0) actionPhoto(10 + Math.min(degats, 60) / 2, !!fiche(p)?.boss);   // (au chapitre de Spiderman : de l'action pour l'appareil photo)
   if (degats > 0) p.dernierCoup = temps;   // (un soldat Extremis ne guérit que quand on ne le touche plus)
   if (p.type === 'pieton') p.peur = 8;
   if (p.type === 'flic' && etoiles === 0 && parJoueur) crime(1);
@@ -20692,7 +22040,7 @@ const abrite = () => J.voiture && !J.voiture.forme.ouvert;   // une carrosserie 
 // gilet = false : le gilet pare-balles ne protège pas (une chute, une roulade). de : d'où vient le coup (le tireur, l'explosion), s'il vient de
 // quelque part : le bouclier d'Iron Man arrête ce qui vient de devant lui
 function blesserJoueur(degats, gilet = true, de = null) {
-  if (J.mort || voyage || (estBlindee(J.voiture) && !J.voiture.forme.ouvert) || invincible() || sceneEmbuscade()) return;   // dans une voiture blindée, rien ne passe (sauf sur le Batpod, qui est ouvert ; ni quand il est parti dans un autre chapitre, ni pendant l'embuscade)
+  if (J.mort || voyage || (estBlindee(J.voiture) && !J.voiture.forme.ouvert) || invincible() || sceneEmbuscade() || J.esquive) return;   // (ni pendant l'esquive de Spiderman : ce qui arrivait le rate)   // dans une voiture blindée, rien ne passe (sauf sur le Batpod, qui est ouvert ; ni quand il est parti dans un autre chapitre, ni pendant l'embuscade)
   if (J.robot?.armure) { toucherArmure(J.robot, degats); return; }   // dans l'armure : c'est elle qui encaisse tout, jusqu'à ce qu'elle casse
   if (de && bouclierLeve() && Math.abs(diffAngle(J.lacet, angleVers(J, de))) < armureDe(J.ironman.armure).bouclier.angle * Math.PI / 180) { // le bouclier, levé vers là d'où ça vient
     joueurH.ironman?.bouclier?.getWorldPosition(vTmp2); etincelles(vTmp2.clone(), 5, 3); bip(2400, 1500, 0.1, 'sine', 0.05);
@@ -20757,6 +22105,7 @@ function majJoueur(dt) {
   if (J.grappin) { grappiner(dt); return; }            // Batman, tiré par son grappin
   if (J.balance && balancer(dt)) return;               // Spiderman, au bout de sa toile
   if (J.roule) { rouler(dt); return; }
+  if (J.esquive && J.esquive.t < J.esquive.duree) { bondir(dt); return; }   // Spiderman qui esquive d'un bond (voir esquiver)
   if (planer(dt)) return;                              // Batman, la cape déployée
   J.atterri = Math.max(0, J.atterri - dt * 3); J.genou = Math.max(0, J.genou - dt);
   const libre = J.genou <= 0;   // reçu sur un genou après une grosse chute : il ne bouge pas avant de s'être relevé
@@ -20838,7 +22187,7 @@ function majJoueur(dt) {
   const sceptre = !!joueurH.arme?.userData.sceptre, range = J.nage || !!danse || (!!J.biceps && !sceptre) || !!souleve;   // (et pour soulever une voiture)
   if (joueurH.arme) joueurH.arme.visible = !range && !(joueurH.arme.userData.jet && J.cooldown > 0.15);   // (le batarang qu'il vient de lancer n'est plus dans sa main)
   // il tend le bras pour lancer sa toile ou son filet, et tant qu'il tient une voiture au bout de sa toile
-  const A = ARMES[J.arme], tend = J.prise ? 1 : A.toile || A.filet ? clamp(J.cooldown / A.cadence * 3, 0, 1) : 0;
+  const A = ARMES[J.arme], tend = J.prise ? 1 : A.toile || A.filet || A.impact || A.bombe ? clamp(J.cooldown / A.cadence * 3, 0, 1) : 0;
   const genou = J.genou > 0 ? Math.min(1, (0.9 - J.genou) / 0.08, J.genou / 0.3) : 0;   // il tombe vite sur le genou, et se relève doucement
   // en l'air : il a sauté (jusqu'à ce qu'il retombe), ou il tombe vite (pas en descendant un escalier)
   if (J.sol || J.nage) J.saute = false;
@@ -21267,7 +22616,7 @@ function accrocher(a = ARMES.find(x => x[pouvoir('grappin') ? 'grappin' : 'toile
   if (!pouvoir(grappin ? 'grappin' : 'toile') || J.voiture || J.robot || J.mort || J.telesiege || J.monorail || J.grappin || J.balance || J.prise) return;
   const epaule = new THREE.Vector3(J.x, J.y + 1.5, J.z), main = J.vue === 1 ? positionTir().clone() : epaule;
   raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-  raycaster.near = J.vue === 3 ? camera.position.distanceTo(epaule) : 0; raycaster.far = raycaster.near + a.portee * (grappin ? niveauWayne('grappin', 'portee') : 1);   // (le grappin amélioré porte plus loin)
+  raycaster.near = J.vue === 3 ? camera.position.distanceTo(epaule) : 0; raycaster.far = raycaster.near + a.portee * (grappin ? niveauWayne('grappin', 'portee') : porteeToile());   // (le grappin amélioré porte plus loin ; la toile aussi)
   if (grappin && grappinSurJoker(raycaster.ray, raycaster.near, raycaster.far)) return;   // (le Joker, pendu à l'échelle de son hélicoptère : le grappin s'enroule autour de sa jambe)
   const hit = raycaster.intersectObjects(batiments, false)[0], debut = raycaster.ray.at(raycaster.near, new THREE.Vector3());
   const auto = grappin ? null : raycaster.intersectObjects(voitures.filter(v => v.m.visible && !v.detruite && !pasDeTole(v)).map(v => v.m), true)[0];
@@ -21334,7 +22683,8 @@ function balancer(dt) {
   const b = J.balance, A = b.ancre;
   if (!tient(b)) { J.lance = { vx: b.vx, vz: b.vz }; J.balance = null; if (!J.sol) J.vy += 3; return false; }
   const av = touche('KeyW', 'ArrowUp') - touche('KeyS', 'ArrowDown'), lat = touche('KeyD', 'ArrowRight') - touche('KeyA', 'ArrowLeft');
-  b.vx += (Math.sin(J.lacet) * av - Math.cos(J.lacet) * lat) * 8 * dt; b.vz += (Math.cos(J.lacet) * av + Math.sin(J.lacet) * lat) * 8 * dt;
+  const vb = niveauAvengers('toile', 'vitesse');   // (au chapitre de Spiderman, l'amélioration de sa toile : il prend plus d'élan, et va plus vite)
+  b.vx += (Math.sin(J.lacet) * av - Math.cos(J.lacet) * lat) * 8 * vb * dt; b.vz += (Math.cos(J.lacet) * av + Math.sin(J.lacet) * lat) * 8 * vb * dt;
   // la toile est tendue : elle le ramène vers l'accroche, d'autant plus vite qu'il a dépassé (jamais plus de 20 m/s). Tant qu'il en est
   // encore loin (plus de 10 m de toile en trop), elle le tient aussi en l'air : il file vers l'accroche sans tomber, puis il se balance
   const dx = J.x - A.x, dy = J.y + 1.5 - A.y, dz = J.z - A.z, d = Math.hypot(dx, dy, dz) || 1, trop = d - b.L;
@@ -21343,7 +22693,7 @@ function balancer(dt) {
     const vn = (b.vx * dx + J.vy * dy + b.vz * dz) / d, voulu = -Math.min(20, trop * 8);
     if (vn > voulu) { const k = (voulu - vn) / d; b.vx += dx * k; J.vy += dy * k; b.vz += dz * k; }
   }
-  const v = Math.hypot(b.vx, J.vy, b.vz), frein = Math.min(1, R_.vitesseBalance / (v || 1));
+  const v = Math.hypot(b.vx, J.vy, b.vz), frein = Math.min(1, R_.vitesseBalance * vb / (v || 1));
   b.vx *= frein; J.vy *= frein; b.vz *= frein;
   const avant = { x: J.x, z: J.z };
   J.x += b.vx * dt; J.y += J.vy * dt; J.z += b.vz * dt;
@@ -21400,7 +22750,7 @@ function estRebord(m, b, x, z) {
 // Spiderman sur son mur (J.mur) : Z monte, S descend, Q et D vont de côté (REGLAGES.vitesseGrimpe), Espace saute du mur. En haut, il passe
 // sur le toit ; en bas, il repose les pieds par terre. Il reste à 35 cm de la face du mur (rien ne le repousse : ni une corniche, ni un balcon)
 function escalader(dt, av, lat) {
-  const m = J.mur, v = R_.vitesseGrimpe * parTriche('vitesse'), cx = -m.nz * lat, cz = m.nx * lat;   // (cx, cz) : le côté où il va
+  const m = J.mur, v = R_.vitesseGrimpe * parTriche('vitesse') * (costumePorte()?.grimpe || 1), cx = -m.nz * lat, cz = m.nx * lat;   // (cx, cz) : le côté où il va ; (l'Iron Spider grimpe plus vite)
   const devant = () => dansBatiment(J.x + m.nx * 0.6, J.y + 0.3, J.z + m.nz * 0.6);   // y a-t-il encore du mur devant ses pieds ?
   const quitter = () => { J.mur = null; J.sansMur = 0.4; };   // (il ne s'y recolle pas tout de suite)
   if (touches.Space && !m.espace) { // il saute du mur, en arrière
@@ -21499,7 +22849,7 @@ function conduire(v, dt) {
   }
   const gaz = touche('KeyW', 'ArrowUp') - touche('KeyS', 'ArrowDown'), volant = touche('KeyD', 'ArrowRight') - touche('KeyA', 'ArrowLeft');
   const t = v.type, auSol = !v.enAir && !v.rail && !(t.glisse && v.vol);   // en l'air, les roues ne touchent rien : ni gaz, ni frein, ni volant (à ski : dès qu'on décolle)
-  const lourd = v.blindee ? R_.lourdeurBlindage : 1, turbo = v.turboReste > 0 ? t.turbo.vitesse : 1, acc = t.acceleration * lourd * (turbo > 1 ? 2.5 : 1);   // le blindage Mad Max pèse lourd ; le turbo pousse fort
+  const lourd = v.blindee ? R_.lourdeurBlindage : 1, turbo = v.turboReste > 0 ? t.turbo.vitesse : v.catapulte > 0 ? 1 + (t.toileCapot.max - 1) * Math.min(1, v.catapulte / 0.6) : 1, acc = t.acceleration * lourd * (turbo > 1 && !v.catapulte ? 2.5 : 1);   // le blindage Mad Max pèse lourd ; le turbo pousse fort ; la toile du capot de la Spider-Mobile la lance (voir catapulter)
   if (t.glisse) { if (auSol) glisser(v, dt, gaz, volant); else if (v.vol && !v.accident) figures(v, dt, gaz, volant); }   // à ski : sur la neige, ou en l'air (les figures)
   else if (auSol) {
     if (gaz > 0) v.vitesse += acc * dt * gaz * (v.vitesse < 0 ? 2.5 : 1);   // (gaz : 1 au clavier ; avec le joystick d'un téléphone, de 0 à 1)
@@ -22549,7 +23899,7 @@ function tirEnnemi(p, d) {
   if (J.accroupi) chance *= 0.5;
   if (J.vitesse > 6) chance *= 0.6;
   if (abrite()) chance *= 0.7;
-  const reussi = Math.random() < chance && (p.type !== 'flic' || aSonTour(d)) && (p.type !== 'militaire' || aSonTourCamp(d));
+  const reussi = !J.esquive && Math.random() < chance && (p.type !== 'flic' || aSonTour(d)) && (p.type !== 'militaire' || aSonTourCamp(d));   // (Spiderman qui esquive : la balle le rate)
   p.h.g.updateMatrixWorld(true);
   const depart = boutDuCanon(p.h, new THREE.Vector3());
   const arrivee = new THREE.Vector3(J.x, J.y + (J.accroupi ? 0.8 : 1.2), J.z);
@@ -23210,6 +24560,7 @@ function missions(dt) {
   if (m.costume && chezWayne) bulles = { liste: ['Ton costume est à toi : <b>H</b> pour le mettre ou l\'enlever, partout. Le magasin de <b>Lucius Fox</b> est ouvert (⚙ sur la carte) !'], k: 0, t: 4.5, montree: false };
   if (m.batmobile && chezWayne) bulles = { liste: ['Ta Batmobile est à toi : en costume, <b>B</b> la fait venir, n\'importe où. Dedans, <b>R</b> : elle vole !'], k: 0, t: 4.5, montree: false };
   if (m.donne && chezWayne) donnerVehicule(m.donne);   // (le Bat : à lui, à la fin de la mission)
+  if (m.donne && chezPeter) donnerCostumeAvengers(m.donne);   // (le costume classique : Tony Stark l'offre, à la fin de la mission du ferry)
   if (m.donne === 'Batpod' && chezWayne) bulles = { liste: ['Le Batpod est à toi ! <b>N</b> : le choisir ; <b>B</b> : il arrive à côté de toi. Dessus, <b>R</b> : le câble, qui retourne la voiture juste devant toi.'], k: 0, t: 4.5, montree: false };
   if (m.donne === 'Bat' && chezWayne) bulles = { liste: ['Le Bat a sauté avec la bombe... mais Lucius Fox en a un autre : il est à toi ! <b>B</b> : il arrive du ciel (même si tu nages) ; <b>N</b> : reprendre une Batmobile. Dedans, <b>R</b> : décoller ou se poser.'], k: 0, t: 4.5, montree: false };
   missionIndex++; etapeIndex = 0;
@@ -23246,6 +24597,15 @@ function sauterMission(n) {
       wayne.batmobiles = a ? [...new Set([...wayne.batmobiles, k])].sort((x, y) => x - y) : wayne.batmobiles.filter(q => q !== k);
       if (!a && wayne.batmobile === k) wayne.batmobile = 0;
     });
+  }
+  if (chezPeter) { // le costume classique (mission: true) : seulement après la mission qui le donne (donne: 'Costume classique')
+    COSTUMES_AVENGERS.forEach((C, k) => {
+      if (!C.mission || !MISSIONS_CH.some(x => x.donne === C.nom)) return;
+      const a = missionIndex > MISSIONS_CH.findIndex(x => x.donne === C.nom);
+      avengers.costumes = a ? [...new Set([...avengers.costumes, k])].sort((x, y) => x - y) : avengers.costumes.filter(q => q !== k);
+      if (!a && avengers.costume === k) { avengers.costume = 0; if (enCostumeSpider()) rhabillerBJ(); }   // (il le portait : il remet le premier)
+    });
+    for (const o of objetsAvengers) etiqueter(o);
   }
   sauverPartie();
   annonce(`MISSION ${missionIndex + 1}`, tr(m ? m.nom : 'Pays libre'), 3);
@@ -23328,7 +24688,7 @@ function majCamera(dt) {
   J.lacetCam = v && !enAvion(v) ? v.angle + J.decalage : J.lacet;
   const tangage = J.tangage + (v?.type.glisse ? v.tangage * 0.8 : 0);   // à ski, la caméra plonge avec la pente : sinon, dans une pente raide, on ne verrait que le ciel
   const dir = new THREE.Vector3(Math.sin(J.lacetCam) * Math.cos(tangage), Math.sin(tangage), Math.cos(J.lacetCam) * Math.cos(tangage));
-  joueurH.g.visible = (!v || !!v.forme.siege) && J.vue !== 1 && !J.robot?.armure;   // en voiture on ne voit pas B.J., sauf sur un tricycle ; dans l'armure non plus
+  joueurH.g.visible = (!v || !!v.forme.siege) && J.vue !== 1 && !J.robot?.armure && !camoufle();   // en voiture on ne voit pas B.J., sauf sur un tricycle ; dans l'armure non plus ; ni Miles Morales camouflé
   const avant = tropPres; tropPres = false;
   if (J.mort) {
     joueurH.g.visible = !v || !!v.forme.siege;
@@ -25530,6 +26890,8 @@ function assommer(p) {
   for (let k = 0; k < 3; k++) { const s = new THREE.Sprite(M_ETOILE); s.scale.setScalar(0.2); s.raycast = () => {}; g.add(s); }   // (les tirs passent à travers)
   p.h.g.add(g);
   p.assomme = { t: 0, innocent: innocent(p), etoiles: g };
+  if (chezPeter && !p.assomme.innocent && !p.h.chien && p.h.tete) emballer(p);   // (Spiderman : un méchant finit emballé dans sa toile, voir emballer)
+  else delete p.colle;
   bossAssomme(p);   // (le Pingouin, Double-Face, Bane : on le dit)
 }
 function majAssomme(p, dt) {
@@ -25547,6 +26909,7 @@ function majAssomme(p, dt) {
   } else if (!profond) A.bord = undefined;
   p.y = profond ? EAU - 0.15 : fond;
   if (p.h.chien) { p.mort = Math.min(1, p.mort + dt * 3); animerChien(p.h, 0, dt, p.mort); p.h.g.position.set(p.x, p.y + p.mort * 0.15, p.z); p.h.g.rotation.y = p.angle; }   // (un chien : couché sur le côté)
+  else if (A.toile && !profond) poserEmballe(p, dt);   // (au chapitre de Spiderman : emballé dans sa toile, collé au mur ou pendu au lampadaire)
   else {
     if (!(p.tempsMort > 3)) { // ses muscles lâchent : il s'effondre, tout mou, comme un mort (voir majPersonne)
       p.mort = Math.min(1, p.mort + dt * 1.25); animerHumain(p.h, 0, dt, poseMort(p.mort, p.chute || -1));
@@ -25669,7 +27032,7 @@ function majFlicEmbarque(p, dt) {
     but = p.va;
     if (dist(p, p.va) < 1.1) { // les menottes : il se penche (1 s), puis l'assommé se relève, les mains dans le dos
       p.menotte = (p.menotte || 0) + dt;
-      if (p.menotte > 1) { p.menotte = 0; p.prisonnier = p.va; p.va = null; p.prisonnier.assomme.menotte = { t: 0 }; p.prisonnier.assomme.etoiles.removeFromParent(); bip(1200, 900, 0.1, 'square', 0.05); }
+      if (p.menotte > 1) { p.menotte = 0; p.prisonnier = p.va; p.va = null; p.prisonnier.assomme.menotte = { t: 0 }; p.prisonnier.assomme.etoiles.removeFromParent(); deballer(p.prisonnier); bip(1200, 900, 0.1, 'square', 0.05); }   // (à New York : la toile s'en va)
     }
   }
   if (!but) { but = porte; if (dist(p, porte) < 1.4) { p.supprimer = true; return; } }   // plus personne : il remonte dans la voiture
@@ -30389,6 +31752,9 @@ function sauverPartie() {
     krypto: star.krypto, kryptoLa: star.kryptoLa, forteresse: star.forteresse && MISSIONS_CH.some(x => x.forteresse),   // (pas tant qu'aucune mission ne l'ouvre)
     cristal: star.cristal && !star.forteresse,   // (la Forteresse de Solitude a poussé, et il a son costume, mais la mission 1 n'est pas finie)
     ...Object.fromEntries([...Object.keys(POUVOIRS_STAR), ...Object.keys(AMELIORATIONS_STAR)].map(c => [c, star[c]])) } };
+  if (chezPeter) partie.magasin = { ...partie.magasin, [chapitre]: { costumes: avengers.costumes.map(k => COSTUMES_AVENGERS[k].nom), costume: COSTUMES_AVENGERS[avengers.costume].nom,   // le magasin de la tour des Avengers
+    mobile: avengers.mobile, droneLa: avengers.droneLa, photos: avengers.photos,   // (et les photos pas encore vendues, avec leur image : une petite, quelques ko)
+    ...Object.fromEntries([...Object.keys(GADGETS_AVENGERS), ...Object.keys(AMELIORATIONS_AVENGERS)].map(c => [c, avengers[c]])) } };
   try { localStorage.partie = JSON.stringify(partie); } catch {}
 }
 // on change de chapitre : on sauve celui-ci, puis la page se recharge dans l'autre (chaque chapitre construit sa ville).
@@ -31082,10 +32448,14 @@ function majHUD(dt) {
     : J.voiture && J.voiture === bombeBane?.v && bombeBane.phase === 'emporte' && bombeBane.assezLoin ? tr('Appuie sur <b>E</b> pour sauter du Bat')   // (mission « La bombe de Bane »)
     : devinette?.affiche ? tr(tactile ? 'Touche ta réponse dans la devinette' : 'Appuie sur <b>1</b>, <b>2</b> ou <b>3</b> pour répondre à la devinette')   // (mission « Les devinettes du Sphinx »)
     : ar ? tr('Clic gauche : mitrailleuse · clic droit : lance-flammes · <b>F</b> : fusées · <b>E</b> : sortir')
+    : peutEsquiver() ? tr(tactile ? 'Ton sens d\'araignée picote : touche <b>Esquive</b> !' : 'Ton sens d\'araignée picote : <b>Ctrl</b> pour esquiver !')   // (au chapitre de Spiderman, en costume)
     : !aPied ? (faitFigures(J.voiture) ? tr('<b>Maj</b> + Q ou D : tonneau · <b>Maj</b> + Espace ou C : looping') : J.voiture?.type.cable ? tr('<b>R</b> : le câble (la voiture juste devant toi se retourne)') : '')
     : lit ? (sommeil ? '' : etoiles > 0 ? tr("Sème d'abord la police, puis reviens dormir") : tr(MOMENTS[journee.moment].dormir))   // dans sa villa, près du lit
     : autreLit ? tr("Ce lit n'est pas à toi : dors dans une de tes villas (⌂ sur la carte), chez Michael ou chez Franklin")
-    : s ? (s.stark ? aideStark(s) : s.wayne ? aideWayne(s) : s.star ? aideStar(s) : s.masque ? tr('Appuie sur <b>E</b> pour acheter : {arme} ({prix} $)', { arme: tr('Masque à gaz'), prix: R_.prixMasque })
+    : aPied && jamesonProche() ? (avengers.photos.length ? tr('Appuie sur <b>E</b> pour vendre tes photos à J. Jonah Jameson ({n})', { n: avengers.photos.length })   // (au Daily Bugle)
+      : tr('J. Jonah Jameson achète les photos de {super} : pose ton appareil photo (<b>I</b>) près de l\'action', { super: nomSuper() }))
+    : aPied && appareilProche() ? tr('<b>I</b> : reprendre ton appareil photo (photos : {n}/{max})', { n: avengers.photos.length, max: R_.photosMax })
+    : s ? (s.stark ? aideStark(s) : s.wayne ? aideWayne(s) : s.star ? aideStar(s) : s.avengers ? aideAvengers(s) : s.masque ? tr('Appuie sur <b>E</b> pour acheter : {arme} ({prix} $)', { arme: tr('Masque à gaz'), prix: R_.prixMasque })
       : J.possede[s.arme] ? tr('Appuie sur <b>E</b> pour acheter : {arme} (munitions {prix} $)', { arme: tr(ARMES[s.arme].nom), prix: Math.round(ARMES[s.arme].prix / 2) })
       : tr('Appuie sur <b>E</b> pour acheter : {arme} ({prix} $)', { arme: tr(ARMES[s.arme].nom), prix: ARMES[s.arme].prix }))
     : g ? tr('Appuie sur <b>E</b> pour parler au garagiste : blindage façon Mad Max ({prix})', { prix: montant(R_.prixBlindage) })
@@ -31101,7 +32471,7 @@ function majHUD(dt) {
     : J.balance ? tr(J.balance.souris ? "Lâche le bouton pour lâcher la toile · Z Q S D : prendre de l'élan" : "Lâche <b>G</b> pour lâcher la toile · Z Q S D : prendre de l'élan")
     : J.prise ? tr(J.prise.souris ? 'Lâche le bouton pour lancer la voiture là où tu regardes' : 'Lâche <b>G</b> pour lancer la voiture là où tu regardes') : J.grappin ? tr('<b>Espace</b> : lâcher le grappin')
     : souleve ? tr(souleve.garde ? 'Il y a des gens dedans : repose-la doucement (<b>G</b>)' : 'Clic gauche : la lancer là où tu regardes · <b>G</b> : la reposer')   // (Superman tient une voiture : voir « La super-force »)
-    : !J.sol && !J.nage && !J.plane && !J.superman && J.vy < -3 && pouvoir('cape') ? tr('Garde <b>Maj</b> enfoncé pour déployer la cape')
+    : !J.sol && !J.nage && !J.plane && !J.superman && J.vy < -3 && pouvoir('cape') ? tr(chezPeter ? 'Garde <b>Maj</b> enfoncé pour planer avec tes ailes de toile' : 'Garde <b>Maj</b> enfoncé pour déployer la cape')
     : !J.sol && !J.nage && !J.superman && !J.voiture && J.vy < -6 && sansGadgets() && !sansCostume() ? tr(chezClark ? 'En civil, tu ne voles pas : <b>H</b>, ton costume, puis <b>F</b> !' : chezPeter ? 'En civil, pas de toile : <b>H</b>, ton costume !' : 'Pas de cape en civil : <b>H</b>, ton costume, et tu planes !')
     : J.superman ? tr('<b>Maj</b> + Q ou D : tonneau · <b>Maj</b> + Espace ou C : looping')   // en volant : les figures
     : ironmanLibre() && !tactile && !barrePouvoirs ? aideIronman() : '';   // dans l'armure d'Iron Man (sur un écran tactile, ses boutons le disent déjà ; sur un ordinateur, la barre des pouvoirs, si elle n'est pas cachée)
@@ -31963,6 +33333,7 @@ function mettreAJour(dt, horloge = R_.vitesseJeu > 0 ? dt / R_.vitesseJeu : 0) {
   majPortails(dt);        // les portails du Docteur Strange (New York)
   if (chezWayne) majWayne(dt);   // le magasin de Lucius Fox, la vision de détective, les fumigènes, le gel explosif
   if (chezClark) majStar(dt);    // le magasin de S.T.A.R. Labs, la vision à rayons X, la super-vitesse, le souffle glacé, le super-cri, Krypto
+  if (chezPeter) majAvengers(dt);   // le magasin de la tour des Avengers, le sens d'araignée, l'appareil photo, les gadgets de toile, la Spider-Mobile
   chapeauBJ.visible = J.danse > 0;   // il ne porte son chapeau que pour danser
   auraBJ.material.map.offset.y -= dt * 1.5; auraBJ.material.opacity = (0.45 + Math.random() * 0.25) * (auraBJ.userData.avantInvisible ? 0.15 : 1);   // l'aura monte et tremble (on la voit à peine quand il est invisible)
   if (capeBJ.parent) majCape(dt);   // la cape de Superman flotte au vent
@@ -32225,6 +33596,7 @@ function boucle(t) {
   if (vm.userData.arme) vm.userData.arme.visible = !joueurH.arme || joueurH.arme.visible;   // il l'a rangée (pour nager, voler...) : comme à la 3e personne
   const avantDessin = performance.now();
   finesse.image = enJeu && !ecranChapitre.visible && !J.mort ? avantDessin - debutImage : -1;   // (pour la finesse automatique : une image normale du jeu, et son temps de calcul)
+  if (photo.faire) prendrePhoto();   // l'appareil photo de Peter Parker prend une photo (dans un coin de l'écran, juste avant l'image du jeu : voir prendrePhoto)
   renderer.clear();
   renderer.render(scene, camera);
   if (wayne.detective || star.voitRayonsX) dessinerDetective();   // la vision de détective (ou à rayons X) : les gens, par-dessus tout le reste (à travers les murs)
@@ -32288,7 +33660,9 @@ if (chezClark) A_PREPARER.push([M_TOURBILLON[0], 'image'], [M_FUMEE, 'image'], [
   // (la Terre vue de l'espace, et la couche de nuages, à la mission « Dans l'espace »)
   [M_TERRE, 'forme'], [M_NUAGE, 'image']);   // (et ce que fait le magasin de S.T.A.R. Labs : la glace autour de ceux qui gèlent, les ondes du super-cri)
 // au chapitre de Spiderman, qui commence en civil : le cocon de toile du costume (découpé, à deux faces) et ses fils qui s'envolent (des images)
-if (chezPeter) A_PREPARER.push([M_COCON, 'forme'], [M_FILS, 'image']);
+// (et ce que fait son magasin : la lumière du projecteur de la Spider-Mobile, les ondes de la guitare de Spider-Punk ; le reste ressemble à ce
+// qui est déjà préparé : les traits du sens d'araignée sont à pleine lumière comme la toile, le cocon de ceux qu'il emballe est un filet)
+if (chezPeter) A_PREPARER.push([M_COCON, 'forme'], [M_FILS, 'image'], [M_PROJECTEUR, 'forme'], [M_ONDE, 'image']);
 // Les programmes des ombres, eux, Three.js les fait avec ses propres matières, que compile ne voit pas. À Gotham, des témoins réduits à un point
 // (on ne les voit pas) sont dessinés avec la toute première image, ombres comprises, puis enlevés, comme celui des personnages (temoinForme) : un
 // objet découpé (le blason d'un costume), découpé à deux faces (la cape de Batman), à deux faces (le plat des antennes, le canard du Pingouin ;
@@ -32393,6 +33767,13 @@ window.jeu = { THREE, cachettes, TRESORS, J, joueurH, criMJ, projeter, membresMo
   NEWYORK, timesSquare, empire, oscorp, dailyBugle, tourAvengers, sanctuaire, maisonMay, lycee, salleCatch, banqueNY, cathedraleNY, chantier, repaireVautour, laboOctopus, studioMysterio,
   statueLiberte, southFerry, coneyIsland, pontAcier, lignes, entreesMetro, garesTelepherique, MATS_NUIT, TROU_METRO, SOUTERRAINS, souterrainEn,
   portails, majPortails, passerPortail, portailProche, chezPeter, parker, costumeSpiderman, habillerSpiderman, coconSpider, majCocon, get cocon() { return cocon; },
+  // le magasin de la tour des Avengers, le sens d'araignée, les photos du Daily Bugle, « Spiderman ne tue jamais » (chapitre 5)
+  murProche, lampadaireProche, mettreCostumeChoisi, poingsCostume, sensActif, chercherMenaces, innocent, donnerCostumeAvengers, porteeToile, niveauAvengers,
+  COSTUMES_AVENGERS, GADGETS_AVENGERS, AMELIORATIONS_AVENGERS, SPIDERMOBILE, POUVOIRS_MILES, DESSINS_SPIDER, avengers, standsAvengers, objetsAvengers, acheterAvengers, aideAvengers,
+  texteAvengers, costumeDeAvengers, donnerCostumeAvengers, enCostumeSpider, niveauAvengers, porteeToile, statueSpider, get tony() { return tony; }, get jameson() { return jameson; },
+  sens, picoter, declarerMenace, peutEsquiver, esquiver, fenetreSens, photo, actionPhoto, poserAppareil, prendrePhoto, vendrePhotos, imagePhoto, get appareil() { return appareil; },
+  jamesonProche, emballer, deballer, arriverToile, dechargeVenin, basculerCamouflage, camoufle, basculerDrone, appelerDrone, get droneA() { return droneA; }, appelerSpiderMobile, catapulter,
+  coupDeGuitare, majAvengers, get decorAvengers() { return decorAvengers; }, get tacheSpider() { return tacheSpider; }, get ailesA() { return ailesA; },
   // le magasin de Lucius Fox (chapitre 3)
   // le magasin de S.T.A.R. Labs, les pouvoirs de Superman, Krypto et la super-force (chapitre 4)
   COSTUMES_STAR, POUVOIRS_STAR, AMELIORATIONS_STAR, KRYPTO, star, standsStar, objetsStar, acheterStar, aideStar, texteStar, costumeDeStar, costumeSuperman, enCostumeSuper, sansForteresse, niveauStar,

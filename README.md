@@ -68,7 +68,7 @@ Ouvre la même adresse dans le navigateur du téléphone. Le jeu se met tout seu
 | | **Espace**, **Maj**, **C**, **E** | Les mêmes touches |
 | En haut à gauche | **Pause** ; **M**, la carte (un doigt la déplace, deux doigts zooment, touche « Légende + » pour la légende, **M** la ferme) ; **Tab**, le petit menu (touche une ligne) | Échap, M, Tab |
 | En haut à droite | Le nom de ton arme : l'arme suivante | La molette |
-| En bas au milieu | Les **boutons des héros**, seulement quand ils servent : la lettre de la touche, et dessous ce qu'elle fait (**G** Grappin, **F** Voler, **H** Costume…) | H, F, A, G, X, R, B, K, O, L, 9 |
+| En bas au milieu | Les **boutons des héros**, seulement quand ils servent : la lettre de la touche, et dessous ce qu'elle fait (**G** Grappin, **F** Voler, **H** Costume…) | Ctrl, H, F, A, G, X, R, B, K, O, I, L, 9 |
 
 - Chaque bouton porte le nom de la touche qu'il remplace : quand le jeu dit « Appuie sur **E** », touche le bouton **E**. Le joystick, le regard et un bouton marchent en même temps (deux pouces, et un doigt de plus).
 - Les codes de triche : dans le petit menu (**Tab**), « Codes de triche » ouvre la liste des codes. Touche un code pour l'allumer (il devient jaune), retouche-le pour l'éteindre ; ce qu'il fait s'écrit juste en dessous. **MISSION** et **CHAPITRE** te demandent leur numéro.
@@ -108,7 +108,8 @@ Ouvre la même adresse dans le navigateur du téléphone. Le jeu se met tout seu
 - **monter** dans une voiture, un bateau, un avion, un hélicoptère, le heavy robot, une armure, des skis, un snowboard, une luge ou des skis de rando, et **en descendre** (en marche, ou en plein accident, tu sautes et tu tombes par terre) ;
 - prendre l'**ascenseur**, le bus « SKI SHUTTLE », un **télésiège** ou la **télécabine** (et en sauter en route !) ;
 - à Gotham, monter dans le **monorail**, dans une gare, quand il attend (et en descendre à une autre gare) ; à New York, dans le **métro** (sur le quai, en bas de l'escalier d'une gare, ou en haut de l'ascenseur du métro aérien) et dans le **téléphérique** ; dans les missions de Batman, prendre ton **premier costume** (dans la Batcave), **brouiller les antennes** du Pingouin, **désamorcer les bombes** de Double-Face, **sauter du Bat** et **monter sur le Batpod** ;
-- **acheter** à l'armurerie (et dans les magasins des super-héros : Stark Industries à Malibu, Lucius Fox à Gotham, S.T.A.R. Labs à Metropolis), parler au **garagiste** ;
+- **acheter** à l'armurerie (et dans les magasins des super-héros : Stark Industries à Malibu, Lucius Fox à Gotham, S.T.A.R. Labs à Metropolis, la tour des Avengers à New York), parler au **garagiste** ;
+- à New York, **vendre tes photos** à J. Jonah Jameson, au Daily Bugle ;
 - **voler le butin**, poser la **perceuse** ou l'**explosif** ;
 - **éjecter le pilote** du heavy robot ;
 - appuyer sur le **bouton rouge** du camp militaire ;
@@ -121,7 +122,7 @@ En [Superman](#superman) (avec le code `SUPERMAN`, ou à Metropolis en costume) 
 
 ### La barre des pouvoirs
 
-Sur un ordinateur, en bas de l'écran, sous l'objectif : les pouvoirs de ton héros qui servent **à ce moment**, chacun avec sa touche. Batman en costume, par exemple : « **H** Costume · **G** Grappin · **X** Gel · **B** Batmobile · **K** Fumigène · **O** Détective ». Elle change toute seule : en civil, en voiture, dans l'armure d'Iron Man, quand tu achètes un gadget au magasin… Un pouvoir allumé (la vision de détective, la super-vitesse, Krypto, les ailes de la Batmobile) est en jaune. Pour la cacher : **Pouvoirs : Cacher**, dans le [menu](#le-menu). Sur un téléphone ou une tablette, il n'y a pas de barre : les boutons des héros la remplacent.
+Sur un ordinateur, en bas de l'écran, sous l'objectif : les pouvoirs de ton héros qui servent **à ce moment**, chacun avec sa touche. Batman en costume, par exemple : « **H** Costume · **G** Grappin · **X** Gel · **B** Batmobile · **K** Fumigène · **O** Détective ». Elle change toute seule : en civil, en voiture, dans l'armure d'Iron Man, quand tu achètes un gadget au magasin… Un pouvoir allumé (la vision de détective, la super-vitesse, Krypto, les ailes de la Batmobile, le drone de Spiderman) est en jaune. À New York, quand ton sens d'araignée picote, **Ctrl** Esquive apparaît, en jaune : vite ! Pour la cacher : **Pouvoirs : Cacher**, dans le [menu](#le-menu). Sur un téléphone ou une tablette, il n'y a pas de barre : les boutons des héros la remplacent.
 
 ### Le petit menu
 
@@ -134,9 +135,10 @@ Ce qu'on fait rarement est rangé dans un petit menu, au milieu de l'écran : ap
 | **3** | Partout | Taper un [code de triche](#les-codes-de-triche) (**Entrée** pour valider) | **Entrée** |
 | **4** | Partout | Le compteur de performances, en bas à droite de la mini-carte (encore : il s'éteint) : les images par seconde, le temps de calcul et de dessin de chaque image, les appels de dessin et les triangles, et la finesse de l'image. Pratique pour voir ce qui fait ramer le jeu | **P** |
 | **5** | [Malibu](#le-magasin-de-stark-industries) | Choisir une autre de tes armures (**H** la fait venir) | **J** |
-| **5** | [Gotham](#le-magasin-de-lucius-fox), [Metropolis](#le-magasin-de-star-labs) | Changer de costume (en costume, tout de suite ; en civil, **H** le met) | **J** |
+| **5** | [Gotham](#le-magasin-de-lucius-fox), [Metropolis](#le-magasin-de-star-labs), [New York](#le-magasin-de-la-tour-des-avengers) | Changer de costume (en costume, tout de suite ; en civil, **H** le met) | **J** |
 | **6** | [Malibu](#iron-man) | Lever ou baisser ton masque | **L** |
 | **6** | [Gotham](#le-magasin-de-lucius-fox) | Choisir une autre de tes Batmobiles, le Bat ou le Batpod (**B** le fait venir) | **N** |
+| **6** | [New York](#les-photos-du-daily-bugle) | Ton appareil photo : le poser, ou le reprendre | **I** |
 
 Après « changer d'armure », « de costume » ou « de Batmobile », le menu reste ouvert : tape encore le chiffre pour passer au suivant. Chaque ligne a sa touche, qui marche toujours sans ouvrir le menu : c'est un raccourci.
 
@@ -156,6 +158,7 @@ Elles changent selon ce que tu pilotes et le héros que tu es (**J**, **N**, **L
 | **R** | [Les autres Batmobiles](#le-magasin-de-lucius-fox) | Leur pouvoir : le turbo (celle de *The Batman*), le saut (le Tumbler), et avec Q ou D, le virage au grappin (celle de 1989) |
 | **R** | [Iron Man](#iron-man) | Le rayon du plastron (dans **War Machine** : la mitrailleuse d'épaule, tant que tu gardes R enfoncé) |
 | **R** | [Metropolis](#le-magasin-de-star-labs), en costume, à pied | La super-vitesse (si tu l'as achetée) : avec **Maj**, tu cours à 108 km/h ; R encore : tu l'arrêtes |
+| **R** | [La Spider-Mobile](#le-magasin-de-la-tour-des-avengers) | La toile du capot : elle s'accroche à un immeuble devant toi, et la Spider-Mobile bondit en avant ! |
 | **G** | [Batman](#batman) | Lancer le grappin sur le bâtiment que tu vises, même avec une autre arme en main |
 | **G** | [Spiderman](#spiderman) | Y lancer une toile (garde G enfoncé pour te balancer) |
 | **G** | [Iron Man](#iron-man) | Les mini-missiles (si tu les as achetés) |
@@ -163,11 +166,14 @@ Elles changent selon ce que tu pilotes et le héros que tu es (**J**, **N**, **L
 | **Clic gauche** | [Metropolis](#metropolis-chapitre-4), en costume | Un missile de Lex Luthor dans les mains (4e mission) : tu le lances vers le ciel. La [kryptonite](#la-kryptonite) dans ta main : tu la lances au loin. La lance de kryptonite à la main (11e mission) : tu la plantes dans Doomsday, de tout près |
 | **B** | [Batman](#batman), à pied | Rappeler la Batmobile (à Gotham : celle que tu as choisie, dès la 2e mission, ou le [Bat](#le-bat), dès la 8e, même quand tu nages, ou le [Batpod](#le-batpod), dès la 10e) |
 | **B** | [Metropolis](#le-magasin-de-star-labs), en costume | Le super-cri (si tu l'as acheté) : tout ce qui est devant toi vole |
+| **B** | [New York](#le-magasin-de-la-tour-des-avengers), en costume, à pied | La Spider-Mobile arrive à côté de toi (si tu l'as achetée) |
 | **1**, **2**, **3** | [Gotham](#gotham-chapitre-3) | Devant une devinette du Sphinx : ta réponse (ça ne change pas ton arme) |
 | **O** | [Gotham](#le-magasin-de-lucius-fox), en costume | La vision de détective : tu vois les ennemis à travers les murs (si tu l'as achetée) |
 | **O** | [Metropolis](#le-magasin-de-star-labs), en costume | La vision à rayons X : tu vois les méchants à travers les murs (si tu l'as achetée) |
+| **O** | [New York](#le-magasin-de-la-tour-des-avengers), dans le costume de Miles Morales | Le camouflage : 6 secondes, les méchants ne te voient plus |
 | **K** | [Gotham](#le-magasin-de-lucius-fox), en costume | Un fumigène à tes pieds (si tu en as acheté) |
 | **K** | [Metropolis](#le-magasin-de-star-labs) | Krypto, le super-chien (si tu l'as acheté) : il vient, ou il rentre à la maison |
+| **K** | [New York](#le-magasin-de-la-tour-des-avengers) | Le drone araignée (si tu l'as acheté) : il vient, ou il rentre à la tour des Avengers |
 | **A** et **E** | [Iron Man](#iron-man) | Tirer de la main gauche (A) ou de la main droite (E) ; dans la **Mark 50** : A, le bouclier ; E, le canon |
 | **A**, **Z**, **E** (vite) | [Iron Man](#iron-man), avec le code `IRONMAN` | L'armure arrive en volant, pièce par pièce, ou tu en sors |
 | **H** | [Iron Man](#iron-man) | Appeler ton armure, ou en sortir |
@@ -177,6 +183,9 @@ Elles changent selon ce que tu pilotes et le héros que tu es (**J**, **N**, **L
 | **X** | [Iron Man](#iron-man) | Le laser des bras (si tu l'as acheté) |
 | **X** | [Gotham](#le-magasin-de-lucius-fox), en costume | Le gel explosif (si tu l'as acheté) : X, tu en projettes là où tu vises ; X encore, boum ! (ça, même en civil ou en voiture) |
 | **X** | [Metropolis](#le-magasin-de-star-labs), en costume | Le souffle glacé (si tu l'as acheté) : tout ce qui est devant toi gèle |
+| **X** | [New York](#le-magasin-de-la-tour-des-avengers), dans le costume de Miles Morales | La décharge de venin : les méchants tout autour de toi sont paralysés |
+| **Ctrl** | [New York](#le-sens-daraignée), en costume | Quand ton sens d'araignée picote : tu esquives d'un bond, et ça te rate ! (le reste du temps, **Ctrl** ou **C** : t'accroupir) |
+| **I** | [New York](#les-photos-du-daily-bugle) | Poser ton appareil photo (I encore, tout près : le reprendre) |
 
 ### La danse
 
@@ -372,7 +381,8 @@ Le code `SPIDERMAN` t'habille en Spiderman. À [New York](#new-york-chapitre-5),
 - **Grimper aux murs** : avance contre un mur, et tu grimpes. **Z** pour monter, **S** pour descendre, **Q D** pour aller de côté, **Espace** pour sauter du mur. Dans un bâtiment, le plafond t'arrête : pour changer d'étage, prends l'escalier.
 - **La toile** : tu l'as en main. Vise un bâtiment, même très loin (jusqu'à 300 m), et garde le **clic gauche** (ou **G**) enfoncé : ta toile s'y colle, elle te tire vers lui sans te laisser tomber, et tu te balances au bout (**Z Q S D** pour prendre de l'élan). Lâche le bouton pour t'envoler, et relance une toile en l'air sur l'immeuble suivant : d'immeuble en immeuble !
 - **Lancer une voiture** : lancée sur une voiture, ta toile l'attrape. Garde le clic gauche enfoncé pour la faire tourner autour de toi, et lâche-le pour la lancer là où tu regardes !
-- **Touche 9** : tes filets (les mêmes que Batman).
+- **Touche 9** : tes filets (les mêmes que Batman). À New York, une fois achetées à la tour des Avengers : les **toiles d'impact** et la **toile-bombe**.
+- À New York, en costume : ton [sens d'araignée](#le-sens-daraignée) (**Ctrl** pour esquiver), et tu ne tues jamais (voir [Spiderman ne tue jamais](#spiderman-ne-tue-jamais)).
 - Tu retombes sans te faire mal. Mais Spiderman n'est pas invincible.
 
 ### Iron Man
@@ -870,8 +880,8 @@ La ville de Spiderman : **Manhattan**, une longue île entre deux fleuves, ses g
 - **Times Square**, ses écrans géants (le Daily Bugle, Oscorp, Stark Industries, des pubs), son estrade, et le balcon au-dessus (on y monte par son escalier) ;
 - l'**Empire State Building**, la plus haute tour : un ascenseur, au fond du hall, monte jusqu'à la terrasse (à 159 m), et sa cabine attend en haut, dans sa cage de verre ;
 - la **tour Oscorp**, en verre vert sombre, son labo en bas, et la petite ruelle à côté ;
-- le **Daily Bugle**, le journal, et sa grande enseigne sur le toit ;
-- la **tour des Avengers**, le grand A sur le toit, et le Quinjet garé sur sa piste ;
+- le **Daily Bugle**, le journal, et sa grande enseigne sur le toit : J. Jonah Jameson t'achète tes photos, dans le hall ;
+- la **tour des Avengers**, le grand A sur le toit, et le Quinjet garé sur sa piste : en bas, dans le hall, le magasin de Tony Stark ;
 - le **Sanctuaire du Docteur Strange**, à Greenwich Village, sa fenêtre ronde, et ses **portails magiques** : entre dedans, à pied, et tu ressors à Central Park, à Coney Island, sur l'île de la statue de la Liberté ou dans le Queens (et un portail te ramène au Sanctuaire) ;
 - **Central Park**, son réservoir, ses allées et sa grande pelouse ;
 - la **cathédrale Saint-Patrick** et ses deux flèches (on monte au clocher, jusqu'aux cloches), la **banque** et ses colonnes, un **chantier** et sa grue, la **salle de catch** et sa cage ;
@@ -883,6 +893,49 @@ La ville de Spiderman : **Manhattan**, une longue île entre deux fleuves, ses g
 - la **statue de la Liberté**, sur son île, au milieu de la baie : en costume, grimpe jusqu'au flambeau !
 
 **En civil, puis en costume** : tu es **Peter Parker**, veste bleue, t-shirt gris, cheveux en bataille et sac à dos (ou **Gwen Stacy**, gilet, jupe, collants, bottines et serre-tête noir). En civil, pas de toile, pas de murs, et tomber de haut fait mal. Appuie sur **H** : tu sautes, tu fais un salto, une toile t'enveloppe comme un cocon... et se déchire : tu es **Spiderman** (ou **Spider-Gwen**), dans ton premier costume, **fait maison** : un sweat à capuche, un pantalon de survêtement, un masque en tissu, de grosses lunettes noires, et l'araignée dessinée au feutre ! En costume, tu as la toile, les murs et les filets (voir [Spiderman](#spiderman)). **H** encore : tu repasses en civil.
+
+#### Le magasin de la tour des Avengers
+
+Va voir **Tony Stark** dans le hall de la **tour des Avengers** (**A** sur la carte) : il t'attend derrière l'accueil. Les costumes sont sur des mannequins, les gadgets de toile et les améliorations flottent près de la porte, et la **Spider-Mobile** tourne au fond, avec leur prix au-dessus. (Il ouvrira après ta 1re mission ; pour l'instant, New York n'a pas encore ses missions, alors il est ouvert tout de suite.)
+
+- **E** devant un stand : tu l'achètes, ou tu le choisis si tu l'as déjà.
+- **J**, n'importe où (ou [le petit menu](#le-petit-menu), **Tab**) : tu changes de costume (en costume, tout de suite ; en civil, **H** le met).
+
+| Costume | Prix | Ce qu'il change |
+|---|---|---|
+| **Costume classique** (Spider-Gwen) | offert | Le vrai costume rouge et bleu (blanc pour Spider-Gwen) : Tony Stark te l'offrira après la mission du ferry. Tu ne prends que 80 % des dégâts |
+| **Iron Spider** | 90 000 $ | Rouge et or, en métal : tu ne prends que 45 % des dégâts, tu grimpes plus vite, et quatre pattes de métal sortent de ton dos et frappent toutes seules les méchants tout près ! |
+| **Spider-Man 2099** | 45 000 $ | Bleu nuit, une araignée rouge : tu cours plus vite, et tes coups de poing font plus mal |
+| **Costume noir** | 35 000 $ | Tout noir, une grande araignée blanche : tes coups de poing font plus mal, et ta toile va plus loin |
+| **Spider-Punk** | 25 000 $ | Une veste en jean, une crête et une guitare : au corps à corps, ta guitare fait un grand coup de son qui envoie valser les méchants autour de toi |
+| **Miles Morales** | 65 000 $ | Noir et rouge, avec ses deux pouvoirs : **X**, la décharge de venin (les méchants autour de toi sont paralysés) ; **O**, le camouflage (6 secondes, ils ne te voient plus) |
+
+Les gadgets de toile, quand tu es en costume :
+
+| Gadget | Prix | Touche | Ce qu'il fait |
+|---|---|---|---|
+| **Toiles d'impact** | 20 000 $ | **9** | Une boule de toile : le méchant touché est collé au mur juste derrière lui |
+| **Toile-bombe** | 30 000 $ | **9** | Elle éclate et emballe tout le monde autour (les passants, sans mal), et les voitures s'arrêtent |
+| **Ailes de toile** | 25 000 $ | **Maj** | En l'air, garde **Maj** enfoncé : tu planes, comme Batman avec sa cape |
+| **Drone araignée** | 50 000 $ | **K** | Un petit drone rouge qui vole avec toi, et pique d'une décharge les méchants tout près (jamais les passants). **K** : il rentre, ou il revient |
+
+Et des **améliorations**, niveau par niveau : plus de **vie** (de 100 à 175 points) ; une **toile** qui va plus loin, et tu te balances plus vite ; plus de **force** (en costume) ; et ton **sens d'araignée**, qui picote plus tôt, et tu esquives plus loin.
+
+**La Spider-Mobile** (35 000 $) : le buggy rouge et bleu de Spiderman, sans toit, une araignée sur le capot. En costume, **B** la fait venir à côté de toi. Dedans, **R** : une toile part du capot vers un immeuble devant toi, et elle bondit en avant (après, attends 4 secondes). La nuit, son gros projecteur dessine l'araignée rouge sur les murs, ou dans le ciel !
+
+#### Le sens d'araignée
+
+En costume, juste avant qu'un méchant te tire dessus, te frappe ou te morde, qu'une roquette ou une voiture fonce sur toi, ou qu'une voiture en feu va sauter, des **traits rouges** ondulent autour de ta tête, avec un petit bourdonnement : ton sens d'araignée picote ! Vite, **Ctrl** : tu esquives d'un bond, en faisant la roue, et ça te rate (avec **Q** ou **D**, tu bondis de ce côté). Le reste du temps, **Ctrl** ou **C** t'accroupissent, comme d'habitude. Sur un téléphone, le bouton **Esquive** n'apparaît que pendant le picotement.
+
+#### Les photos du Daily Bugle
+
+Peter Parker est photographe ! **I** : tu poses ton appareil photo (en costume, ta toile le colle sur le mur que tu regardes ; sinon, sur un mur, un lampadaire ou par terre). Il se tourne vers toi, et prend tout seul des photos de Spiderman **en pleine action** : des coups, des méchants emballés, une esquive, en te balançant au bout de ta toile... Plus il y a d'action, plus tu es au milieu et près de lui (à 40 m au plus), plus la photo vaut cher (de 50 à 500 $, et plus contre un boss). Il en garde 5 au plus ; **I** tout près : tu le reprends.
+
+Vends-les à **J. Jonah Jameson**, au **Daily Bugle** (**B** sur la carte) : **E** devant lui. Il déteste Spiderman (« SPIDERMAN, UNE MENACE ! »), mais il paie, et ta meilleure photo fait la une du journal !
+
+#### Spiderman ne tue jamais
+
+Comme Batman, Spiderman ne tue personne : les méchants que tu bats finissent **emballés dans ta toile**, la tête dehors. Près d'un lampadaire, ils y sont pendus par les pieds ; près d'un mur, collés dessus ; sinon, couchés par terre. La police vient les chercher. Les voyous des appels de la police aussi : tu as quand même ta prime. Mais un passant que tu assommes compte comme une victime !
 
 ### Un héros sans reproche
 
@@ -901,6 +954,7 @@ La ville de Spiderman : **Manhattan**, une longue île entre deux fleuves, ses g
 - C'est la façon de regagner de l'argent entre les missions, autant de fois que tu veux… mais attention aux passants autour !
 - À Malibu, la police n'appelle qu'une fois que tu as ta première armure.
 - À Gotham, le **Bat-signal** s'allume dans les nuages à chaque appel, et les voyous ne meurent pas : ils sont assommés, et la police vient les embarquer.
+- À New York, pareil : les voyous finissent emballés dans ta toile, et la police vient les embarquer.
 
 ## Les codes de triche
 
@@ -978,6 +1032,7 @@ Les tableaux, dans l'ordre où ils sont dans le fichier, de haut en bas :
 | [`TENUES_GLISSE`](#tenues_glisse) | Les tenues de ski |
 | [Les armures d'Iron Man](#les-armures-diron-man) | Les couleurs, les armures du magasin, les améliorations |
 | [Le magasin de Batman](#le-magasin-de-batman) | Les costumes, les Batmobiles, les gadgets et les améliorations de Lucius Fox |
+| [Le magasin de Spiderman](#le-magasin-de-spiderman) | Les costumes, les gadgets de toile, les améliorations et la Spider-Mobile de la tour des Avengers |
 | [`TRICHES`](#triches) | Les codes de triche |
 
 #### `HEROS` et `CHEVEUX`
@@ -994,7 +1049,7 @@ Juste après `HEROS` et `CHEVEUX`. Pour chaque chapitre :
 - sa météo : `pluie` (1 : une bonne pluie, 2 : un déluge, 0.3 : quelques gouttes) et `brouillard` (au-delà de tant de mètres, tout disparaît : 300, c'est épais ; 1000, c'est léger). Si le jeu rame, mets moins de pluie, ou plus de brouillard (le jeu ne dessine pas ce qu'on ne voit plus) ;
 - la cachette de la DeLorean (une lettre de la carte) ;
 - `sansReproche` : pas de police, mais l'amende ;
-- `neTuePas` : le héros ne tue jamais (à Gotham) : ceux qu'il bat sont assommés, et la police vient les embarquer ;
+- `neTuePas` : le héros ne tue jamais (à Gotham et à New York) : ceux qu'il bat sont assommés, et la police vient les embarquer ;
 - ses bulles d'aide, et la liste des touches du menu (`touches` : `['H', 'ton armure arrive en volant']`, une ligne chacune ; pense à leur traduction dans `TRADUCTIONS`).
 
 Les nombres de l'amende et du voyage sont dans [`REGLAGES`](#reglages).
@@ -1020,9 +1075,9 @@ Les nombres de tout le jeu :
 - **La ville** : temps avant qu'un objet volé revienne, nombre de policiers, combien d'immeubles on visite, combien de dos d'âne et leur hauteur, la hauteur des ponts bombés (`hauteurPont`), prix du blindage et du masque à gaz, durée de la perceuse et des mitrailleuses.
 - **Les voitures** : gravité des voitures (mets 1.6 pour sauter comme sur la Lune), dégâts des voitures, impacts de balles (combien il en reste sur les murs et par terre, et sur chaque voiture, et leur taille), accidents (à partir de quelle vitesse, force des tonneaux, temps avant qu'une voiture en feu explose, à partir de quand une voiture abîmée prend feu, hauteur des bornes).
 - **La montagne et le ski** : hauteur des montagnes, pente des routes qui partent d'une ville ou d'un croisement (`penteRoute` : 0.35, pas plus de 35 m de montée pour 100 m), vitesse des remontées (en ligne et dans les gares), ce que la neige freine à ski, jusqu'où descend la neige, hauteur du saut à ski (et ce qu'on gagne en sautant sur une bosse), vitesse des vrilles et des saltos, force du dérapage, vitesse de montée en skis de rando (et de descente avec les peaux), ce que la neige amortit des chutes, la chance que tes skis restent plantés à côté de toi quand tu tombes, nombre d'autres skieurs.
-- **Les super-héros** : ce qu'écrase la chute de Superman (à combien de mètres à la ronde, les dégâts, et de quelle hauteur on passe à travers un toit), vitesse de vol de Superman, vitesse du grappin de Batman, vitesse de sa cape (et de combien elle descend), vitesse de Spiderman sur un mur et au bout de sa toile, vitesse de la voiture qu'il lance, vitesse des batarangs.
+- **Les super-héros** : ce qu'écrase la chute de Superman (à combien de mètres à la ronde, les dégâts, et de quelle hauteur on passe à travers un toit), vitesse de vol de Superman, vitesse du grappin de Batman, vitesse de sa cape (et de combien elle descend), vitesse de Spiderman sur un mur et au bout de sa toile, vitesse de la voiture qu'il lance, son sens d'araignée et son esquive (`sensAraignee` : combien de secondes avant une attaque il la sent venir ; `esquive`, `dureeEsquive`, `attenteEsquive`), ses photos (`photosMax`, `photoPortee`, `photoPrix`), vitesse des batarangs.
 - **Le jour et la nuit** : la durée du jour, du coucher du soleil, de la nuit et du lever du soleil (`dureeJour`, `dureeCrepuscule`, `dureeNuit`, `dureeLever`, en secondes : mets `dureeNuit: 30` pour une nuit toute courte), la lumière de la lune (`clairDeLune`), combien de lampadaires éclairent vraiment la nuit (`lumieresNuit`), combien de piétons et de voitures il reste la nuit, combien de gangs en plus.
-- **Les chapitres de super-héros** : l'amende des héros et la plus grosse dette (`amende`, `amendeVictimes`, `amendeMax`, `pardon`, `detteMax`), combien de secondes un passant assommé reste couché à Gotham (`reveilAssomme`), ce que les batarangs explosifs font à Batman lui-même (`explosifsBatman`, et `explosifsPres` : à moins de combien de mètres de sa main leur explosion ne lui fait rien), les appels de la police (`appelAttente` : le temps entre deux appels, `appelVoyous`, `appelDuree`, et la `prime`), et la durée du voyage en DeLorean (`dureeVoyage`).
+- **Les chapitres de super-héros** : l'amende des héros et la plus grosse dette (`amende`, `amendeVictimes`, `amendeMax`, `pardon`, `detteMax`), combien de secondes un passant assommé reste couché à Gotham et à New York (`reveilAssomme`), ce que les batarangs explosifs font à Batman lui-même (`explosifsBatman`, et `explosifsPres` : à moins de combien de mètres de sa main leur explosion ne lui fait rien), les appels de la police (`appelAttente` : le temps entre deux appels, `appelVoyous`, `appelDuree`, et la `prime`), et la durée du voyage en DeLorean (`dureeVoyage`).
 - **Sur un téléphone ou une tablette** : `sensibiliteTactile` (de combien le doigt qui glisse fait tourner la vue : 0.005), `rayonJoystick` (60 points : le joystick est à fond quand le pouce s'est éloigné d'autant), `zoneMorteJoystick` (0.15 : en dessous, il ne fait rien), `zoneMorteAxe` (0.25 : poussé presque tout droit, il va tout droit), `joystickLent` (0.35 : à peine poussé, B.J. marche quand même à 35 % de sa vitesse), `seuilCourse` (0.9 : au-delà, il court), `tailleBoutons` (56 points ; `tailleHeros`, 0.8 : ceux des héros sont un peu plus petits ; voir [`BOUTONS_TACTILES`](#boutons_tactiles)).
 - **Jusqu'où on voit** : `distanceRelief`, les montagnes et la mer (10 km) ; `distanceVue`, les bâtiments et les arbres (900 m).
 - **Les ombres des gens** : `ombresPersonnages` : les passants plus près que ça de la caméra (30 m) ont une vraie ombre, les autres une tache sombre sous les pieds (0 = une tache pour tous).
@@ -1068,7 +1123,7 @@ Pour écrire un `si`, des petites questions sont prêtes (le commentaire au-dess
 #### `ARMES`, `TRESORS` et `ARMES_ROBOT`
 
 - **`ARMES`** : dégâts, cadence de tir, prix, munitions de chaque arme, rayon d'explosion du bazooka, zoom de la lunette du fusil de sniper, les yeux laser et le sceptre de foudre (`eclair` est le rayon de ce que la foudre grille).
-- À la fin, les armes de Batman et de Spiderman : le grappin, les trois batarangs, le filet, le filet électrique et la toile d'araignée. `portee` : jusqu'où s'accrochent le grappin et la toile ; `porteeVoiture` : jusqu'où la toile attrape une voiture ; `rayon` : jusqu'où ça touche ; `duree` : combien de secondes ça brûle, ça paralyse ou ça emprisonne ; `electrique` : ce que le filet électrique enlève par seconde.
+- À la fin, les armes de Batman et de Spiderman : le grappin, les trois batarangs, le filet, le filet électrique et la toile d'araignée. `portee` : jusqu'où s'accrochent le grappin et la toile ; `porteeVoiture` : jusqu'où la toile attrape une voiture ; `rayon` : jusqu'où ça touche ; `duree` : combien de secondes ça brûle, ça paralyse ou ça emprisonne ; `electrique` : ce que le filet électrique enlève par seconde. Puis les toiles d'impact (`impact`) et la toile-bombe (`bombe`) de Spiderman, à New York (son `rayon` : jusqu'où elle emballe tout le monde).
 - **`TRESORS`** : les objets à voler dans les immeubles, leur prix et leur forme.
 - **`ARMES_ROBOT`** : la mitrailleuse et les roquettes du heavy robot.
 
@@ -1083,6 +1138,7 @@ Vitesse, accélération, virage, couleurs et bruit de moteur de chaque type de v
 - À Metropolis, l'hélicoptère blanc du Daily Planet et le bus bleu de la ville. Ils ont tous `chance: 0` : on ne les croise que dans leurs missions.
 - Le **Batpod** : `stable: true` (il ne part jamais en accident) et son `cable` (`portee` : jusqu'où il attrape la voiture devant lui ; `tenir` : combien de secondes il faut rester derrière le camion du Joker ; `recharge` : les secondes avant de pouvoir recommencer).
 - Le **Bat** : `vitesseVol` (sa vitesse en l'air : 80 = 288 km/h), `descente`, `roquettes` (celles qu'il encaisse) et `vitesse` (au sol, tout doucement).
+- La **Spider-Mobile** : sa toile du capot, sur la touche R (`toileCapot` : `portee`, jusqu'où elle s'accroche à un immeuble ; `elan`, de combien elle bondit ; `max`, jusqu'à combien de fois sa vitesse ; `recharge`).
 - Tu peux en inventer : une « Ferrari » avec le modèle `porsche`, par exemple.
 
 #### `ENNEMIS`, `CAMP` et `ARMURE`
@@ -1386,6 +1442,17 @@ Juste après les armures d'Iron Man, les costumes de Batman et de Batgirl (`COST
 - **`AMELIORATIONS_WAYNE`** : la vie, le grappin et la cape, avec le prix de chaque niveau (ajoute un prix, tu as un niveau de plus !).
 
 Invente ton costume : un Batman tout rose, qui plane 5 fois plus loin !
+
+#### Le magasin de Spiderman
+
+Juste après les costumes de Spiderman (`COSTUME_SPIDERMAN`, `COSTUME_FAIT_MAISON`, `COSTUME_FAIT_MAISON_GWEN`), les tableaux du magasin de la tour des Avengers :
+
+- **`COSTUMES_AVENGERS`** : les costumes. Leur prix, leur `dessin` (à quoi ils ressemblent, dans le tableau **`DESSINS_SPIDER`** juste en dessous : leurs couleurs, leur araignée, leurs fils de toile), ce que change la `fille` du menu, et ce qu'ils changent : `protection` (la part des dégâts que tu prends), `poings`, `vitesse`, `grimpe`, `toile`, les `pattes` de l'Iron Spider (`portee`, `degats`, `cadence`), la `guitare` de Spider-Punk (`rayon`, `degats`, `force`, `recharge`), `miles: true` (les pouvoirs de Miles Morales). Le costume classique a `mission: true` : pas à vendre, une mission le donne (`donne`). Attention : avec des `poings` trop forts, un seul coup de poing assomme un passant, et c'est une victime !
+- **`GADGETS_AVENGERS`** : les gadgets et leur prix : les toiles d'impact et la toile-bombe (leurs nombres sont dans [`ARMES`](#armes-tresors-et-armes_robot)), les ailes de toile (`vitesse`, `chute`) et le drone araignée (`degats`, `decharge`, `portee`, `vitesse`).
+- **`AMELIORATIONS_AVENGERS`** : la vie, la toile, la force et le sens d'araignée, avec le prix de chaque niveau (ajoute un prix, tu as un niveau de plus !).
+- **`SPIDERMOBILE`** : son prix (sa vitesse et sa toile du capot sont dans [`VOITURES`](#voitures-1)), et **`POUVOIRS_MILES`** : le camouflage (`duree`, `recharge`) et la décharge de venin (`rayon`, `degats`, `paralyse`, `recharge`).
+
+Invente ton costume : un Spiderman vert et violet, qui grimpe 3 fois plus vite !
 
 #### `TRICHES`
 
