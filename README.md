@@ -25,7 +25,7 @@ Dans GTAxel, tu peux :
 - [Vie, armes et police](#vie-armes-et-police)
 - [Voitures](#voitures) : dégâts, accidents, cascades
 - [Les missions du chapitre 1](#les-missions-du-chapitre-1) : braquages, camp militaire
-- [Les chapitres de super-héros](#les-chapitres-de-super-héros) : la DeLorean, Malibu, Gotham, Metropolis
+- [Les chapitres de super-héros](#les-chapitres-de-super-héros) : la DeLorean, Malibu, Gotham, Metropolis, New York
 - [Les codes de triche](#les-codes-de-triche)
 - [Modifier le jeu](#modifier-le-jeu)
 
@@ -107,7 +107,7 @@ Ouvre la même adresse dans le navigateur du téléphone. Le jeu se met tout seu
 
 - **monter** dans une voiture, un bateau, un avion, un hélicoptère, le heavy robot, une armure, des skis, un snowboard, une luge ou des skis de rando, et **en descendre** (en marche, ou en plein accident, tu sautes et tu tombes par terre) ;
 - prendre l'**ascenseur**, le bus « SKI SHUTTLE », un **télésiège** ou la **télécabine** (et en sauter en route !) ;
-- à Gotham, monter dans le **monorail**, dans une gare, quand il attend (et en descendre à une autre gare) ; dans les missions de Batman, prendre ton **premier costume** (dans la Batcave), **brouiller les antennes** du Pingouin, **désamorcer les bombes** de Double-Face, **sauter du Bat** et **monter sur le Batpod** ;
+- à Gotham, monter dans le **monorail**, dans une gare, quand il attend (et en descendre à une autre gare) ; à New York, dans le **métro** (sur le quai, en bas de l'escalier d'une gare, ou en haut de l'ascenseur du métro aérien) et dans le **téléphérique** ; dans les missions de Batman, prendre ton **premier costume** (dans la Batcave), **brouiller les antennes** du Pingouin, **désamorcer les bombes** de Double-Face, **sauter du Bat** et **monter sur le Batpod** ;
 - **acheter** à l'armurerie (et dans les magasins des super-héros : Stark Industries à Malibu, Lucius Fox à Gotham, S.T.A.R. Labs à Metropolis), parler au **garagiste** ;
 - **voler le butin**, poser la **perceuse** ou l'**explosif** ;
 - **éjecter le pilote** du heavy robot ;
@@ -173,6 +173,7 @@ Elles changent selon ce que tu pilotes et le héros que tu es (**J**, **N**, **L
 | **H** | [Iron Man](#iron-man) | Appeler ton armure, ou en sortir |
 | **H** | [Gotham](#gotham-chapitre-3) | Mettre ton costume (tu deviens Batman, ou Batgirl), même en l'air, ou repasser en civil (les pieds par terre). Ton premier costume, tu le trouves à la 1re mission |
 | **H** | [Metropolis](#metropolis-chapitre-4) | Mettre ton costume (tu deviens Superman, ou Supergirl), même en l'air, ou repasser en civil (les pieds par terre). Ton premier costume, tu le trouves à la 1re mission, dans la Forteresse de Solitude. En civil, tu ne voles pas et tu n'as pas tes yeux laser |
+| **H** | [New York](#new-york-chapitre-5) | Mettre ton costume (tu deviens Spiderman, ou Spider-Gwen), n'importe où sauf en voiture, ou repasser en civil (les pieds par terre). En civil, ni toile, ni murs |
 | **X** | [Iron Man](#iron-man) | Le laser des bras (si tu l'as acheté) |
 | **X** | [Gotham](#le-magasin-de-lucius-fox), en costume | Le gel explosif (si tu l'as acheté) : X, tu en projettes là où tu vises ; X encore, boum ! (ça, même en civil ou en voiture) |
 | **X** | [Metropolis](#le-magasin-de-star-labs), en costume | Le souffle glacé (si tu l'as acheté) : tout ce qui est devant toi gèle |
@@ -366,7 +367,7 @@ Avec **Batgirl**, les costumes gardent tes cheveux roux. Le jeu se souvient de t
 
 ### Spiderman
 
-Le code `SPIDERMAN` t'habille en Spiderman.
+Le code `SPIDERMAN` t'habille en Spiderman. À [New York](#new-york-chapitre-5), tu es Peter Parker (ou Gwen Stacy), et c'est **H** qui te met ton costume.
 
 - **Grimper aux murs** : avance contre un mur, et tu grimpes. **Z** pour monter, **S** pour descendre, **Q D** pour aller de côté, **Espace** pour sauter du mur. Dans un bâtiment, le plafond t'arrête : pour changer d'étage, prends l'escalier.
 - **La toile** : tu l'as en main. Vise un bâtiment, même très loin (jusqu'à 300 m), et garde le **clic gauche** (ou **G**) enfoncé : ta toile s'y colle, elle te tire vers lui sans te laisser tomber, et tu te balances au bout (**Z Q S D** pour prendre de l'élan). Lâche le bouton pour t'envoler, et relance une toile en l'air sur l'immeuble suivant : d'immeuble en immeuble !
@@ -483,6 +484,7 @@ Les touches sont dans [Ski, snowboard et luge](#ski-snowboard-et-luge).
 - La nuit, il y a moins de passants et de voitures, mais les gangs sont deux fois plus nombreux, et certains de leurs membres se promènent par deux dans les rues : ne t'approche pas d'eux une arme à la main !
 - À [Gotham](#gotham-chapitre-3), il fait toujours nuit, il pleut et il y a du brouillard. Mais la ville ne dort jamais : ses rues restent pleines de monde.
 - À [Metropolis](#metropolis-chapitre-4), il fait toujours jour : il est toujours midi.
+- À [New York](#new-york-chapitre-5), le jour et la nuit tournent, comme à Los Santos : la nuit, les écrans de Times Square et la flamme de la statue de la Liberté s'allument.
 
 ### Tes villas
 
@@ -684,12 +686,12 @@ Le jeu se joue en chapitres, un par héros :
 | 2 | Malibu | **Tony Stark**, alias **Iron Man** | Pepper Potts |
 | 3 | Gotham, où il fait toujours nuit, sous la pluie | **Bruce Wayne**, alias **Batman** | **Barbara Gordon**, alias **Batgirl** |
 | 4 | Metropolis, en plein jour | **Clark Kent**, alias **Superman** | **Kara Danvers**, alias **Supergirl** |
-| 5 | New York | **Peter Parker**, alias **Spiderman** | Gwen Stacy |
+| 5 | New York, où le jour et la nuit tournent | **Peter Parker**, alias **Spiderman** | **Gwen Stacy**, alias **Spider-Gwen** |
 
 - Malibu a ses 12 missions d'Iron Man, avant celle de la DeLorean ; Gotham, ses 12 missions de Batman, contre le Pingouin, Double-Face, Bane et le Joker, avant celle du Sphinx et de la DeLorean ; Metropolis, ses 12 missions de Superman, contre Lex Luthor, Brainiac, le général Zod et Doomsday, avant celle de Mister Mxyzptlk et de la DeLorean. New York n'a pour l'instant qu'une mission (retrouver la DeLorean) : les vraies arrivent bientôt !
-- New York se passe encore à Los Santos ; Malibu, Gotham et Metropolis ont déjà leur ville.
+- Chaque chapitre a sa ville : Malibu, Gotham, Metropolis et New York.
 - Chaque chapitre commence par le logo de son héros (« CHAPITRE 2 »), qui s'en va à sa façon, et par des bulles d'aide qui t'apprennent ses pouvoirs.
-- Dans les chapitres 2 à 5, le code de triche de ton super-héros est toujours allumé (à Gotham et à Metropolis, quand tu es en costume), et ceux des autres super-héros ne marchent pas.
+- Dans les chapitres 2 à 5, le code de triche de ton super-héros est toujours allumé (à Gotham, à Metropolis et à New York, quand tu es en costume), et ceux des autres super-héros ne marchent pas.
 - Tu gardes ton argent d'un chapitre à l'autre, mais pas tes armes : chaque chapitre garde les siennes, et tu les retrouves en y revenant (ses missions recommencent).
 
 ### La DeLorean
@@ -859,6 +861,29 @@ Avec **Supergirl**, les costumes gardent tes longs cheveux blonds. Le jeu se sou
 12. **Dans l'espace** : Doomsday est affaibli. Fonce sur lui en volant pour l'attraper, et pousse-le tout là-haut : au-dessus des nuages, le ciel devient noir, plein d'étoiles, et la Terre est en dessous ! Finis le combat là-haut : le soleil jaune te redonne vite des forces (et si tu tombes, tu te réveilles là-haut). Puis redescends à Centennial Park : toute la ville t'acclame, devant ta statue.
 13. **Mister Mxyzptlk** : la DeLorean a disparu ! Un drôle de petit bonhomme au chapeau melon violet flotte au-dessus du vieux théâtre (♣ sur la carte) : c'est **Mister Mxyzptlk**, le lutin farceur de la 5e dimension. Il a caché la DeLorean, et ne rentrera chez lui que s'il dit son nom à l'envers : « Kltpzyxm » ! Attrape les lettres de son nom à l'envers, dans l'ordre (K, L, T, P, Z, Y, X, M : touche-les, à pied ou en volant ; la prochaine brille en or). Une lettre dans le désordre s'envole plus loin... et il fait un tour de magie : les voitures deviennent des gâteaux, tout s'envole, ou tu deviens tout petit ! Toutes attrapées : POP, il rentre chez lui, et la DeLorean revient. Pars avec !
 
+### New York (chapitre 5)
+
+La ville de Spiderman : **Manhattan**, une longue île entre deux fleuves, ses gratte-ciel et ses rues de briques ; de l'autre côté de l'East River, le **Queens** et **Brooklyn** ; tout au sud, **Coney Island**, au bord de l'océan ; dans la baie, la **statue de la Liberté**. Le **jour et la nuit** tournent : la nuit, les fenêtres, les écrans de Times Square, les lampes des ponts et la flamme de la statue s'allument. Tu commences dans le Queens, devant la **maison de tante May**, et de l'autre côté du fleuve, tu vois la tour Oscorp.
+
+**À voir** :
+
+- **Times Square**, ses écrans géants (le Daily Bugle, Oscorp, Stark Industries, des pubs) et son estrade ;
+- l'**Empire State Building**, la plus haute tour : un ascenseur, au fond du hall, monte jusqu'à la terrasse (à 159 m), et sa cabine attend en haut, dans sa cage de verre ;
+- la **tour Oscorp**, en verre vert sombre, son labo en bas, et la petite ruelle à côté ;
+- le **Daily Bugle**, le journal, et sa grande enseigne sur le toit ;
+- la **tour des Avengers**, le grand A sur le toit, et le Quinjet garé sur sa piste ;
+- le **Sanctuaire du Docteur Strange**, à Greenwich Village, sa fenêtre ronde, et ses **portails magiques** : entre dedans, à pied, et tu ressors à Central Park, à Coney Island, sur l'île de la statue de la Liberté ou dans le Queens (et un portail te ramène au Sanctuaire) ;
+- **Central Park**, son réservoir, ses allées et sa grande pelouse ;
+- la **cathédrale Saint-Patrick** et ses deux flèches (on monte au clocher, jusqu'aux cloches), la **banque** et ses colonnes, un **chantier** et sa grue, la **salle de catch** et sa cage ;
+- le **pont de Brooklyn** (ses tours de pierre à doubles arches : roule à droite, il y a une pile au milieu !) et le **pont de Queensboro** (en acier), qui passe sur **Roosevelt Island** ;
+- le **métro** : sous Manhattan, descends l'escalier d'une gare (Times Square, Union Square, Wall Street) jusqu'au quai ; dans le Queens, le **métro aérien** roule au-dessus de la rue, et sa voie s'arrête net au bout du viaduc ;
+- le **téléphérique** de Roosevelt Island : deux grosses cabines rouges qui se croisent au-dessus de l'East River ;
+- à Brooklyn, les quais, le **repaire du Vautour** et le **labo de Docteur Octopus**, et le **studio de Mysterio** : la DeLorean est cachée dans sa cour ;
+- **Coney Island** : la grande roue, les montagnes russes en bois blanc, la tour rouge du Parachute Jump, la plage et sa promenade en planches ;
+- la **statue de la Liberté**, sur son île, au milieu de la baie : en costume, grimpe jusqu'au flambeau !
+
+**En civil, puis en costume** : tu es **Peter Parker**, veste bleue, t-shirt gris, cheveux en bataille et sac à dos (ou **Gwen Stacy**, gilet, jupe, collants, bottines et serre-tête noir). En civil, pas de toile, pas de murs, et tomber de haut fait mal. Appuie sur **H** : tu sautes, tu fais un salto, une toile t'enveloppe comme un cocon... et se déchire : tu es **Spiderman** (ou **Spider-Gwen**), dans ton premier costume, **fait maison** : un sweat à capuche, un pantalon de survêtement, un masque en tissu, de grosses lunettes noires, et l'araignée dessinée au feutre ! En costume, tu as la toile, les murs et les filets (voir [Spiderman](#spiderman)). **H** encore : tu repasses en civil.
+
 ### Un héros sans reproche
 
 - Dans les chapitres de super-héros, la police est de ton côté (jamais d'étoiles), et les conducteurs te prêtent leur voiture (même quand Superman la soulève).
@@ -889,7 +914,7 @@ Appuie sur **Entrée**, tape le code, puis **Entrée**. Retape un code pour l'an
 |---|---|
 | `SUPERMAN` | Tu deviens [Superman](#superman) : tu voles (**F**), les yeux laser et la chute qui écrase |
 | `BATMAN` | Tu deviens [Batman](#batman) : la Batmobile, le grappin, la cape, les batarangs et les filets |
-| `SPIDERMAN` | Tu deviens [Spiderman](#spiderman) : grimper aux murs, la toile et les filets |
+| `SPIDERMAN` | Tu deviens [Spiderman](#spiderman) : grimper aux murs, la toile et les filets (à New York, c'est la touche H, et ton costume fait maison) |
 | `IRONMAN` | L'armure d'[Iron Man](#iron-man) arrive en volant et se referme sur toi |
 | `DIEU` (ou `GOD`, `GOTT`, et `IDDQD` comme dans *Doom*) | Tu es invincible, habillé en Zeus (barbe blanche, pagne en paille et santiags). Il montre son biceps comme un culturiste, puis il a dans la main gauche le **sceptre de foudre** : touche 9, puis garde le clic gauche enfoncé, la foudre tombe là où tu vises, et tout ce qui est à moins de 4 m saute. Tu as aussi les deux super-pouvoirs de Superman (appuie encore sur 9 pour les yeux laser), jusqu'à ce que tu le retapes |
 | `INVISIBLE` (ou `UNSICHTBAR`) | Tu deviens presque transparent, comme du verre : personne ne te voit plus, ni la police, ni les ennemis, ni les chiens. Ils ne te tirent plus dessus, et tes étoiles s'en vont toutes seules |
@@ -964,7 +989,7 @@ Tout en haut : le nom et la carrure de chaque héros du menu (épaules, taille, 
 Juste après `HEROS` et `CHEVEUX`. Pour chaque chapitre :
 
 - sa ville, le nom de ton héros (et de ton héroïne), son nom de super-héros, et son code de triche (allumé tout le chapitre ; avec une tenue civile, seulement en costume) ;
-- sa tenue de tous les jours (`civil`, `civilFille` : la veste, la chemise, la cravate, le pantalon ou la jupe, les chaussures, les cheveux, les lunettes, la barbiche) ;
+- sa tenue de tous les jours (`civil`, `civilFille` : la veste, la chemise, la cravate, le pantalon ou la jupe, les chaussures, les cheveux, les lunettes, la barbiche ; à New York, le t-shirt sous la veste ouverte, les collants, les bottines, le sac à dos, le serre-tête, les cheveux en bataille) ;
 - son logo, et son heure (`heure: 1` : toujours la nuit) ;
 - sa météo : `pluie` (1 : une bonne pluie, 2 : un déluge, 0.3 : quelques gouttes) et `brouillard` (au-delà de tant de mètres, tout disparaît : 300, c'est épais ; 1000, c'est léger). Si le jeu rame, mets moins de pluie, ou plus de brouillard (le jeu ne dessine pas ce qu'on ne voit plus) ;
 - la cachette de la DeLorean (une lettre de la carte) ;
@@ -1193,6 +1218,44 @@ Gotham y a :
 - `BATCAVE` : la Batcave, sous le vieux puits du manoir Wayne. Ses `morceaux` (des rectangles, en mètres autour du puits, et la hauteur de leur sol : le lac est à -4), son `plafond`, la `corniche` où l'on monte au grappin, l'`ile` du Batordinateur, la vitrine du `costume`, le vieil `ascenseur` et les `lampes`. Agrandis-la, ou ajoute une île !
 - `EGOUT` : l'égout, sous la colline de Bristol : sa `bouche` sur la rivière (colonne, ligne), sa `longueur`, sa `largeur`, celle de son `canal`, sa `hauteur`, la `salle` du bout (longueur, largeur) et le mur du `quai`.
 - `TUNNEL` : le bas de la ville, le tunnel de l'autoroute le long des quais : sa `route` (la colonne de l'autoroute), de la ligne `de` à la ligne `a`, sa `largeur` et sa `hauteur`. Allonge-le jusqu'au port !
+
+New York y a :
+
+- sa propre `CARTE`, avec en plus ces signes :
+
+  | Signe | Lieu |
+  |---|---|
+  | `ť` | Times Square |
+  | `É` | L'Empire State Building |
+  | `ô` | La tour Oscorp (et sa ruelle) |
+  | `ð` | Le Daily Bugle |
+  | `æ` | La tour des Avengers |
+  | `š` | Le Sanctuaire du Docteur Strange |
+  | `ã` | La maison de tante May |
+  | `ľ` | Le lycée Midtown |
+  | `ŗ` | La salle de catch |
+  | `ƀ` | La banque |
+  | `þ` | La cathédrale Saint-Patrick |
+  | `ħ` | Le chantier |
+  | `ŵ` | Le repaire du Vautour |
+  | `ǫ` | Le labo de Docteur Octopus |
+  | `ɱ` | Le studio de Mysterio (la DeLorean) |
+  | `Ł` | La statue de la Liberté, sur son île |
+  | `ƒ` | South Ferry, la gare du ferry |
+  | `ĉ` | Coney Island, la fête foraine |
+  | `ṁ` | Une gare du métro souterrain |
+  | `ŧ` | Une gare du téléphérique |
+
+- ses `NOMS_LIEUX` ;
+- `PARC_CENTRAL` : Central Park. Ses `cases` (le rectangle de ses coins), ses `arbres` par case, sa `clairiere` (la grande pelouse, sans arbres) et ses `allees` (des listes de points : dessine tes allées !) ;
+- `GRATTE_CIEL` : les tours sont tant de fois plus hautes (1.4). Mets 3, et Manhattan touche les nuages !
+- `ARTDECO` : la part des vieux gratte-ciel art déco (comme à Metropolis) ;
+- `PONT_SUSPENDU` : le pont de Brooklyn (comme à Metropolis), avec `pierre` : ses grandes tours de pierre à doubles arches ;
+- `PONT_ACIER` : le pont de Queensboro, en acier : ses `piles` (colonne, ligne), la `hauteur` de ses poutres au-dessus des piles, et leur `ecart` ;
+- `METRO` : les lignes de métro. Le métro aérien, comme le monorail de Gotham (`points`, `gares`, `hauteur`, `wagons`, `vitesse`, `arret`), avec `bout` : de combien sa voie dépasse la dernière gare avant de s'arrêter net ; le métro souterrain (`sous: true`) passe sous les gares `ṁ` de la carte (toutes dans la même colonne), à `profondeur` mètres sous la rue : ajoute une gare `ṁ` dans la colonne, et elle a son escalier et son quai !
+- `TELEPHERIQUE` : les deux cabines entre les deux gares `ŧ` : la `hauteur` du quai, leur `vitesse` et leur `arret` ;
+- `PORTAILS` : les portails du Docteur Strange : un nom, colonne, ligne, et vers où l'on en ressort (0 = le sud, 90 = l'est...). Ajoute un portail : il en apparaît un de plus dans le Sanctuaire !
+- `VOITURES_MAISONS` : la part des pâtés de maisons qui ont une voiture garée (moins de voitures, moins de travail pour la carte graphique) ; et, comme à Metropolis, `VISITABLES`, `ARBRES_PARC`, `ARBRES_VILLE`, `LAMPADAIRES`, `OMBRE_LAMPADAIRES`.
 
 #### `MISSIONS`
 
