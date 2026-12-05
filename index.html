@@ -31,7 +31,15 @@
   #arme { font: 26px 'Anton', Impact, sans-serif; margin-top: 6px; }
   #munitions { font-size: 20px; }
   #aide { position: absolute; left: 20px; top: 20px; max-width: 380px; background: rgba(0,0,0,.78); padding: 12px 16px; font-size: 17px; display: none; }
-  #objectif { position: absolute; bottom: 70px; left: 0; right: 0; text-align: center; font-size: 23px; padding: 0 280px; }
+  #objectif { position: absolute; bottom: max(70px, calc(var(--haut-pouvoirs, 0px) + 22px)); left: 0; right: 0; text-align: center; font-size: 23px; padding: 0 280px; }   /* (au-dessus de la barre des pouvoirs, si elle passe sur deux lignes) */
+  /* la barre des pouvoirs (sur un ordinateur : voir BARRE_POUVOIRS) : sous l'objectif, chaque pouvoir avec sa touche, dans une petite case.
+     Ses bords, à gauche et à droite, s'écartent du compteur de performances et de la vitesse quand ils sont là (voir majPouvoirs) */
+  #pouvoirs { position: absolute; bottom: 16px; left: 280px; right: 280px; display: none; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 16px; }
+  #pouvoirs > span { white-space: nowrap; }
+  #pouvoirs b { display: inline-block; min-width: 12px; padding: 0 6px; margin-right: 6px; border: 2px solid rgba(255,255,255,.85); border-radius: 5px;
+                background: rgba(0,0,0,.55); font: 16px/22px 'Anton', Impact, sans-serif; text-align: center; }
+  #pouvoirs .allume { color: #f0c850; }   /* allumé (une vision, la super-vitesse, Krypto, les ailes : allume, dans BOUTONS_TACTILES) */
+  #pouvoirs .allume b { background: #f0c850; border-color: #f0c850; color: #151515; text-shadow: none; }
   #annonce { position: absolute; top: 26%; left: 0; right: 0; text-align: center; font: 58px 'Anton', Impact, sans-serif; color: #f0c850; opacity: 0; transition: opacity .3s; }
   #annonce small { display: block; font: 26px 'Roboto Condensed', Arial, sans-serif; color: #fff; }
   #viseur { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 3px #000; }
@@ -71,8 +79,8 @@
   #menu td, #triches th { padding: 3px 14px; }
   #menu td:first-child, #triches th { text-align: right; color: #f0c850; font-weight: 700; }
   #langues { margin: 2px 0 10px; }
-  .foule, .heros, .qualite { font-size: 18px; margin-bottom: 4px; }
-  .foule span, .heros span, .qualite span { display: inline-block; min-width: 100px; text-align: right; margin-right: 4px; color: #f0c850; font-weight: 700; }
+  .foule, .heros, .qualite, .pouvoirs { font-size: 18px; margin-bottom: 4px; }
+  .foule span, .heros span, .qualite span, .pouvoirs span { display: inline-block; min-width: 100px; text-align: right; margin-right: 4px; color: #f0c850; font-weight: 700; }
   .qualite small { font-size: 15px; color: #f0c850; margin-left: 4px; }   /* à côté des boutons de la qualité : « personnalisée », « appuie sur F5… » */
   /* les choix du menu : l'aperçu du héros à gauche (avec son nom dessous), les lignes de boutons à droite */
   #choix { display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 100%; }
@@ -116,8 +124,8 @@
     #menu .heros button.pastille { width: 24px; height: 24px; }
     #reglages, #triches { margin: 2px 0 3px; }
     #reglages > summary, #triches > summary { font-size: 15px; padding: 2px 12px; }
-    .foule, .heros, .qualite { font-size: 15px; margin-bottom: 2px; }
-    .foule span, .heros span, .qualite span { min-width: 80px; }
+    .foule, .heros, .qualite, .pouvoirs { font-size: 15px; margin-bottom: 2px; }
+    .foule span, .heros span, .qualite span, .pouvoirs span { min-width: 80px; }
     #apercu { width: 70px; height: 118px; }
     #histoire { font-size: 16px; }
     #etat { font-size: 22px; margin: 6px 0 16px; }
@@ -336,6 +344,7 @@
   <div id="colonne"></div>   <!-- sur un téléphone : en haut au milieu, l'objectif, l'aide... l'un sous l'autre (voir rangerEcran) -->
   <div id="aide"></div>
   <div id="objectif"></div>
+  <div id="pouvoirs"></div>   <!-- la barre des pouvoirs, sous l'objectif (sur un ordinateur : voir BARRE_POUVOIRS) -->
   <div id="annonce"></div>
   <div id="viseur"></div>
   <div id="fumee"></div>
@@ -377,6 +386,7 @@
       <div class="foule" data-foule="pietons"><span>Piétons :</span></div>
       <div class="foule" data-foule="voitures"><span>Voitures :</span></div>
       <div class="qualite"><span>Qualité :</span><small></small></div>
+      <div class="pouvoirs"><span>Pouvoirs :</span></div>
       <div class="partie"><span>Chapitre :</span></div>
     </div>
   </div>
@@ -611,6 +621,16 @@ for (const k in foule) {
 }
 
 // =====================================================================
+//  LA BARRE DES POUVOIRS (sur un ordinateur) : en bas de l'écran, sous l'objectif, les pouvoirs de ton héros qui servent à ce moment, chacun
+//  avec sa touche (« G Grappin · X Gel · O Détective »). Ce sont les boutons des héros d'un téléphone (BOUTONS_TACTILES, dans le code du
+//  jeu) : un bouton de plus là-bas, c'est un pouvoir de plus dans la barre. Le menu la montre ou la cache (« Pouvoirs : »).
+//  Sur un téléphone ou une tablette, pas de barre : ses boutons des héros disent déjà tout.
+// =====================================================================
+const BARRE_POUVOIRS = true;   // au tout premier lancement : true, elle est là ; false, elle est cachée. Ensuite, le navigateur se souvient du choix du menu
+let barrePouvoirs = BARRE_POUVOIRS;
+try { if (localStorage.barrePouvoirs) barrePouvoirs = localStorage.barrePouvoirs === 'oui'; } catch {}
+
+// =====================================================================
 //  LA QUALITÉ DES IMAGES : Basse, Moyenne ou Haute, dans le menu. Si le jeu rame (moins de 30 images par seconde au compteur, touche P),
 //  essaie Moyenne, puis Basse. Un niveau change d'un coup plusieurs nombres de REGLAGES (plus bas, dans le code du jeu) : dans le menu
 //  ⚙ Réglages, ils deviennent jaunes, comme si tu les avais changés toi-même. Haute, c'est le jeu tel qu'il est dans REGLAGES : si tu y
@@ -696,6 +716,9 @@ const TRADUCTIONS = {
   'Beaucoup':         { de: 'Viele', en: 'Lots', gsw: 'Vill' },
   'Énorme':           { de: 'Riesig viele', en: 'Tons', gsw: 'Mega vill' },
   'Qualité :':        { de: 'Qualität:', en: 'Quality:', gsw: 'Qualität:' },
+  'Pouvoirs :':       { de: 'Kräfte:', en: 'Powers:', gsw: 'Chräft:' },
+  'Montrer':          { de: 'Zeigen', en: 'Show', gsw: 'Zeige' },
+  'Cacher':           { de: 'Verstecken', en: 'Hide', gsw: 'Verstecke' },
   'Basse':            { de: 'Niedrig', en: 'Low', gsw: 'Tüüf' },
   'Moyenne':          { de: 'Mittel', en: 'Medium', gsw: 'Mittel' },
   'Haute':            { de: 'Hoch', en: 'High', gsw: 'Höch' },
@@ -738,6 +761,7 @@ const TRADUCTIONS = {
   'Fusées':                   { de: 'Raketen', en: 'Rockets', gsw: 'Rakete' },
   'Bouclier':                 { de: 'Schild', en: 'Shield', gsw: 'Schild' },
   'Répulseur':                { de: 'Repulsor', en: 'Repulsor', gsw: 'Repulsor' },
+  'Canon':                    { de: 'Kanone', en: 'Cannon', gsw: 'Kanone' },   // (seulement dans la barre des pouvoirs : la main droite d'Iron Man, E)
   'Toile':                    { de: 'Netz', en: 'Web', gsw: 'Netz' },
   'Soulever':                 { de: 'Heben', en: 'Lift', gsw: 'Lupfe' },
   'Reposer':                  { de: 'Absetzen', en: 'Put down', gsw: 'Abstelle' },
@@ -3161,12 +3185,13 @@ function tr(texte, valeurs = {}) {
 // ({nom}, dans l'histoire : le nom du héros choisi ; {super} : son nom de super-héros ; {ville} : la ville du chapitre)
 function traduireMenu() {
   const nom = nomHeros();
-  for (const el of document.querySelectorAll('#histoire, #etat, #menu td, .foule span, .foule button, .heros span, .heros button:not(.pastille), .qualite span, .qualite button, .partie span, #menu .tr')) el.textContent = tr(el.dataset.fr ??= el.textContent, { nom, super: nomSuper(), ville: tr(CHAPITRE.ville) });
+  for (const el of document.querySelectorAll('#histoire, #etat, #menu td, .foule span, .foule button, .heros span, .heros button:not(.pastille), .qualite span, .qualite button, .pouvoirs span, .pouvoirs button, .partie span, #menu .tr')) el.textContent = tr(el.dataset.fr ??= el.textContent, { nom, super: nomSuper(), ville: tr(CHAPITRE.ville) });
   for (const b of document.querySelectorAll('.pastille')) b.title = tr(b.dataset.fr);   // le nom de la couleur
   document.getElementById('nom-heros').textContent = nom;
   for (const b of document.querySelectorAll('#langues button')) b.classList.toggle('on', b.dataset.langue === langue);
   for (const b of document.querySelectorAll('.foule button')) b.classList.toggle('on', foule[b.parentNode.dataset.foule] === b.dataset.fr);
   for (const b of document.querySelectorAll('.qualite button')) b.classList.toggle('on', qualite === b.dataset.fr);
+  for (const b of document.querySelectorAll('.pouvoirs button')) b.classList.toggle('on', barrePouvoirs === !!b.dataset.oui);
   document.querySelector('.qualite small').textContent = notesQualite.map(t => tr(t)).join(' · ');
   for (const b of document.querySelectorAll('.heros button')) b.classList.toggle('on', heros[b.parentNode.dataset.heros] === b.dataset.fr);
   document.documentElement.lang = langue;
@@ -3208,6 +3233,18 @@ for (const ligne of document.querySelectorAll('.foule')) for (const nom in FOULE
   b.textContent = nom;
   b.onclick = e => { e.stopPropagation(); foule[k] = nom; try { localStorage['foule-' + k] = nom; } catch {} traduireMenu(); };
   ligne.append(b);
+}
+// les boutons de la barre des pouvoirs (voir BARRE_POUVOIRS) : Montrer, Cacher. Le jeu en tient compte tout de suite. Sur un téléphone ou
+// une tablette, il n'y a pas de barre : pas de ligne non plus
+{
+  const ligne = document.querySelector('.pouvoirs');
+  if (tactile) ligne.style.display = 'none';
+  for (const [nom, oui] of [['Montrer', true], ['Cacher', false]]) {
+    const b = document.createElement('button');
+    b.textContent = nom; b.dataset.oui = oui ? 'oui' : '';
+    b.onclick = e => { e.stopPropagation(); barrePouvoirs = oui; try { localStorage.barrePouvoirs = oui ? 'oui' : 'non'; } catch {} traduireMenu(); };
+    ligne.append(b);
+  }
 }
 // les boutons de la qualité : c'est le jeu qui change les réglages (l'évènement « qualite » : voir choisirQualite), et qui recharge la page
 // s'il le faut. Cliqué pendant que le jeu se charge encore, rien n'est construit : il prend le niveau en démarrant (qualiteDemandee) ;
@@ -3758,7 +3795,8 @@ const MENU_JEU = [
 //    touche E, 'Space' : Espace, 'ShiftLeft' : Maj), ou 'ClicGauche', 'ClicDroit' (les boutons de la souris), 'Pause'
 //  signe : ce qui est dessiné au-dessus du nom : un caractère ('»'), ou un dessin du jeu ('.tir' : un viseur rond, '.viseur', '.monte' : une
 //    flèche vers le haut, '.descend' : vers le bas, '.pause', '.lignes' : trois traits) ; fait : ce qu'il fait, pour la liste du menu de pause
-//  zone : 'droite' (en bas à droite, sous le pouce droit), 'haut' (en haut à gauche) ou 'milieu' (en bas au milieu, côte à côte, dans l'ordre)
+//  zone : 'droite' (en bas à droite, sous le pouce droit), 'haut' (en haut à gauche) ou 'milieu' (en bas au milieu, côte à côte, dans l'ordre) ;
+//    'clavier' : jamais un bouton, seulement dans la barre des pouvoirs d'un ordinateur (là, sur un téléphone, un bouton de toujours le fait déjà)
 //  place : où il est, en tailles de bouton : [depuis le bord (droit, ou gauche pour 'haut'), depuis le bas (ou le haut)] ; [0, 0] : dans le coin.
 //    (Pas pour 'milieu' : ils se rangent tout seuls.) La taille d'un bouton : tailleBoutons, dans REGLAGES ; gros : 1.5 = une fois et demie plus gros
 //  surCarte: true : il reste là quand la grande carte est ouverte
@@ -3766,6 +3804,8 @@ const MENU_JEU = [
 //    seulement à pied). Pour en ajouter un : une ligne de plus !
 //  dit : pour les boutons des héros, ce qui est écrit en petit sous la lettre de la touche (« Grappin », « Voler »...) ; allume : il est jaune
 //    quand cette fonction dit oui (une vision allumée, la super-vitesse...)
+//  SUR UN ORDINATEUR, les boutons des héros ('milieu', et 'clavier') s'écrivent dans la barre des pouvoirs, en bas de l'écran, dans cet ordre :
+//    la lettre de la touche, puis ce qu'elle fait (dit) ; jaune quand elle est allumée (voir BARRE_POUVOIRS, tout en haut, et majPouvoirs)
 //  LES BOUTONS DES HÉROS ('milieu') n'apparaissent que quand ils servent. Une même touche qui fait autre chose selon le héros : une ligne par
 //  cas, chacune avec son « si ». Pour écrire un « si », ces petites questions servent souvent (voir « Les commandes tactiles », dans le code) :
 //    libreAPied() : il est à pied (ni en voiture, ni dans un robot, ni sur une remontée, ni dans le monorail, ni mort)
@@ -3799,6 +3839,9 @@ const BOUTONS_TACTILES = [
   // A : la main gauche d'Iron Man (garde le doigt dessus) : le bouclier de la Mark 50, ou le répulseur. (La main droite, c'est E)
   { nom: 'A', dit: 'Bouclier', touche: 'KeyQ', zone: 'milieu', si: () => ironmanLibre() && !!armureIron().bouclier },
   { nom: 'A', dit: 'Répulseur', touche: 'KeyQ', zone: 'milieu', si: () => ironmanLibre() && !armureIron().bouclier },
+  // E : sa main droite, le canon de la Mark 50 ou le répulseur (seulement dans la barre des pouvoirs : sur un téléphone, c'est le bouton E)
+  { nom: 'E', dit: 'Canon', touche: 'KeyE', zone: 'clavier', si: () => ironmanLibre() && !!armureIron().canon },
+  { nom: 'E', dit: 'Répulseur', touche: 'KeyE', zone: 'clavier', si: () => ironmanLibre() && !armureIron().canon },
   // G : les mini-missiles d'Iron Man, le grappin de Batman, la toile de Spiderman (garde le doigt dessus), la super-force de Superman
   { nom: 'G', dit: 'Missiles', touche: 'KeyG', zone: 'milieu', si: () => ironmanLibre() && chezStark && achete('missiles') },
   { nom: 'G', dit: 'Grappin', touche: 'KeyG', zone: 'milieu', si: () => pouvoir('grappin') && libreAPied() && !(ironmanLibre() && chezStark) },
@@ -18468,8 +18511,9 @@ function mettreEnPause() {
 // ---------------------------------------------------------------------
 const T = { mode: '', doigts: new Map(), joystick: null, force: 0, court: false, viseeTenue: false, dernierDoigt: -1e9, pleinEcran: false, boutons: [], allume: false, prochainSi: 0, horsPleinEcran: 0 };
 const couche = $('tactile'), joystick = $('joystick'), enPortrait = matchMedia('(orientation: portrait) and (max-width: 600px)');   // (un téléphone tenu debout ; une tablette debout, elle, se joue)
-// les boutons, d'après BOUTONS_TACTILES : un div chacun (ceux du milieu, dans leur rangée)
+// les boutons, d'après BOUTONS_TACTILES : un div chacun (ceux du milieu, dans leur rangée ; pas ceux de la barre des pouvoirs : 'clavier')
 for (const def of BOUTONS_TACTILES) {
+  if (def.zone === 'clavier') continue;
   const el = document.createElement('div');
   el.className = `bouton zone-${def.zone || 'droite'}` + (def.surCarte ? ' sur-carte' : '');
   (def.zone === 'milieu' ? $('boutons-milieu') : couche).append(el);
@@ -18620,6 +18664,28 @@ function majTactile() {
     if (b.def.allume && b.vu) { const a = !!b.def.allume(); if (a !== b.allume) { b.allume = a; b.el.classList.toggle('allume', a); } }
   }
   if (change) $('hud').style.setProperty('--haut-milieu', $('boutons-milieu').offsetHeight + 'px');
+}
+// La barre des pouvoirs (sur un ordinateur : voir BARRE_POUVOIRS, tout en haut, et BOUTONS_TACTILES) : les boutons des héros qui servent à ce
+// moment ('milieu' et 'clavier', dans l'ordre du tableau), écrits « la touche, puis ce qu'elle fait » ; jaune, s'il est allumé. Cachée dans
+// le menu, sur la grande carte, pendant le voyage de la DeLorean et quand on est mort. Comme sur un téléphone, on regarde les « si » cinq fois
+// par seconde, et on ne touche à la page que quand quelque chose change. Ses bords s'écartent du compteur de performances (à gauche) et de la
+// vitesse (à droite) quand ils sont là ; --haut-pouvoirs : la place qu'elle prend en bas, pour que l'objectif reste au-dessus
+const POUVOIRS = BOUTONS_TACTILES.filter(b => b.zone === 'milieu' || b.zone === 'clavier');
+const etatBarre = { html: null, bords: '', prochain: 0 };
+function majPouvoirs() {
+  if (tactile) return;
+  const t = performance.now();
+  if (t < etatBarre.prochain) return;
+  etatBarre.prochain = t + 200;
+  const montre = barrePouvoirs && enJeu && !J.mort && !voyage && !carte.ouverte;
+  const html = !montre ? '' : POUVOIRS.filter(b => b.si()).map(b => `<span${b.allume?.() ? ' class="allume"' : ''}><b>${tr(b.nom)}</b>${tr(b.dit)}</span>`).join('');
+  const el = $('pouvoirs'), c = $('compteur'), v = $('vitesse');
+  const gauche = Math.max(280, c.offsetWidth ? c.offsetLeft + c.offsetWidth + 16 : 0), droite = Math.max(280, v.offsetWidth ? $('hud').clientWidth - v.offsetLeft + 16 : 0);
+  if (html === etatBarre.html && gauche + ' ' + droite === etatBarre.bords) return;
+  if (html !== etatBarre.html) { el.innerHTML = html; el.style.display = html ? 'flex' : 'none'; }
+  el.style.left = gauche + 'px'; el.style.right = droite + 'px';
+  etatBarre.html = html; etatBarre.bords = gauche + ' ' + droite;
+  $('hud').style.setProperty('--haut-pouvoirs', html ? 16 + el.offsetHeight + 'px' : '0px');
 }
 // le plein écran, puis le paysage (sur un téléphone, au premier toucher du jeu) : refusés ou impossibles (un iPhone n'a ni l'un ni l'autre), on joue quand même
 function pleinEcran() {
@@ -29553,8 +29619,9 @@ function majHUD(dt) {
     : !J.sol && !J.nage && !J.plane && !J.superman && J.vy < -3 && pouvoir('cape') ? tr('Garde <b>Maj</b> enfoncé pour déployer la cape')
     : !J.sol && !J.nage && !J.superman && !J.voiture && J.vy < -6 && sansGadgets() && !sansCostume() ? tr(chezClark ? 'En civil, tu ne voles pas : <b>H</b>, ton costume, puis <b>F</b> !' : 'Pas de cape en civil : <b>H</b>, ton costume, et tu planes !')
     : J.superman ? tr('<b>Maj</b> + Q ou D : tonneau · <b>Maj</b> + Espace ou C : looping')   // en volant : les figures
-    : ironmanLibre() && !tactile ? aideIronman() : '';   // dans l'armure d'Iron Man (sur un écran tactile, ses boutons le disent déjà)
+    : ironmanLibre() && !tactile && !barrePouvoirs ? aideIronman() : '';   // dans l'armure d'Iron Man (sur un écran tactile, ses boutons le disent déjà ; sur un ordinateur, la barre des pouvoirs, si elle n'est pas cachée)
   $('aide').innerHTML = aide; $('aide').style.display = aide ? 'block' : 'none';
+  majPouvoirs();   // la barre des pouvoirs, en bas de l'écran (sur un ordinateur)
   majBarreBoss();   // Iron Monger : sa barre de vie, en haut de l'écran
   dessinerCasque(dt);   // dans l'armure d'Iron Man : sa batterie et ses parties
   dessinerPieceDF(dt);   // la pièce de Double-Face, quand il la lance
@@ -30827,7 +30894,7 @@ window.jeu = { THREE, cachettes, TRESORS, J, joueurH, criMJ, projeter, membresMo
   majDetailsVoitures, voituresEnBloc, ombreEnBloc, enBloc, montrerDeLoin, formeDeLoin, cacheLoin, majPhares,
   QUALITES, qualiteActuelle, choisirQualite, remplirQualite, majQualite, AU_LANCEMENT, auLancement, cases, sauverReglages,
   MENU_JEU, menuJeu, ouvrirMenuJeu, choisirMenuJeu, taper, supermanLibre,
-  BOUTONS_TACTILES, COMMANDES_TACTILES, T, majTactile, appuyerTouche, relacherTouche, regarder, armeSuivante, mettreEnPause, touche, get visee() { return visee; }, get sourisG() { return sourisG; }, get dejaTire() { return dejaTire; },
+  BOUTONS_TACTILES, COMMANDES_TACTILES, T, majTactile, POUVOIRS, majPouvoirs, etatBarre, appuyerTouche, relacherTouche, regarder, armeSuivante, mettreEnPause, touche, get visee() { return visee; }, get sourisG() { return sourisG; }, get dejaTire() { return dejaTire; },
   // Gotham (chapitre 3)
   costume, changerCostume, costumeCivil, tricheHeros, sansCostume, chauvesSouris, monorail, monorailProche, monterMonorail, descendreMonorail, majMonorail, batSignal, majBatSignal, projecteurBat,
   pluie, nuages, majPluie, COUVERT, BROUILLARD, PLUIE, vueDetails, estGothique, manoir, tourWayne, cathedrale, arkham, aceChemicals, zoo, stade, sphinx, GOTHAM,

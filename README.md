@@ -42,6 +42,7 @@ Ouvre **https://jlehen.github.io/GTAxel/**, ou ouvre `index.html` dans un naviga
 | **Cheveux** | Blonds, châtains, bruns, noirs, roux, roses, bleus ou verts. |
 | **Piétons** et **voitures** | Combien vivent autour de toi : **Peu**, **Normal**, **Beaucoup** (au départ) ou **Énorme**. Si le jeu rame, prends moins de monde. Pour voir ce que ça change, appuie sur **P** pendant le jeu : le compteur de performances te dit combien d'images par seconde le jeu dessine (plus il y en a, plus c'est fluide : 60, c'est parfait ; moins de 25, ça rame). Le jeu n'en dessine jamais plus de 60, même sur un écran plus rapide (120 ou 144 Hz) : ça suffit, et l'ordinateur chauffe moins (le réglage `imagesParSeconde`, dans ⚙ Réglages : 0 = autant que l'écran). Et si ta carte graphique n'arrive pas à suivre, le jeu dessine tout seul l'image un peu moins fine (un peu plus floue) pour rester fluide, puis la remet quand tout va bien : le compteur te montre la finesse du moment (« finesse 1,25 (auto) »). |
 | **Qualité** | La qualité des images : **Basse**, **Moyenne** ou **Haute**. Au départ, c'est Haute (le jeu tel qu'il est ; sur un téléphone ou une tablette, Basse), avec deux effets sur toute l'image, comme dans GTA 5 : le halo des lumières, qui débordent doucement la nuit (lampadaires, phares, fenêtres allumées, explosions, réacteurs d'Iron Man), et l'ombre des coins à l'écran, discrète, là où deux choses se touchent presque. Si le jeu rame encore, prends Moyenne, puis Basse. Moyenne : plus d'effets d'image, les ombres du soleil en une seule carte, un peu plus floues, et plus d'ombre au-delà de 90 m environ (en Haute, elles sont en trois « étages » : très nettes près de toi, et jusqu'à 750 m devant toi), les bâtiments et les arbres visibles jusqu'à 700 m au lieu de 900, 4 lampadaires qui éclairent vraiment la nuit au lieu de 8, les voitures dessinées d'un seul bloc dès 45 m au lieu de 60, et une image un peu moins fine sur un écran Retina. Basse : plus d'ombres du soleil du tout, des bords un peu en escalier (sans anticrénelage), une vue jusqu'à 500 m, 2 lampadaires, les voitures d'un seul bloc dès 30 m, des textures 2 fois moins fines (les murs, les enseignes, les visages un peu flous de tout près, mais 4 fois moins de mémoire dans la carte graphique), et sur un écran Retina, un point d'image par point d'écran. |
+| **Pouvoirs** | **Montrer** (au départ) ou **Cacher** la [barre des pouvoirs](#la-barre-des-pouvoirs), en bas de l'écran. Pas sur un téléphone ou une tablette, où les boutons des héros la remplacent. |
 | **Chapitre** | Retourner dans un chapitre que tu as déjà ouvert. |
 | **↺ Nouvelle partie** | Tout effacer pour recommencer au chapitre 1. |
 | **⚙ Réglages** | Tous les nombres du jeu, à changer sans toucher au code (voir [Modifier le jeu](#modifier-le-jeu)). |
@@ -117,6 +118,10 @@ Ouvre la même adresse dans le navigateur du téléphone. Le jeu se met tout seu
 Dans l'armure d'Iron Man, s'il n'y a rien de tout ça à faire là, **E** tire de la main droite (pas quand quelqu'un à sauver attend tout près : approche-toi de lui).
 
 En [Superman](#superman) (avec le code `SUPERMAN`, ou à Metropolis en costume) et dans l'armure d'Iron Man, **F** fait voler : pour monter en voiture, c'est **E**. À Metropolis, en civil, **F** fait comme **E** (et s'il n'y a rien à faire là : « Mets ton costume (H) pour voler »).
+
+### La barre des pouvoirs
+
+Sur un ordinateur, en bas de l'écran, sous l'objectif : les pouvoirs de ton héros qui servent **à ce moment**, chacun avec sa touche. Batman en costume, par exemple : « **H** Costume · **G** Grappin · **X** Gel · **B** Batmobile · **K** Fumigène · **O** Détective ». Elle change toute seule : en civil, en voiture, dans l'armure d'Iron Man, quand tu achètes un gadget au magasin… Un pouvoir allumé (la vision de détective, la super-vitesse, Krypto, les ailes de la Batmobile) est en jaune. Pour la cacher : **Pouvoirs : Cacher**, dans le [menu](#le-menu). Sur un téléphone ou une tablette, il n'y a pas de barre : les boutons des héros la remplacent.
 
 ### Le petit menu
 
@@ -932,7 +937,7 @@ Les tableaux, dans l'ordre où ils sont dans le fichier, de haut en bas :
 |---|---|
 | [`HEROS` et `CHEVEUX`](#heros-et-cheveux) | Les héros du menu et leurs couleurs de cheveux |
 | [`CHAPITRES`](#chapitres) | Les chapitres : ville, héros, tenue, logo, pluie, brouillard... |
-| [`FOULES` et `QUALITES`](#foules-et-qualites) | Le nombre de piétons et de voitures, et les qualités du menu |
+| [`FOULES` et `QUALITES`](#foules-et-qualites) | Le nombre de piétons et de voitures, la barre des pouvoirs et les qualités du menu |
 | [`TRADUCTIONS` et `LANGUES`](#traductions-et-langues) | Les phrases du jeu dans les autres langues |
 | [`REGLAGES`](#reglages) | Les nombres de tout le jeu |
 | [`MENU_JEU`](#menu_jeu) | Le petit menu du jeu (touche Tab) |
@@ -972,6 +977,8 @@ Les nombres de l'amende et du voyage sont dans [`REGLAGES`](#reglages).
 #### `FOULES` et `QUALITES`
 
 Le nombre de piétons et de voitures de chaque choix du menu. Change les nombres, ou invente un choix : `'Personne': { pietons: 0, voitures: 0 }`.
+
+Juste après, `BARRE_POUVOIRS` : la [barre des pouvoirs](#la-barre-des-pouvoirs) au tout premier lancement (`true` : elle est là ; `false` : cachée). Ensuite, le navigateur se souvient de ce qu'on a choisi dans le menu. Ce qu'elle montre, ce sont les boutons des héros de [`BOUTONS_TACTILES`](#boutons_tactiles).
 
 Juste après, `QUALITES` : les nombres de `REGLAGES` que donne chaque qualité du menu (Basse, Moyenne, Haute). Change-les, ou invente un niveau : `'Très basse': { ombres: false, distanceVue: 300 }` (ce qu'un niveau ne dit pas ne change pas). Haute, ce sont les nombres de `REGLAGES` : si tu en changes un dans `REGLAGES`, change-le aussi dans Haute. Juste en dessous, `QUALITE_TACTILE` : la qualité que prend le jeu la première fois sur un téléphone ou une tablette (`'Basse'`).
 
@@ -1018,11 +1025,11 @@ Pense à la traduction de son `nom` dans `TRADUCTIONS`. La touche du menu et le 
 
 #### `BOUTONS_TACTILES`
 
-Juste après `MENU_JEU` : les boutons d'un [téléphone ou d'une tablette](#sur-un-téléphone-ou-une-tablette) (sur un ordinateur, ils ne s'affichent pas). Une ligne par bouton :
+Juste après `MENU_JEU` : les boutons d'un [téléphone ou d'une tablette](#sur-un-téléphone-ou-une-tablette) (sur un ordinateur, ils ne s'affichent pas, mais ceux des héros s'écrivent dans la [barre des pouvoirs](#la-barre-des-pouvoirs) : un bouton de héros de plus, c'est aussi un pouvoir de plus dans la barre). Une ligne par bouton :
 
 - `nom` : ce qui est écrit dessus, le nom de la touche qu'il remplace (`'Espace'`, `'E'`) ; `touche` : cette touche, écrite comme `touchesDanse` (`'KeyE'` pour E, `'Space'` pour Espace, `'ShiftLeft'` pour Maj), ou `'ClicGauche'`, `'ClicDroit'`, `'Pause'`. Tant que le doigt est dessus, la touche est enfoncée ;
 - `signe` : ce qui est dessiné au-dessus du nom (un caractère, `'»'`, ou un dessin du jeu : `'.tir'`, `'.viseur'`, `'.monte'`, `'.descend'`, `'.pause'`, `'.lignes'`) ;
-- `zone` : `'droite'` (en bas à droite), `'haut'` (en haut à gauche) ou `'milieu'` (en bas au milieu, côte à côte) ; `place` : où il est, en tailles de bouton depuis le coin (`[0, 0]` : dans le coin) ; `gros: 1.5` : une fois et demie plus gros ;
+- `zone` : `'droite'` (en bas à droite), `'haut'` (en haut à gauche) ou `'milieu'` (en bas au milieu, côte à côte), ou `'clavier'` (jamais un bouton : seulement dans la barre des pouvoirs d'un ordinateur, comme **E**, la main droite d'Iron Man) ; `place` : où il est, en tailles de bouton depuis le coin (`[0, 0]` : dans le coin) ; `gros: 1.5` : une fois et demie plus gros ;
 - `surCarte: true` : il reste sur la grande carte ; `si` : il n'apparaît que quand cette fonction dit oui ; `dit` : pour un bouton de héros, le mot écrit en petit sous la lettre ; `allume` : il est jaune quand cette fonction dit oui ; `fait` : ce qu'il fait, pour la liste du menu de pause (juste après, `COMMANDES_TACTILES` : les autres lignes de cette liste).
 
 Un bouton qui n'apparaît que par moments, en bas au milieu avec ceux des héros : une `zone: 'milieu'`, un `dit` et un `si`. Par exemple, le grappin de Batman, seulement quand il l'a et qu'il est à pied :
