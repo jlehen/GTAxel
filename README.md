@@ -1306,7 +1306,7 @@ Ce que B.J. porte à ski, en snowboard, en luge et en skis de rando. Change les 
 
 Juste avant les codes de triche :
 
-- **`COULEURS_IRONMAN`** et **`PIECES_IRONMAN`** : les couleurs de l'armure d'Iron Man, et l'ordre où ses pièces arrivent. Ses nombres, eux, sont dans le tableau **`IRONMAN`**, après `ARMURE` : sa batterie (`batterie`), l'usure de ses parties (`parties`) et la taille de l'affichage du casque (`affichage`).
+- **`COULEURS_IRONMAN`** et **`PIECES_IRONMAN`** : les couleurs de l'armure d'Iron Man, et l'ordre où ses pièces arrivent. Ses nombres, eux, sont dans le tableau **`IRONMAN`**, après `ARMURE` : sa batterie (`batterie`), l'usure de ses parties (`parties`), la taille de l'affichage du casque (`affichage`), le givre de l'armure quand elle gèle (`givre` : le temps qu'il met à prendre et à fondre, le nombre de cristaux, leur taille, sa couleur) et la voix de J.A.R.V.I.S. (`jarvis` : sa hauteur, sa vitesse, son volume ; 0 la fait taire).
 - **`PARTIES_ARMURE`** : les 6 parties de l'armure que montre l'affichage du casque.
 - **`ARMURES_STARK`** : les autres armures de Tony Stark. Leur prix, leurs couleurs, leur façon d'arriver (`'pieces'`, `'valise'`, `'nano'`, `'debout'` ou `'capsule'`), ce qu'elles encaissent, leur vitesse en vol, leur taille, et ce qu'elles ont en plus : un `canon`, un `bouclier`, une `mitrailleuse`, des `poings`.
 - **`AMELIORATIONS_STARK`** : les améliorations du magasin (les mini-missiles, le laser des bras, le réacteur).

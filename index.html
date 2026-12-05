@@ -18426,6 +18426,7 @@ function rhabillerBJ() {
   if (!plat) for (const o of b.torse.children) if (o.name === 'accessoire') {
     if (o.geometry === GEO.blason) o.geometry = T.blason; else if (o.position.z > 0.05) o.position.z += bosse(T.B, o.position.x, o.position.y);
   }
+  if (J.ironman?.pieces.length) regivrer(b);   // (son armure d'Iron Man, gelée au premier vol, refaite par un code de triche : elle reste givrée. Seulement avec des pièces d'armure : au chargement, majHeros passe ici avant que le givre existe)
 }
 // Le code INVISIBLE : chaque pièce de g (B.J., ou l'arme qu'il prend en main) devient comme du verre : on la voit à peine, et elle ne fait
 // plus d'ombre. Sa vraie matière est gardée dans avantInvisible : rhabillerBJ la lui rend
@@ -22455,14 +22456,18 @@ const BLANC_GIVRE = new THREE.Color(), ETEINT = new THREE.Color('#26313a');   //
 const geles = [];   // les armures gelées : { h (qui la porte), copies (sa matière → sa copie givrée), cristaux, givre (de 0 à 1), fond, vite }
 function geler(h) {
   const deja = geles.find(G => G.h === h);
-  if (deja) { deja.fond = false; deja.vite = 1; return; }   // (elle regèle avant d'avoir fini de dégeler)
+  if (deja && !deja.brise) { deja.fond = false; deja.vite = 1; return; }   // (elle regèle avant d'avoir fini de dégeler)
+  if (deja) { enleverGivre(deja); geles.splice(geles.indexOf(deja), 1); }   // (brisée, elle n'a plus de cristaux : le givre recommence)
   const G = { h, copies: new Map(), cristaux: [], givre: 0, fond: false, vite: 1 }, armure = new Set(Object.values(cacheIronman)), morceaux = [];
+  // pas de cristaux sur le canon ni le bouclier de la Mark 50 : ils sortent du bras en grandissant, et un cristal posé sur eux à moitié
+  // sortis grandirait avec eux (ils prennent quand même la couleur du givre)
+  const sortent = [h.ironman?.canon, h.ironman?.bouclier].filter(Boolean), dedans = m => { for (let o = m; o; o = o.parent) if (sortent.includes(o)) return true; return false; };
   h.g.updateMatrixWorld(true);
   h.g.traverse(m => {
     if (!m.isMesh || !armure.has(m.material)) return;
     if (!G.copies.has(m.material)) G.copies.set(m.material, m.material.clone());
     m.material = G.copies.get(m.material);
-    if (m.visible && !m.material.isMeshBasicMaterial) morceaux.push(m);
+    if (m.visible && !m.material.isMeshBasicMaterial && !dedans(m)) morceaux.push(m);
   });
   // les cristaux, sur les faces des morceaux (un grand morceau en a plus qu'un petit), à leur place dans le corps : ils suivent ses gestes
   const P = IRONMAN.givre, boite = new THREE.Box3(), dim = V3(), inverse = new THREE.Matrix4(), echelle = V3();
@@ -22481,21 +22486,37 @@ function geler(h) {
     const c = new THREE.Mesh(GEO_CRISTAL, M_CRISTAL), L = P.taille * entre(0.6, 1.4) * h.g.scale.y;   // (sur Iron Monger, plus grand : plus grands)
     c.position.copy(point); c.quaternion.setFromUnitVectors(V3(0, 1, 0), normale); c.rotateY(entre(0, 6.3)); c.rotateX(entre(-0.4, 0.4));
     c.userData = { debut: entre(0, 0.7), taille: V3(L * 0.4 / echelle.x, L / echelle.y, L * 0.4 / echelle.z) };   // (debut : quand il pousse)
+    c.raycast = () => {};   // (les tirs passent à travers : ils touchent l'armure, dessous)
     c.scale.setScalar(0.0001); c.visible = false; parent.add(c); G.cristaux.push(c);
   }
   geles.push(G);
 }
 function degeler(h) { const G = geles.find(G => G.h === h); if (G) G.fond = true; }
-// elle touche le sol encore gelée : la glace vole en éclats (ses cristaux partent dans tous les sens), et le givre s'en va très vite
+// rhabillé pendant le gel (un code de triche tapé au premier vol : ses pièces d'armure sont refaites, avec leur vraie matière) : elles
+// reprennent leur copie givrée (voir rhabillerBJ). Ses cristaux, eux, sont restés accrochés à son corps
+function regivrer(h) {
+  const G = geles.find(G => G.h === h), armure = new Set(Object.values(cacheIronman));
+  if (G) h.g.traverse(m => {
+    if (!m.isMesh || !armure.has(m.material)) return;
+    if (!G.copies.has(m.material)) G.copies.set(m.material, m.material.clone());
+    m.material = G.copies.get(m.material);
+  });
+}
+// elle touche le sol encore gelée : la glace vole en éclats (ses cristaux partent dans tous les sens), et le givre s'en va très vite.
+// Une seule fois : l'écrasement d'Iron Monger qui le met à terre la brise, puis sa défaite n'y revient pas (brise)
 function briser(h) {
   const G = geles.find(G => G.h === h);
-  if (!G) return;
+  if (!G || G.brise) return;
+  // ses cristaux partent de là où il est à cette image (sa place dessinée est encore celle de l'image d'avant : il tombait vite)
+  const p = h === joueurH ? J : personnes.find(q => q.h === h);
+  if (p) h.g.position.set(p.x, p.y, p.z);
+  h.g.updateMatrixWorld(true);
   for (const c of G.cristaux) {
     if (!c.visible) { c.parent?.remove(c); continue; }
     scene.attach(c);   // (il garde sa place, sa taille et son angle)
     lancerDebris(c, V3(entre(-5, 5), entre(2, 7), entre(-5, 5)), entre(0.6, 1.2));
   }
-  G.cristaux = []; G.fond = true; G.vite = 4;
+  G.cristaux = []; G.fond = true; G.vite = 4; G.brise = true;
   bruit(0.6, 7000, 0.35); bip(3200, 1800, 0.25, 'triangle', 0.08);   // la glace qui craque
 }
 function enleverGivre(G) {
