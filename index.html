@@ -3448,10 +3448,10 @@ const TRADUCTIONS = {
     de: 'Du wachst auf der Queensboro-Brücke auf (-100 $): Der Grüne Kobold ist noch da!',
     en: 'You wake up on the Queensboro Bridge (-$100): the Green Goblin is still there!',
     gsw: 'Du wachsch uf de Queensboro-Brugg uf (-100 $): De Grüen Kobold isch immer no da!' },
-  'Alerte à la banque de Brooklyn ! Va voir (point jaune)': {
-    de: 'Alarm in der Bank von Brooklyn! Schau nach (gelber Punkt)',
-    en: 'Alarm at the Brooklyn bank! Go and see (yellow dot)',
-    gsw: 'Alarm i de Bank vo Brooklyn! Gang go luege (gälbe Punkt)' },
+  'Alerte à la banque de Wall Street ! Va voir (point jaune)': {
+    de: 'Alarm in der Bank an der Wall Street! Schau nach (gelber Punkt)',
+    en: 'Alarm at the Wall Street bank! Go and see (yellow dot)',
+    gsw: 'Alarm i de Bank a de Wall Street! Gang go luege (gälbe Punkt)' },
   'Il arrache le coffre de la banque, et grimpe sur la façade d\'en face !': {
     de: 'Er reißt den Tresor aus der Bank und klettert an der Fassade gegenüber hoch!',
     en: 'He rips the vault out of the bank, and climbs the building across the street!',
@@ -3512,6 +3512,7 @@ const TRADUCTIONS = {
     de: 'Du wachst vor der Bank auf (-100 $): Doctor Octopus ist noch da!',
     en: 'You wake up in front of the bank (-$100): Doctor Octopus is still there!',
     gsw: 'Du wachsch vor de Bank uf (-100 $): Doctor Octopus isch immer no da!' },
+  'Tu te réveilles devant la banque (-100 $)': { de: 'Du wachst vor der Bank auf (-100 $)', en: 'You wake up in front of the bank (-$100)', gsw: 'Du wachsch vor de Bank uf (-100 $)' },
   'Docteur Octopus bloque le pont de Brooklyn, et jette les voitures vers le fleuve ! Rattrape-les avec ta toile (G, garde enfoncé). Encore {n}': {
     de: 'Doctor Octopus blockiert die Brooklyn-Brücke und wirft die Autos Richtung Fluss! Fang sie mit deinem Netz (G, gedrückt halten). Noch {n}',
     en: 'Doctor Octopus is blocking the Brooklyn Bridge, and throwing the cars toward the river! Catch them with your web (G, hold it down). {n} left',
@@ -6678,7 +6679,7 @@ const DELOREAN_MXYZPTLK = { nom: 'Mister Mxyzptlk', recompense: 20000, etapes: [
 //    d'enfants au bout de son câble. À 45 m, il lâche les deux : rattrape MJ (touche-la, ou ta toile), et retiens la cabine avec ta toile,
 //    gardée enfoncée, jusqu'à la péniche. L'une touche l'eau : on recommence)
 //  bouffonPont (le combat contre le Bouffon vert, sur le pont, jusqu'au bout : au tapis, il est emballé, et la police l'emmène)
-//  banque (approche-toi de la banque de Brooklyn : Docteur Octopus en sort avec le coffre, et grimpe sur la façade d'en face)
+//  banque (approche-toi de la banque de Wall Street : Docteur Octopus en sort avec le coffre, et grimpe sur la façade d'en face)
 //  octopusBanque (le combat, sur la façade et dans la rue, jusqu'à la moitié de sa vie)
 //  coffre (il lâche le coffre au-dessus de la foule : rattrape-le avec ta toile. Raté : on recommence. Puis il s'enfuit par les toits)
 //  sauverVoitures (sur le pont de Brooklyn, il jette les voitures vers le fleuve : rattrape-les avec ta toile, gardée enfoncée, qui les
@@ -6686,7 +6687,7 @@ const DELOREAN_MXYZPTLK = { nom: 'Mister Mxyzptlk', recompense: 20000, etapes: [
 //  renvoyer (renvoie-lui ses voitures : G tout près d'une voiture, puis lâche G en le regardant. REGLAGES.coupsVoitures coups : il tombe
 //    dans le fleuve)
 //  metro (le métro aérien, à Queensboro Plaza : monte sur le toit du train)
-//  octopusTrain (le combat sur le toit du train, qui va et vient : à 60 % de sa vie, il arrache les freins, et s'en va)
+//  octopusTrain (le combat sur le toit du train, qui va et vient : à 45 % de sa vie, il arrache les freins, et s'en va)
 //  freins (le train fonce vers le bout de la voie : ta toile, gardée enfoncée vers les points jaunes, le freine ; deux toiles, une de
 //    chaque côté, freinent plus. Arrêté : les passagers te portent. Au bout : BOUM, on recommence)
 //  bulle (sur une étape) : une bulle d'aide qui s'ouvre quand l'étape commence (les touches à connaître)
@@ -6770,7 +6771,7 @@ const MISSIONS_NEWYORK = [
   ]},
   // Spider-Man 2 (2004) : Docteur Octopus braque une banque, et Spiderman se bat contre lui sur la façade d'en face, au-dessus de la foule
   { nom: 'Le braquage de la banque', recompense: 35000, etapes: [
-    { type: 'banque', texte: 'Alerte à la banque de Brooklyn ! Va voir (point jaune)' },
+    { type: 'banque', texte: 'Alerte à la banque de Wall Street ! Va voir (point jaune)' },
     { type: 'octopusBanque', texte: 'Docteur Octopus ! Esquive (Ctrl) quand ça picote (ses bras, ce qu\'il te lance), et frappe-le dans la rue. Sur sa façade, ses bras t\'arrachent du mur !',
       bulle: 'Docteur Octopus lève un bras, ou te lance quelque chose ? <b>Ctrl</b> quand ça picote ! Esquivé, son bras se plante dans le sol : il est sonné.' },
     { type: 'coffre', texte: 'Il tient le coffre au-dessus de la foule ! S\'il le lâche, rattrape-le avec ta toile (G)' },
@@ -9827,6 +9828,14 @@ function ajouterCollision(x1, z1, x2, z2, h, y0 = -1000, mur = false) {
       cellules.get(k).push(b);
     }
   return b;   // on peut la couper plus tard (h = -Infinity) : une porte qui s'ouvre
+}
+// enlever pour de bon une boîte de collision (ce qu'une mission a posé, puis enlève : la péniche du pont de Queensboro)
+function retirerCollision(b) {
+  for (let cx = Math.floor(b.x1 / CELL); cx <= Math.floor(b.x2 / CELL); cx++)
+    for (let cz = Math.floor(b.z1 / CELL); cz <= Math.floor(b.z2 / CELL); cz++) {
+      const l = cellules.get(cx * 1000 + cz), k = l ? l.indexOf(b) : -1;
+      if (k >= 0) l.splice(k, 1);
+    }
 }
 function pourBoites(x1, z1, x2, z2, f) {
   for (let cx = Math.floor(x1 / CELL); cx <= Math.floor(x2 / CELL); cx++)
@@ -22977,8 +22986,8 @@ function blesser(p, degats, parJoueur = true) {
   if (p.type === 'coeurMonde' && !machineMonde?.dedans) { if (parJoueur && temps - (p.tProtege ?? -9) > 2.5) { p.tProtege = temps; annonce('', tr('Le rayon de la machine-monde arrête tes coups : entre dedans pour frapper son cœur !'), 2.5); } return; }
   if (p.type === 'mxyzptlk') { if (parJoueur) chatouilleMxy(); return; }   // (Mister Mxyzptlk : rien ne lui fait de mal)
   if (p.type === 'doomsday') degats = degatsDoomsday(p, degats, parJoueur);   // (sans la lance de kryptonite, presque rien)
-  if (p.type === 'octopus' && octopusProtege(p, parJoueur)) return;
-  if (!parJoueur && passantDuPont(p)) return;   // (les passants du pont de Brooklyn, à la mission « L'autoroute aux tentacules » : ce que Docteur Octopus jette ne les blesse pas)   // (Docteur Octopus : seul Spiderman lui fait mal ; à la mission 11, seulement ses voitures renvoyées)
+  if (p.type === 'octopus' && octopusProtege(p, parJoueur)) return;   // (Docteur Octopus : seul Spiderman lui fait mal ; à la mission 11, seulement ses voitures renvoyées)
+  if (!parJoueur && passantDuPont(p)) return;   // (les passants du pont de Brooklyn, à la mission « L'autoroute aux tentacules » : ce que Docteur Octopus jette ne les blesse pas)
   if (p.plancher !== undefined) degats = Math.min(degats, Math.max(0, p.vie - p.plancher));   // (une mission où il s'enfuit à la moitié de sa vie : il ne tombe jamais plus bas)
   if (p.affaibli && !parJoueur) degats = Math.min(degats, Math.max(0, p.vie - fiche(p).vie * 0.25));   // (à la revanche, ni la police ni une voiture qui explose ne l'achèvent : c'est Batman qui finit le travail)
   p.vie -= degats; alerter(p);   // un vigile ou un chien touché : l'alarme sonne ; un membre de gang : tout le gang attaque
@@ -32806,6 +32815,10 @@ function majFigurantSpider(p, dt, d) {
     if (l > 0.3) { p.angle = lerpAngle(p.angle, angleVers(p, F.vers), 6 * dt); F.v = Math.min(F.vite || 1.5, l * 3); p.x += Math.sin(p.angle) * F.v * dt; p.z += Math.cos(p.angle) * F.v * dt; p.y = hauteurSol(p.x, p.z, p.y + 0.6); }
     else { F.vers = null; if (F.arrive) { F.arrive(p); F.arrive = null; } }
   } else if (F.regarde) p.angle = lerpAngle(p.angle, angleVers(p, F.regarde === 'J' ? J : F.regarde), 3 * dt);
+  if (F.rentre && (F.rentre.t -= dt) < 0) { // il redescend dans le train par la trappe du toit (les passagers du métro aérien), et disparaît
+    p.y -= 1.6 * dt; F.pose = null;
+    if (p.y < F.rentre.y - 2.3) { p.supprimer = true; return; }
+  }
   if (!p.h.g.visible) return;
   p.h.g.position.set(p.x, p.y, p.z); p.h.g.rotation.set(0, p.angle, 0);
   const o = F.pose === 'peur' ? { tend: 1, leve: 1.2 + 0.3 * Math.sin(temps * 10 + p.x) } : F.pose === 'acclame' ? { leve: 1.6 + 0.4 * Math.sin(temps * 9 + p.z) } : F.pose === 'arme' ? { arme: true } : {};
@@ -34624,7 +34637,8 @@ function placerVoitureTenue(v, c, q) {
 // p.octo : plan, ce qu'il fait : 'sol' (dans la rue, sur un pont ; sur le toit du métro : P, la plateforme qui le porte), 'monte' (il va
 // jusqu'à la façade W, et y grimpe), 'mur' (accroché à la façade), 'descend' (il saute dans la rue), 'scene' (une mission le fait bouger
 // elle-même), 'tombe' (dans le fleuve) ; attaque : 'frappe', 'lance', 'arrache' ; porte : ce que tient sa pince droite (le coffre de la
-// banque). Missions 10, 11 et 12 (il revient aux missions 13 et 18) ---
+// banque) ; combat : l'étape de son combat a commencé (il se bat, même quand ta mort a calmé tout le monde). Missions 10, 11 et 12 (il
+// revient aux missions 13 et 18) ---
 const formesOctopus = () => formePartagee('Octopus', () => {
   const doigt = k => new THREE.BoxGeometry(0.05, 0.05, 0.36).translate(0, 0, 0.18).rotateX(-0.45).translate(0, 0.07, 0.04).rotateZ(k * Math.PI * 2 / 3);
   return { manteau: new THREE.CylinderGeometry(0.25, 0.37, 0.74, 12, 1, true), verre: new THREE.CylinderGeometry(0.036, 0.036, 0.02, 12).rotateX(Math.PI / 2),
@@ -34728,7 +34742,7 @@ function majOctopus(p, dt, d) {
   O.t += dt; O.cd -= dt; p.touche = Math.max(0, (p.touche || 0) - dt); p.sonne = Math.max(0, (p.sonne || 0) - dt);
   if (p.pris) { p.pris.reste = Math.min(p.pris.reste, E.pris); if ((p.pris.reste -= dt) <= 0) { liberer(p); if (d < 40) annonce('', tr('Ses bras arrachent ta toile !'), 1.5); } }   // (collé par ta toile : ses bras l'arrachent vite)
   const d3 = Math.hypot(J.x - p.x, J.y - p.y - (O.plan === 'mur' ? 0 : 0.5), J.z - p.z), libre = !p.pris && !(p.sonne > 0);
-  const combat = p.alerte && !p.invincible && !J.mort && !figeSpider && !noirSpiderman;
+  const combat = (p.alerte || O.combat) && !p.invincible && !J.mort && !figeSpider && !noirSpiderman;   // (O.combat : l'étape de son combat a commencé ; même après ta mort, il se bat)
   if (!libre && O.attaque) lacherOcto(p);
   let vitesse = 0, vise = angleVers(p, J);
   switch (O.plan) {
@@ -35020,7 +35034,7 @@ function nettoyerPont(M) {
   if (M.mj && !M.mj.supprimer) { if (M.mj.pont?.fil) scene.remove(M.mj.pont.fil); M.mj.supprimer = true; }
   if (M.cab) scene.remove(M.cab.g);
   if (M.cable) scene.remove(M.cable);
-  if (M.peniche) { scene.remove(M.peniche.g); M.peniche.boite.h = M.peniche.boite2.h = -Infinity; }
+  if (M.peniche) { scene.remove(M.peniche.g); retirerCollision(M.peniche.boite); retirerCollision(M.peniche.boite2); }
   if (M.ligne) M.ligne.cachee = false;
   M.p = M.mj = M.cab = M.cable = M.peniche = M.ligne = null;
 }
@@ -35039,11 +35053,11 @@ function majPont(dt) {
   if (M.phase === 'chute') {
     const G = M.mj.pont, c = M.cab;
     if (G.etat === 'eau' || c.etat === 'eau') {
-      M.phase = 'rate'; M.t = 0; bip(400, 150, 0.5, 'square', 0.1);
-      annonce(tr('RATÉ...'), tr(G.etat === 'eau' ? 'MJ est tombée dans le fleuve (on la repêche, trempée). On recommence !' : 'La cabine est tombée dans le fleuve (on repêche les enfants, trempés). On recommence !'), 3);
+      M.phase = 'rate'; M.t = 0;
+      if (!J.mort) { bip(400, 150, 0.5, 'square', 0.1); annonce(tr('RATÉ...'), tr(G.etat === 'eau' ? 'MJ est tombée dans le fleuve (on la repêche, trempée). On recommence !' : 'La cabine est tombée dans le fleuve (on repêche les enfants, trempés). On recommence !'), 3); }
     } else if (G.etat === 'sauvee' && c.etat === 'posee') { M.phase = 'sauves'; M.t = 0; annonce(tr('TOUT LE MONDE EST SAUVÉ !'), tr('MJ et les enfants sont sains et saufs'), 3); bip(700, 1400, 0.4, 'sine', 0.15); actionPhoto(80, true); }
   }
-  if (M.phase === 'rate' && M.t > 2.5 && !noirSpiderman) noirSpider('Raté... On recommence !', remettrePont);
+  if (M.phase === 'rate' && M.t > 2.5 && !noirSpiderman && !J.mort) noirSpider('Raté... On recommence !', remettrePont);   // (mort : le réveil remet déjà tout en place)
   // tombé dans le fleuve : il remonte sur le pont
   if (J.nage && !J.mort && !noirSpiderman) {
     if ((M.nage = (M.nage || 0) + dt) > 2) { const q = pointDuPont(J); Object.assign(J, { x: q.x, z: q.z, y: q.y + 0.05, vy: 0, sol: true, nage: false, lance: null, balance: null, mur: null }); M.nage = 0; annonce('', tr('Tu remontes sur le pont.'), 2); }
@@ -35094,7 +35108,7 @@ function majMJPont(p, dt) {
 }
 function rattraperMJ(p) {
   const G = p.pont;
-  if (G.etat !== 'tombe') return;
+  if (G.etat !== 'tombe' || !pontMission) return;
   Object.assign(G, { etat: 'tenue', s: 0, de: V3(p.x, p.y, p.z), vers: { ...pontMission.posMJ } });
   G.fil = new THREE.Mesh(GEO_BALLE, M_FIL); G.fil.raycast = () => {}; scene.add(G.fil);
   annonce('', tr('MJ est rattrapée ! Maintenant, la cabine : G, et garde enfoncé !'), 2.5); bip(800, 1300, 0.2, 'sine', 0.12);
@@ -35151,12 +35165,16 @@ function finirQueensboro(suite) {
   M.p = null;
   if (M.cable) { scene.remove(M.cable); M.cable = null; }
   if (M.mj?.pont?.fil) { scene.remove(M.mj.pont.fil); M.mj.pont.fil = null; }
+  // (un code MISSION pendant qu'elles tombent : MJ se retrouve sur le pont, et la cabine sur la péniche, tout de suite)
+  if (M.mj && !M.mj.supprimer && M.mj.pont.etat !== 'sauvee') { Object.assign(M.mj, { x: M.posMJ.x, y: M.posMJ.y, z: M.posMJ.z }); Object.assign(M.mj.pont, { etat: 'sauvee', t: 9, vy: 0 }); }
+  const c = M.cab, B = M.peniche;
+  if (c && B && c.etat !== 'posee') { Object.assign(c, { etat: 'posee', x: B.x, y: B.y, z: B.z, vy: 0, tenir: null }); c.g.position.set(c.x, c.y, c.z); c.g.rotation.set(0, M.rotCab, 0); }
   pontMission = null;
   const pile = M.pile, enlever = () => nettoyerPont(M);
   if (!pile || loinDe(pile, 220) || horsDeVue(pile)) enlever(); else { remettrePlusTard(() => loinDe(pile, 260) || (loinDe(pile, 120) && horsDeVue(pile)), enlever); aRemettre.at(-1).pont = true; }
 }
 
-// --- 10. Le braquage de la banque : Docteur Octopus sort de la banque de Brooklyn (BOUM !) avec le coffre dans sa pince droite, traverse la
+// --- 10. Le braquage de la banque : Docteur Octopus sort de la banque de Wall Street (BOUM !) avec le coffre dans sa pince droite, traverse la
 // rue, et grimpe sur la façade d'en face. Le combat, sur le mur et dans la rue : il lance des voitures, des bancs, des lampadaires, et ses
 // bras t'arrachent du mur. À la moitié de sa vie (p.plancher : jamais plus bas), il tient le coffre au-dessus de la foule... et le lâche
 // (REGLAGES.chuteCoffre) : ta toile le rattrape, et il descend doucement au bout de ta toile. Sinon, on recommence. Puis il s'enfuit par
@@ -35171,7 +35189,7 @@ function commencerBanque(et) {
   if (!M.p || M.p.supprimer) sortieOcto(M, true);
   const p = M.p, O = p.octo;
   if (et.type === 'octopusBanque') {
-    p.alerte = true; p.invincible = false; p.plancher = fiche(p).vie * 0.5; p.vie = Math.max(p.vie, p.plancher + 1);
+    p.alerte = O.combat = true; p.invincible = false; p.plancher = fiche(p).vie * 0.5; p.vie = Math.max(p.vie, p.plancher + 1);
     M.phase = 'combat'; M.t = 0;
     annonce(tr('DOCTEUR OCTOPUS !'), tr('« Cet argent servira à ma grande œuvre ! Va-t\'en, petite araignée ! »'), 4);
   }
@@ -35231,9 +35249,9 @@ function majCoffreBanque(dt) {
   }
   if (C.etat === 'tombe') {
     C.vy = Math.max(C.vy - R_.gravite * dt, -R_.chuteCoffre); C.y += C.vy * dt;
-    if (C.y - 0.55 < W.y + 2.4) { C.etat = 'rate'; C.t = 0; annonce(tr('RATÉ...'), tr('Le coffre a failli écraser la foule ! On recommence.'), 3); bip(400, 150, 0.5, 'square', 0.1); }
+    if (C.y - 0.55 < W.y + 2.4) { C.etat = 'rate'; C.t = 0; if (!J.mort) { annonce(tr('RATÉ...'), tr('Le coffre a failli écraser la foule ! On recommence.'), 3); bip(400, 150, 0.5, 'square', 0.1); } }
   }
-  if (C.etat === 'rate' && C.t > 1.5 && !noirSpiderman) noirSpider('Raté... On recommence !', () => { allerAuCoffre(M); M.p.octo.t = 1.2; });
+  if (C.etat === 'rate' && C.t > 1.5 && !noirSpiderman && !J.mort) noirSpider('Raté... On recommence !', () => { allerAuCoffre(M); M.p.octo.t = 1.2; });
   if (C.etat === 'tenu') { // au bout de ta toile, il descend doucement, un peu plus loin que la foule
     const sol = hauteurSol(C.x, C.z, C.y) + 0.55, vers = surMur(W, (W.a + W.b) / 2, 0, 11), l = Math.hypot(vers.x - C.x, vers.z - C.z);
     if (l > 0.05) { C.x += (vers.x - C.x) / l * Math.min(l, 1.5 * dt); C.z += (vers.z - C.z) / l * Math.min(l, 1.5 * dt); }
@@ -35297,8 +35315,21 @@ const milieuBrooklyn = () => { const G = grandPont, m = G.route[Math.round((G.de
 function voitureBouchon(M, x, file) {
   const C = M.C, t = typeNomme(VOITURES_BOUCHON[M.bouchon.length % VOITURES_BOUCHON.length]) || typeAuHasard();
   const v = creerVoiture(x, C.z + file * 2.2, file > 0 ? -Math.PI / 2 : Math.PI / 2, false, t);
-  v.mission = true; v.missionK = missionIndex; vehiculesMission.push(v); M.bouchon.push(v);
+  v.mission = true; v.missionK = missionIndex; v.bouchonNY = true; vehiculesMission.push(v); M.bouchon.push(v);
   return v;
+}
+// une place libre dans l'embouteillage : aucune voiture à moins de 6 m dans la même file, ni Spiderman, ni Docteur Octopus tout près
+function placeBouchon(M, x, file) {
+  const C = M.C, z = C.z + file * 2.2;
+  if (Math.hypot(J.x - x, J.z - z) < 5 || (M.p && !M.p.supprimer && Math.hypot(M.p.x - x, M.p.z - z) < 5)) return false;
+  return !voitures.some(v => !v.supprimer && Math.abs(v.x - x) < 6 && Math.abs(v.z - z) < 1.8 && Math.abs(v.y - C.y) < 3);
+}
+// une voiture de plus dans l'embouteillage, à la première place libre (de x, tous les 7 m vers le sens s ; ou n'importe où : s = 0)
+const PLACES_BOUCHON = [-40, -33, -26, -19, -12, 12, 19, 26, 33, 40];
+function renfortBouchon(M, x, s) {
+  const C = M.C, places = s ? [0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => clamp(x + s * k * 7, C.x - 45, C.x + 45)) : PLACES_BOUCHON.map(dx => C.x + dx).sort(() => Math.random() - 0.5);
+  for (const xx of places) for (const f of Math.random() < 0.5 ? [-1, 1] : [1, -1]) if (placeBouchon(M, xx, f)) return voitureBouchon(M, xx, f);
+  return null;
 }
 // les voitures de l'embouteillage dont il peut se servir (ou toi) : sur le pont, pas en l'air, pas cassées
 // les passants du pont de Brooklyn, pendant la mission : les voitures qu'il jette, celles qu'on lui renvoie (et ce qu'elles cognent) ne les
@@ -35316,10 +35347,12 @@ function commencerAutoroute(et) {
     const p = M.p = creerOcto(C.x, C.z, C.y, -Math.PI / 2, { objets: false, voituresMission: true });
     p.zone = [C.x - 22, C.z - 3.6, C.x + 22, C.z + 3.6]; p.invincible = true; p.alerte = false;
   }
-  if (!voituresDuPont(M).length) { M.bouchon = []; for (const dx of [-40, -33, -26, -19, -12, 12, 19, 26, 33, 40]) for (const f of [-1, 1]) if (Math.random() < 0.75) voitureBouchon(M, C.x + dx + entre(-1, 1), f); }
+  // (le code MISSION11 en pleine mission : l'embouteillage d'avant est encore là, il le reprend, au lieu d'en poser un deuxième dedans)
+  if (!M.bouchon.length) M.bouchon = vehiculesMission.filter(v => v.bouchonNY && !v.supprimer && v.missionK === missionIndex);
+  if (!voituresDuPont(M).length) for (const dx of PLACES_BOUCHON) for (const f of [-1, 1]) { const x = C.x + dx + entre(-1, 1); if (Math.random() < 0.75 && placeBouchon(M, x, f)) voitureBouchon(M, x, f); }
   if (et.type === 'sauverVoitures') { M.phase = 'attente'; M.sauvees = 0; M.cd = 1.5; }
   if (et.type === 'renvoyer') { // à toi de lui renvoyer ses voitures
-    const p = M.p; Object.assign(p, { alerte: true, invincible: false, parVoitures: true, vie: fiche(p).vie }); p.octo.cd = 2.5;
+    const p = M.p; Object.assign(p, { alerte: true, invincible: false, parVoitures: true, vie: fiche(p).vie }); p.octo.cd = 2.5; p.octo.combat = true;
     M.phase = 'combat'; M.coups = 0; M.t = 0;
     annonce(tr('DOCTEUR OCTOPUS :'), tr('« Assez joué ! Voyons si tu attrapes celle-là ! »'), 3.5);
   }
@@ -35332,6 +35365,10 @@ function majAutoroute(dt) {
   if (M.phase === 'jette' || M.phase === 'rate') { // il jette les voitures une par une, par-dessus le garde-fou
     p.angle = lerpAngle(p.angle, angleVers(p, J), 3 * dt);
     if (M.phase === 'rate' && M.t > 3) { M.phase = 'jette'; M.cd = 1.5; }
+    if ((M.tRenfort = (M.tRenfort || 0) - dt) <= 0) { // (beaucoup de voitures tombées à l'eau : il en arrive d'autres, pour qu'il en reste au moins 4)
+      M.tRenfort = 1.5;
+      if (voituresDuPont(M).length < 4) renfortBouchon(M, 0, 0);
+    }
     if (M.phase === 'jette' && !M.volee && M.cd <= 0 && !p.octo.attaque && M.sauvees < R_.voituresASauver && !J.mort && !noirSpiderman && dist(p, J) < 80) {
       const v = voituresDuPont(M).sort((a, b) => dist(a, p) - dist(b, p))[0];
       if (v) {
@@ -35341,14 +35378,23 @@ function majAutoroute(dt) {
       } else M.cd = 1;
     }
   }
-  if (M.phase === 'combat') { // les voitures : il en reste toujours au moins 6 près de lui
+  if (M.phase === 'combat') { // les voitures : il en reste toujours au moins 6 près de lui, et 2 près de Spiderman (entre lui et Docteur Octopus)
     if ((M.tRenfort = (M.tRenfort || 0) - dt) <= 0) {
       M.tRenfort = 1.5;
-      const l = voituresDuPont(M).filter(v => dist(v, p) < 40);
-      if (l.length < 6) { const s = Math.sign(p.x - J.x) || 1; voitureBouchon(M, clamp(p.x + s * entre(14, 30), C.x - 45, C.x + 45), Math.random() < 0.5 ? -1 : 1); }
+      const l = voituresDuPont(M), s = Math.sign(p.x - J.x) || 1;
+      if (l.filter(v => dist(v, p) < 40).length < 6 || l.filter(v => dist(v, J) < 20).length < 2) renfortBouchon(M, J.x + s * 8, s);
     }
   }
   if (M.volee && M.volee.supprimer) M.volee = null;
+  // tombé dans le fleuve (un coup de bras, une voiture, un saut raté) : il remonte sur le pont, au milieu (pas tout contre Docteur Octopus)
+  if (J.nage && !J.mort && !noirSpiderman && Math.hypot(J.x - C.x, J.z - C.z) < 150) {
+    if ((M.nage = (M.nage || 0) + dt) > 2) {
+      const q = pointDuPont(J, grandPont);
+      if (Math.hypot(q.x - p.x, q.z - p.z) < 8) { const s = Math.sign(q.x - p.x) || -1; Object.assign(q, pointDuPont({ x: p.x + s * 9, z: C.z }, grandPont)); }
+      Object.assign(J, { x: q.x, z: q.z, y: q.y + 0.05, vy: 0, sol: true, nage: false, lance: null, balance: null, mur: null }); J.lacet = J.angleCorps = angleVers(J, p);
+      M.nage = 0; annonce('', tr('Tu remontes sur le pont.'), 2);
+    }
+  } else M.nage = 0;
 }
 // la voiture qu'il jette part en cloche par-dessus le garde-fou (cote : de quel côté du pont), puis retombe doucement vers le fleuve
 function jeterAuFleuve(M, v, cote) {
@@ -35406,6 +35452,8 @@ function toileAutoroute(souris) {
   }
   if (et?.type === 'renvoyer' && !J.prise) {
     const o = voituresDuPont(M).filter(o => Math.hypot(o.x - J.x, o.y - J.y, o.z - J.z) < 22).sort((a, b) => dist(a, J) - dist(b, J))[0];
+    const surLePont = J.sol && Math.abs(J.y - M.C.y) < 2.5 && Math.abs(J.z - M.C.z) < 8;
+    if (!o && !surLePont) return false;   // (loin des voitures, hors du pont : sa toile de tous les jours, pour se balancer)
     if (!o) { annonce('', tr('Approche-toi d\'une voiture (à moins de 22 m), puis G !'), 1.5); return true; }
     thwip(); fil(V3(J.x, J.y + 1.5, J.z), V3(o.x, o.y + 1, o.z)); attraper(o, souris);
     if (J.prise) { o.faute = false; annonce('', tr('Elle tourne ! Regarde Docteur Octopus, et lâche G'), 2); }   // (sur le pont fermé, ce qu'elle cogne n'est pas ta faute : pas d'amende)
@@ -35475,6 +35523,7 @@ function commencerMetro(et) {
   const T = M.T ||= lignes.find(L => L.style === 'metro');
   if (!T) return;
   if (!M.P) { // le train : la mission le conduit, et son toit porte Spiderman (et Docteur Octopus)
+    T.finAttente?.();   // (le train attendait que Spiderman descende de son toit, après la mission : on enlève l'ancien toit)
     if (J.monorail?.t === T) J.monorail = null;
     T.mission = conduireMetro; T.s = S_NAVETTE[0]; T.v = 0;
     const L = boutTrain(T);
@@ -35488,7 +35537,7 @@ function commencerMetro(et) {
   if (et.type === 'metro') { M.phase = 'attente'; M.t = 0; }
   if (et.type === 'octopusTrain') {
     if (!surLeTrain(4)) mettreSurLeTrain(M);
-    const p = M.p; Object.assign(p, { alerte: true, invincible: false }); p.plancher = fiche(p).vie * 0.45; p.vie = Math.max(p.vie, p.plancher + 1); p.octo.cd = 1.5;
+    const p = M.p; Object.assign(p, { alerte: true, invincible: false }); p.plancher = fiche(p).vie * 0.45; p.vie = Math.max(p.vie, p.plancher + 1); p.octo.cd = 1.5; p.octo.combat = true;
     M.phase = 'combat'; M.t = 0;
     annonce(tr('DOCTEUR OCTOPUS !'), tr('« Ce train ne s\'arrêtera qu\'au bout de la voie... avec toi dessus ! »'), 4);
   }
@@ -35626,26 +35675,41 @@ function majMetro(dt) {
     if (M.t > 4.5) {
       M.phase = 'fini'; figeSpider = false;
       const q = dePlateforme(P, 0, M.porte.lz + 2.5); Object.assign(J, { x: q.x, z: q.z, y: M.porte.y, sol: true }); joueurH.g.rotation.set(0, J.angleCorps, 0);
-      renvoyerFigurants(M.passagers);
+      rentrerPassagers(M);
     }
   }
+}
+// les passagers redescendent dans le train, l'un après l'autre
+function rentrerPassagers(M) {
+  (M.passagers || []).forEach((p, k) => {
+    if (!p.supprimer && !p.spider.rentre) p.spider.rentre = { t: 0.4 + k * 0.35, y: p.y };
+    const i = figurantsSpider.indexOf(p); if (i >= 0) figurantsSpider.splice(i, 1);
+  });
 }
 function finirMetro(suite) {
   const M = metroMission;
   if (!M || TYPES_METRO.includes(suite?.type)) return;
   enleverToilesMetro(M);
   if (M.p && !M.p.supprimer) M.p.supprimer = true;
-  if (M.P) { if (J.surBase === M.P) J.surBase = null; retirerPlateforme(M.P); }
   if (M.ancresM) jeterGroupe(M.ancresM);
   if (M.poteaux) jeterGroupe(M.poteaux);
-  if (M.passagers) renvoyerFigurants(M.passagers);
-  if (M.phase === 'porte') { figeSpider = false; joueurH.g.rotation.set(0, J.angleCorps, 0); }
-  const T = M.T;
-  if (T) { // il reprend son service : vers la gare suivante
-    T.mission = null; T.v = 0; T.attente = 2; T.sens = 1;
-    let k = -1; T.gares.forEach((g, i) => { if (g.s <= T.s + 0.5) k = i; }); T.cible = k;
+  if (M.phase === 'porte') { // (porté par les passagers : il se remet debout sur le toit)
+    figeSpider = false; joueurH.g.rotation.set(0, J.angleCorps, 0);
+    const q = dePlateforme(M.P, 0, M.porte.lz + 2.5); Object.assign(J, { x: q.x, z: q.z, y: M.porte.y, vy: 0, sol: true });
   }
+  rentrerPassagers(M);
   metroMission = null;
+  const T = M.T, P = M.P, passagers = M.passagers || [];
+  // le train reprend son service, vers la gare suivante ; mais tant que Spiderman est sur son toit (ou un passager), il attend
+  const reprendre = () => {
+    if (P) { if (J.surBase === P) J.surBase = null; retirerPlateforme(P); }
+    if (!T) return;
+    T.mission = T.finAttente = null; T.v = 0; T.attente = 2; T.sens = 1;
+    let k = -1; T.gares.forEach((g, i) => { if (g.s <= T.s + 0.5) k = i; }); T.cible = k;
+  };
+  if (!T || !P) { reprendre(); return; }
+  T.v = 0; T.finAttente = reprendre;
+  T.mission = T => { T.v = 0; if ((surPlateforme(P, J, 4) && !J.mort) || passagers.some(p => !p.supprimer)) return; reprendre(); };
 }
 // --- les étapes de Spiderman, dans la machinerie des missions (voir commencerEtape, majEtape, finirEtape, etapeFinie, cibleMission,
 // texteEtape, action, tirer, accrocher, mourir, reapparaitre) ---
@@ -35946,8 +36010,9 @@ function reveilMissions5a8(et) {
   }
   return null;
 }
-// (missions 9 à 12) sur le pont de Queensboro (MJ et la cabine retournent dans les mains du Bouffon) ; devant la banque (le coffre, s'il
-// tombait, retourne dans sa pince) ; sur le pont de Brooklyn ; sur le toit du métro aérien (le train fou repart de plus loin)
+// (missions 9 à 12) sur le pont de Queensboro (MJ et la cabine retournent dans les mains du Bouffon) ; dans la rue, devant les marches de
+// la banque (le coffre, s'il tombait, retourne dans sa pince) ; sur le pont de Brooklyn ; sur le toit du métro aérien (le train fou repart
+// de plus loin)
 function reveilMissions9a12(et) {
   const t = et?.type;
   if (TYPES_PONT.includes(t) && pontMission?.depart) {
@@ -35957,7 +36022,7 @@ function reveilMissions9a12(et) {
   }
   if (TYPES_BANQUE.includes(t) && banqueMission) {
     const B = banqueNY.porte;
-    return { x: B.x, z: B.z + 6, y: banqueNY.y, angle: 0, texte: 'Tu te réveilles devant la banque (-100 $) : Docteur Octopus est encore là !',
+    return { x: B.x, z: B.z + 12, y: banqueNY.y, angle: 0, texte: banqueMission.phase === 'attente' ? 'Tu te réveilles devant la banque (-100 $)' : 'Tu te réveilles devant la banque (-100 $) : Docteur Octopus est encore là !',   // (avant le BOUM, il n'est pas encore sorti)
       apres: () => { const M = banqueMission; if (M?.phase === 'coffre' && M.p && !M.p.supprimer && ['porte', 'tombe', 'rate'].includes(M.coffre?.etat)) allerAuCoffre(M); } };
   }
   if (TYPES_AUTOROUTE.includes(t) && autorouteMission) { const C = autorouteMission.C; return { x: C.x - 45, z: C.z, y: C.y, angle: Math.PI / 2, texte: 'Tu te réveilles sur le pont de Brooklyn (-100 $) : Docteur Octopus est encore là !' }; }
