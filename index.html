@@ -23574,6 +23574,12 @@ function emporter() {
 }
 // la voiture où il était debout ne le porte plus (elle part en accident, elle coule...) : il est lancé avec la vitesse qu'elle avait
 function lanceParVoiture(v) { const u = vitesseDe(v); J.lance = { vx: u.x, vz: u.z, voiture: true }; J.sol = false; J.surVoiture = null; }
+// il est debout sur la voiture v (à pied, ou Superman qui vient de s'y poser) : où il est sur elle, vu de la voiture, et à quel moment.
+// Elle l'emporte quand elle avance (voir emporter)
+function poserSurVoiture(v) {
+  const dx = J.x - v.x, dz = J.z - v.z, ca = Math.cos(v.angle), sa = Math.sin(v.angle);
+  J.surVoiture = { v, lx: dx * ca - dz * sa, lz: dx * sa + dz * ca, a: v.angle, y: v.y, t: temps };
+}
 
 // =====================================================================
 //  Mise à jour du joueur
@@ -23679,11 +23685,7 @@ function majJoueur(dt) {
     }
     else if (J.y > hs + 0.05) J.sol = false;   // il quitte le sol : un saut, une marche qui descend, le bord d'un toit
   }
-  // debout sur une voiture : où il est sur elle (elle l'emporte quand elle avance : voir emporter)
-  if (J.sol && voiture) {
-    const dx = J.x - voiture.x, dz = J.z - voiture.z, ca = Math.cos(voiture.angle), sa = Math.sin(voiture.angle);
-    J.surVoiture = { v: voiture, lx: dx * ca - dz * sa, lz: dx * sa + dz * ca, a: voiture.angle, y: voiture.y, t: temps };
-  } else J.surVoiture = null;
+  if (J.sol && voiture) poserSurVoiture(voiture); else J.surVoiture = null;   // (debout sur une voiture : elle l'emporte)
   // on bouscule les passants : en marchant, on les pousse et ils vacillent (pas contre un mur) ; en courant, on les renverse (pas le Kommandant ni Hitler)
   for (const p of personnes) {
     if (p.vie <= 0 || p.vol || p.releve !== undefined || p.h.chien || Math.abs(p.y - J.y) > (p.lourd ? 4 : 1)) continue;
@@ -24062,7 +24064,7 @@ const angleLooping = f => f.looping ? f.looping.sens * f.looping.a : 0;   // de 
 // chaque appui sur Maj aller plus vite (quand il s'arrête, il repart à la vitesse normale). En gardant Maj enfoncé : les figures (voir figuresVol).
 // Il se penche dans le sens où il va, le poing droit en avant ; sur place, il flotte debout.
 // Pour tirer (ou viser), il sort son arme, se tourne vers le viseur et tend les bras dans cette direction.
-// S'il touche le sol, un toit ou l'eau en descendant, il se pose sans se faire mal
+// S'il touche le sol, un toit, une voiture ou l'eau en descendant, il se pose sans se faire mal
 function superman(dt) {
   const f = J.superman, maj = touche('ShiftLeft', 'ShiftRight');
   const cote = touche('KeyD', 'ArrowRight') - touche('KeyA', 'ArrowLeft'), haut = touche('Space') - touche('KeyC', 'ControlLeft', 'ControlRight');
@@ -24087,13 +24089,15 @@ function superman(dt) {
   const avant = { x: J.x, z: J.z }, taille = tailleHeros();
   J.x += f.vx * dt; J.y += J.vy * dt; J.z += f.vz * dt;
   resoudre(J, 0.35 * taille, 1.7 * taille, avant);
-  const hs = hauteurSol(J.x, J.z, J.y), sol = hs < EAU - 1.3 ? EAU - 1.25 : hs;   // au-dessus de l'eau profonde, il se pose sur l'eau (et nage)
+  const terre = hauteurSol(J.x, J.z, J.y), dessus = solVoitures(J.x, J.z, J.y, PASMAX), voiture = dessus > terre ? voitureSous : null;   // (le dessus d'une voiture : son toit, son capot...)
+  const hs = Math.max(terre, dessus), sol = hs < EAU - 1.3 ? EAU - 1.25 : hs;   // au-dessus de l'eau profonde, il se pose sur l'eau (et nage)
   if (J.y <= sol) {
     J.y = sol;
     if (J.vy < 0 && !L) { // il se pose en pliant les genoux. Avec le code SUPERMAN ou DIEU, en piqué, il écrase tout, comme en tombant (voir retomber)
       const choc = -J.vy;   // (en plein looping, il ne se pose pas : il glisse sur le sol et finit sa boucle)
       J.superman = null; J.vy = 0; J.atterri = Math.min(1, choc / 14);
-      if (sol === hs && pouvoir('ecrase')) retomber(choc, f.vx, f.vz);
+      if (voiture) poserSurVoiture(voiture);   // sur une voiture, il se pose en douceur, même en piqué (il ne l'écrase pas) : si elle roule, elle l'emporte
+      else if (sol === hs && pouvoir('ecrase')) retomber(choc, f.vx, f.vz);
       return;
     }
   }

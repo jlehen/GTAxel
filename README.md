@@ -280,7 +280,7 @@ Le code `SUPERMAN` t'habille en Superman, avec une cape qui flotte au vent. **F*
 - Lâche toutes les touches pour t'arrêter et repartir doucement.
 - **Les figures** : garde **Maj** enfoncé. Avec Q ou D, tu fais un **tonneau** (tu tournes sur toi-même) ; avec Espace, un **looping** (avec C, un looping vers le bas) : plus tu voles vite, plus la boucle est grande. Garde les touches pour enchaîner les tours ; lâche-les, et tu finis ton tour.
 - **Clic gauche** : tirer en volant (pas les coups de poing).
-- **Se poser** : descends jusqu'au sol, sur un toit ou dans l'eau, pour te poser en douceur.
+- **Se poser** : descends jusqu'au sol, sur un toit, sur une voiture (même une voiture qui roule : elle t'emporte !) ou dans l'eau, pour te poser en douceur.
 
 Le code te donne aussi deux super-pouvoirs :
 
