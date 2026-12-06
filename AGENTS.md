@@ -26,3 +26,31 @@ GTAxel est un jeu 3D dans le navigateur, entièrement contenu dans `index.html`.
    Pour n'en oublier aucun : `grep -n -i mission README.md`.
 
 Une modification n'est pas terminée tant que `DESIGN.md` ne correspond pas au code.
+
+## Messages de commit
+
+Git prend comme titre tout le premier paragraphe du message, jusqu'à la première ligne vide. C'est ce titre qu'affichent `git log --oneline` et la liste des commits sur GitHub : il doit se lire d'un coup d'œil.
+
+1. **Le titre** : une seule ligne de 72 caractères au plus, qui dit ce qui change dans le jeu, sans point à la fin. Par exemple : « Superman pique la tête la première en volant vers le bas ».
+2. **Une ligne vide.**
+3. **Le corps** : ce qui a changé et pourquoi, puis comment tu l'as vérifié. Coupe les lignes à 72 caractères, avec une ligne vide entre les paragraphes. Reste bref : le détail des règles et des chiffres est déjà dans `DESIGN.md`, et le compte rendu complet des essais va dans ton rapport, pas dans le commit. Une dizaine de lignes suffit en général.
+
+Pour une fusion, le titre dit ce qu'elle apporte (« Fusion du chapitre 5, New York ») et le corps donne le nom de la branche et le nombre de commits.
+
+Pour écrire un message sur plusieurs lignes, mets-le dans un fichier et passe-le avec `git commit -F <fichier>`, ou donne un `-m` par paragraphe.
+
+Exemple :
+
+```
+Superman pique la tête la première en volant vers le bas
+
+En descendant, il restait couché à l'horizontale : la bascule du
+corps ne regardait que la montée. Il se couche maintenant dans le
+sens où il va, et se redresse juste avant de toucher le sol.
+Iron Man, Zod et Faora volent avec la même fonction.
+
+Vérifié dans Chromium sans écran : 135° en piqué à 45° (90° avant),
+3° en touchant le sol, aucune erreur de page.
+```
+
+Si tu trouves dans l'historique des messages écrits en un seul long paragraphe, ne les imite pas : c'est justement ce que cette consigne corrige.
