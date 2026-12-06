@@ -608,7 +608,7 @@ const CHAPITRES = [
     'Tu es un héros : la police est de ton côté. Mais attention aux passants : dès la 3e victime, une amende !',
     '<b>{super}</b> ne tue jamais : les méchants que tu bats finissent emballés dans ta toile, et la police vient les chercher. Un passant assommé se relève... mais il compte quand même !',
     'La police t\'appelle quand des voyous braquent un magasin : suis le <b>point rouge</b> et arrête-les, pour une prime !',
-    "Suis le <b>point jaune</b> : tes missions t'attendent. À la fin, Mysterio a caché la DeLorean dans son studio (<b>♠</b> sur la carte) : retrouve-la, puis tiens 88 miles à l'heure pendant 3 secondes.",
+    "Suis le <b>point jaune</b> : tes missions t'attendent. À la fin, Mysterio a caché la DeLorean dans son studio (<b>♠</b> sur la carte) : ton sens d'araignée trouvera ses drones cachés. Puis tiens 88 miles à l'heure pendant 3 secondes.",
   ]},
 ];
 
@@ -1625,10 +1625,10 @@ const TRADUCTIONS = {
     de: 'U-Bahn und Seilbahn: Steig mit <b>E</b> ein, an einer Station (<b>M</b> und <b>T</b> auf der Karte). Im Sanctum von Doctor Strange (<b>☼</b>) geh in ein Portal: Es bringt dich woandershin!',
     en: 'The subway and the tramway: get on with <b>E</b>, at a station (<b>M</b> and <b>T</b> on the map). At Doctor Strange\'s Sanctum (<b>☼</b>), walk into a portal: it takes you somewhere else!',
     gsw: 'U-Bahn und Seilbahn: Stiig mit <b>E</b> ii, anere Station (<b>M</b> und <b>T</b> uf de Charte). Im Sanctum vom Doctor Strange (<b>☼</b>) lauf in es Portal: Es bringt di anderswo hii!' },
-  "Suis le <b>point jaune</b> : tes missions t'attendent. À la fin, Mysterio a caché la DeLorean dans son studio (<b>♠</b> sur la carte) : retrouve-la, puis tiens 88 miles à l'heure pendant 3 secondes.": {
-    de: 'Folge dem <b>gelben Punkt</b>: Deine Missionen warten. Am Ende hat Mysterio den DeLorean in seinem Studio versteckt (<b>♠</b> auf der Karte): Finde ihn und halte dann 3 Sekunden lang 88 Meilen pro Stunde.',
-    en: 'Follow the <b>yellow dot</b>: your missions are waiting. At the end, Mysterio has hidden the DeLorean in his studio (<b>♠</b> on the map): find it, then hold 88 miles per hour for 3 seconds.',
-    gsw: 'Folg em <b>gääle Punkt</b>: Dini Missione warted. Am Schluss hät de Mysterio de DeLorean i sim Studio versteckt (<b>♠</b> uf de Charte): Find en und heb dänn 3 Sekunde lang 88 Meile pro Stund.' },
+  "Suis le <b>point jaune</b> : tes missions t'attendent. À la fin, Mysterio a caché la DeLorean dans son studio (<b>♠</b> sur la carte) : ton sens d'araignée trouvera ses drones cachés. Puis tiens 88 miles à l'heure pendant 3 secondes.": {
+    de: 'Folge dem <b>gelben Punkt</b>: Deine Missionen warten. Am Ende hat Mysterio den DeLorean in seinem Studio versteckt (<b>♠</b> auf der Karte): Dein Spinnensinn findet seine versteckten Drohnen. Dann halte 3 Sekunden lang 88 Meilen pro Stunde.',
+    en: 'Follow the <b>yellow dot</b>: your missions are waiting. At the end, Mysterio has hidden the DeLorean in his studio (<b>♠</b> on the map): your spider-sense will find his hidden drones. Then hold 88 miles per hour for 3 seconds.',
+    gsw: 'Folg em <b>gääle Punkt</b>: Dini Missione warted. Am Schluss hät de Mysterio de DeLorean i sim Studio versteckt (<b>♠</b> uf de Charte): Din Spinnesinn findet sini versteckte Drohne. Dänn heb 3 Sekunde lang 88 Meile pro Stund.' },
   'tu mets ton costume (cousu à la 1re mission), et tu deviens {super} · H encore : tu repasses en civil (sans tes pouvoirs)': {
     de: 'du ziehst dein Kostüm an (genäht in der 1. Mission) und wirst {super} · H noch einmal: wieder in Zivil (ohne deine Kräfte)',
     en: 'you put on your suit (sewn in the 1st mission), and you become {super} · H again: back in plain clothes (without your powers)',
@@ -4312,6 +4312,97 @@ const TRADUCTIONS = {
     de: 'Mister Mxyzptlk hat deinen DeLorean versteckt: Fang die Buchstaben seines Namens rückwärts!',
     en: 'Mister Mxyzptlk has hidden your DeLorean: catch the letters of his name backwards!',
     gsw: 'De Mister Mxyzptlk hät din DeLorean versteckt: Fang d Buechstabe vo sim Name rückwärts!' },
+  // (les missions 17 à 20 de Spiderman : Carnage, le sort du Docteur Strange, la statue de la Liberté, Mysterio et la DeLorean)
+  'Un monstre rouge sème la panique à Times Square ! Vas-y (point jaune)': { de: 'Ein rotes Monster verbreitet Panik am Times Square! Geh hin (gelber Punkt)', en: 'A red monster is spreading panic in Times Square! Go there (yellow dot)', gsw: 'Es rots Monster verbreitet Panik am Times Square! Gang hii (gääle Punkt)' },
+  'CARNAGE ! Bats-le avec Venom. Le bruit et le feu l\'affaiblissent : les sirènes (flèches jaunes) et les bouteilles de gaz (flèches orange)': { de: 'CARNAGE! Besiege ihn mit Venom. Lärm und Feuer schwächen ihn: die Sirenen (gelbe Pfeile) und die Gasflaschen (orange Pfeile)', en: 'CARNAGE! Beat him with Venom. Noise and fire weaken him: the sirens (yellow arrows) and the gas bottles (orange arrows)', gsw: 'CARNAGE! Bsieg en mit em Venom. Lärm und Füür schwäched en: d Sirene (gääli Pfiil) und d Gasfläsche (orangi Pfiil)' },
+  'Carnage craint le <b>bruit</b> et le <b>feu</b>, comme Venom : attire-le près d\'une <b>sirène</b> ou d\'une <b>bouteille de gaz</b>, puis frappe-la, ou ta toile (<b>G</b>). Il saute sur les murs, et te tombe dessus : ça picote, <b>Ctrl</b> !': { de: 'Carnage fürchtet <b>Lärm</b> und <b>Feuer</b>, wie Venom: Lock ihn zu einer <b>Sirene</b> oder einer <b>Gasflasche</b>, dann schlag drauf, oder dein Netz (<b>G</b>). Er springt an die Wände und fällt auf dich herab: Es kribbelt, <b>Strg</b>!', en: 'Carnage fears <b>noise</b> and <b>fire</b>, like Venom: lure him near a <b>siren</b> or a <b>gas bottle</b>, then hit it, or your web (<b>G</b>). He jumps onto walls, and drops down on you: it tingles, <b>Ctrl</b>!', gsw: 'De Carnage förchtet <b>Lärm</b> und <b>Füür</b>, wie de Venom: Lock en zu nere <b>Sirene</b> oder nere <b>Gasfläsche</b>, dänn schlah druf, oder dis Netz (<b>G</b>). Er springt a d Wänd und gheit uf dich abe: Es chriblet, <b>Strg</b>!' },
+  'CARNAGE !': { de: 'CARNAGE!', en: 'CARNAGE!', gsw: 'CARNAGE!' },
+  '« Ha ha ! Un petit Spiderman, rien que pour moi ! »': { de: '„Ha ha! Ein kleiner Spiderman, nur für mich!“', en: '“Ha ha! A little Spiderman, all for me!”', gsw: '«Ha ha! En chline Spiderman, nur für mich!»' },
+  '« Carnage est à nous deux, {heros}. Le bruit et le feu : il les craint, comme nous ! »': { de: '„Carnage gehört uns beiden, {heros}. Lärm und Feuer: Die fürchtet er, wie wir!“', en: '“Carnage is ours, {heros}, the two of us. Noise and fire: he fears them, just like us!”', gsw: '«De Carnage ghört öis beide, {heros}. Lärm und Füür: Die förchtet er, wie mir!»' },
+  'Venom frappe Carnage !': { de: 'Venom schlägt Carnage!', en: 'Venom hits Carnage!', gsw: 'De Venom schlaht de Carnage!' },
+  'VENOM L\'EMPORTE !': { de: 'VENOM NIMMT IHN MIT!', en: 'VENOM TAKES HIM AWAY!', gsw: 'DE VENOM NIMMT EN MIT!' },
+  '« Celui-là, il est à nous. Merci, {heros}... À la prochaine ! »': { de: '„Der da gehört uns. Danke, {heros}... Bis zum nächsten Mal!“', en: '“That one is ours. Thanks, {heros}... Until next time!”', gsw: '«Dä det ghört öis. Merci, {heros}... Bis zum nächschte Mal!»' },
+  'CARNAGE HURLE !': { de: 'CARNAGE BRÜLLT!', en: 'CARNAGE SCREAMS!', gsw: 'DE CARNAGE BRÜELET!' },
+  'Ton sens d\'araignée ne sent pas Carnage : regarde-le. Il lève ses lames ? Ctrl !': { de: 'Dein Spinnensinn spürt Carnage nicht: Schau ihn an. Hebt er seine Klingen? Strg!', en: 'Your spider-sense can\'t feel Carnage: watch him. Is he raising his blades? Ctrl!', gsw: 'Din Spinnesinn gspürt de Carnage nöd: Lueg en aa. Hebt er sini Klinge? Strg!' },
+  'Venom arrive !': { de: 'Venom kommt!', en: 'Venom is coming!', gsw: 'De Venom chunnt!' },
+  'Venom emporte Carnage...': { de: 'Venom nimmt Carnage mit...', en: 'Venom takes Carnage away...', gsw: 'De Venom nimmt de Carnage mit...' },
+  'Carnage s\'accroche au mur... Il va te sauter dessus : Ctrl quand ça picote !': { de: 'Carnage klammert sich an die Wand... Er springt dich gleich an: Strg, wenn es kribbelt!', en: 'Carnage clings to the wall... He\'s going to jump on you: Ctrl when it tingles!', gsw: 'De Carnage chlammeret sich a d Wand... Er springt dich grad aa: Strg, wänns chriblet!' },
+  'Tu te réveilles à Times Square (-100 $)': { de: 'Du wachst am Times Square auf (-100 $)', en: 'You wake up in Times Square (-$100)', gsw: 'Du wachsch am Times Square uf (-100 $)' },
+  'Tu te réveilles à Times Square (-100 $) : Carnage est encore là !': { de: 'Du wachst am Times Square auf (-100 $): Carnage ist immer noch da!', en: 'You wake up in Times Square (-$100): Carnage is still there!', gsw: 'Du wachsch am Times Square uf (-100 $): De Carnage isch immer no da!' },
+  'Le sort du Docteur Strange': { de: 'Der Zauber von Doctor Strange', en: 'Doctor Strange\'s spell', gsw: 'De Zauber vom Doctor Strange' },
+  'Tout le monde sait qui est {super}... Va demander un sort au Docteur Strange, au Sanctuaire (point jaune)': { de: 'Alle wissen, wer {super} ist... Bitte Doctor Strange im Sanctum um einen Zauber (gelber Punkt)', en: 'Everyone knows who {super} is... Go and ask Doctor Strange for a spell, at the Sanctum (yellow dot)', gsw: 'Alli wüssed, wer de {super} isch... Bitt de Doctor Strange im Sanctum um en Zauber (gääle Punkt)' },
+  'Le Vautour, Docteur Octopus et Venom, tous à la fois ! Bats-les avec les Spiderman d\'autres mondes. Encore {n}': { de: 'Der Geier, Doctor Octopus und Venom, alle auf einmal! Besiege sie mit den Spidermen aus anderen Welten. Noch {n}', en: 'The Vulture, Doctor Octopus and Venom, all at once! Beat them with the Spidermen from other worlds. {n} left', gsw: 'De Geier, de Doctor Octopus und de Venom, alli uf eimal! Bsieg si mit de Spiderman us andere Wälte. No {n}' },
+  'DOCTEUR STRANGE': { de: 'DOCTOR STRANGE', en: 'DOCTOR STRANGE', gsw: 'DOCTOR STRANGE' },
+  '« Un sort pour que tout le monde oublie qui est {super} ? Bon... Ne bouge pas. »': { de: '„Ein Zauber, damit alle vergessen, wer {super} ist? Na gut... Beweg dich nicht.“', en: '“A spell so that everyone forgets who {super} is? Fine... Don\'t move.”', gsw: '«En Zauber, dass alli vergässed, wer de {super} isch? Guet... Beweg dich nöd.»' },
+  'LE SORT RATE !': { de: 'DER ZAUBER GEHT SCHIEF!', en: 'THE SPELL GOES WRONG!', gsw: 'DE ZAUBER GAHT SCHIEF!' },
+  '« Oh non... Le ciel se fissure ! Quelque chose arrive... »': { de: '„Oh nein... Der Himmel bekommt Risse! Da kommt etwas...“', en: '“Oh no... The sky is cracking! Something is coming...”', gsw: '«Oh nei... De Himmel bechunnt Riss! Da chunnt öppis...»' },
+  'LES MÉCHANTS REVIENNENT !': { de: 'DIE BÖSEWICHTE KOMMEN ZURÜCK!', en: 'THE VILLAINS ARE BACK!', gsw: 'D BÖSEWICHT CHÖMED ZRUGG!' },
+  'Le Vautour, Docteur Octopus et Venom... tous à la fois !': { de: 'Der Geier, Doctor Octopus und Venom... alle auf einmal!', en: 'The Vulture, Doctor Octopus and Venom... all at once!', gsw: 'De Geier, de Doctor Octopus und de Venom... alli uf eimal!' },
+  'DES SPIDERMAN D\'AUTRES MONDES !': { de: 'SPIDERMEN AUS ANDEREN WELTEN!', en: 'SPIDERMEN FROM OTHER WORLDS!', gsw: 'SPIDERMAN US ANDERE WÄLTE!' },
+  '« Salut ! On vient d\'autres mondes. On t\'aide ! »': { de: '„Hallo! Wir kommen aus anderen Welten. Wir helfen dir!“', en: '“Hi! We come from other worlds. We\'ll help you!”', gsw: '«Hoi! Mir chömed us andere Wälte. Mir hälfed dir!»' },
+  'Tes amis t\'aident : <b>Miles Morales</b> fait tomber le Vautour, <b>Spider-Man 2099</b> sonne Docteur Octopus, et la guitare de <b>Spider-Punk</b> fait mal à Venom. Frappe-les à ce moment-là !': { de: 'Deine Freunde helfen dir: <b>Miles Morales</b> holt den Geier herunter, <b>Spider-Man 2099</b> betäubt Doctor Octopus, und die Gitarre von <b>Spider-Punk</b> tut Venom weh. Schlag genau dann zu!', en: 'Your friends help you: <b>Miles Morales</b> brings down the Vulture, <b>Spider-Man 2099</b> stuns Doctor Octopus, and <b>Spider-Punk</b>\'s guitar hurts Venom. Hit them right then!', gsw: 'Dini Fründe hälfed dir: De <b>Miles Morales</b> holt de Geier abe, de <b>Spider-Man 2099</b> betäubt de Doctor Octopus, und d Gitarre vom <b>Spider-Punk</b> tuet em Venom weh. Schlah grad dänn zue!' },
+  'ASPIRÉ !': { de: 'EINGESAUGT!', en: 'SUCKED IN!', gsw: 'IIGSAUGT!' },
+  '{nom} est aspiré par un portail du Docteur Strange !': { de: '{nom} wird von einem Portal von Doctor Strange eingesaugt!', en: '{nom} is sucked into one of Doctor Strange\'s portals!', gsw: '{nom} wird vomene Portal vom Doctor Strange iigsaugt!' },
+  'Là-haut : le Bouffon vert ! Il file vers la statue de la Liberté...': { de: 'Da oben: der Grüne Kobold! Er fliegt zur Freiheitsstatue...', en: 'Up there: the Green Goblin! He\'s heading for the Statue of Liberty...', gsw: 'Det obe: de Grüen Kobold! Er flügt zur Freiheitsstatue...' },
+  '« Ils sont tous rentrés chez eux. Je referme le ciel... Mais le Bouffon vert est parti vers la statue de la Liberté ! »': { de: '„Sie sind alle wieder zu Hause. Ich schließe den Himmel... Aber der Grüne Kobold ist zur Freiheitsstatue geflogen!“', en: '“They\'ve all gone home. I\'m closing the sky... But the Green Goblin has gone to the Statue of Liberty!”', gsw: '«Si sind alli wieder dihei. Ich schlüüss de Himmel... Aber de Grüen Kobold isch zur Freiheitsstatue gfloge!»' },
+  '« On se retrouve à la statue de la Liberté ! »': { de: '„Wir sehen uns an der Freiheitsstatue!“', en: '“See you at the Statue of Liberty!”', gsw: '«Mir gsehnd öis a de Freiheitsstatue!»' },
+  '{nom} colle les ailes du Vautour : il tombe, sonné ! Frappe-le !': { de: '{nom} verklebt die Flügel des Geiers: Er stürzt, betäubt! Schlag zu!', en: '{nom} webs up the Vulture\'s wings: he falls, stunned! Hit him!', gsw: '{nom} verchlebt em Geier d Flügel: Er gheit abe, betäubt! Schlah zue!' },
+  '{nom} colle les bras de Docteur Octopus : il est sonné ! Frappe-le !': { de: '{nom} verklebt die Arme von Doctor Octopus: Er ist betäubt! Schlag zu!', en: '{nom} webs up Doctor Octopus\'s arms: he\'s stunned! Hit him!', gsw: '{nom} verchlebt em Doctor Octopus d Ärm: Er isch betäubt! Schlah zue!' },
+  '{nom} colle le planeur du Bouffon vert : il cale ! Frappe-le !': { de: '{nom} verklebt den Gleiter des Grünen Kobolds: Er stockt! Schlag zu!', en: '{nom} webs up the Green Goblin\'s glider: it stalls! Hit him!', gsw: '{nom} verchlebt em Grüene Kobold de Gleiter: Er stockt! Schlah zue!' },
+  'La guitare de Spider-Punk lui fait mal !': { de: 'Die Gitarre von Spider-Punk tut ihm weh!', en: 'Spider-Punk\'s guitar hurts him!', gsw: 'D Gitarre vom Spider-Punk tuet em weh!' },
+  'Tes coups ne lui font presque rien ! Le bruit lui fait mal : la guitare de Spider-Punk': { de: 'Deine Schläge machen ihm fast nichts! Lärm tut ihm weh: die Gitarre von Spider-Punk', en: 'Your punches barely hurt him! Noise hurts him: Spider-Punk\'s guitar', gsw: 'Dini Schläg mached em fascht nüt! Lärm tuet em weh: d Gitarre vom Spider-Punk' },
+  'Le Docteur Strange lance son sort...': { de: 'Doctor Strange spricht seinen Zauber...', en: 'Doctor Strange casts his spell...', gsw: 'De Doctor Strange sprichd sin Zauber...' },
+  'Le sort rate ! Le ciel se fissure...': { de: 'Der Zauber geht schief! Der Himmel bekommt Risse...', en: 'The spell goes wrong! The sky is cracking...', gsw: 'De Zauber gaht schief! De Himmel bechunnt Riss...' },
+  'Le Docteur Strange referme le ciel...': { de: 'Doctor Strange schließt den Himmel...', en: 'Doctor Strange closes the sky...', gsw: 'De Doctor Strange schlüüsst de Himmel...' },
+  'Tu te réveilles devant le Sanctuaire (-100 $)': { de: 'Du wachst vor dem Sanctum auf (-100 $)', en: 'You wake up in front of the Sanctum (-$100)', gsw: 'Du wachsch vor em Sanctum uf (-100 $)' },
+  'Tu te réveilles devant le Sanctuaire (-100 $) : les méchants sont encore là !': { de: 'Du wachst vor dem Sanctum auf (-100 $): Die Bösewichte sind immer noch da!', en: 'You wake up in front of the Sanctum (-$100): the villains are still there!', gsw: 'Du wachsch vor em Sanctum uf (-100 $): D Bösewicht sind immer no da!' },
+  'La statue de la Liberté': { de: 'Die Freiheitsstatue', en: 'The Statue of Liberty', gsw: 'D Freiheitsstatue' },
+  'Le Bouffon vert attaque la statue de la Liberté ! Va sur son île (point jaune) : par le portail du Sanctuaire, ou à la nage': { de: 'Der Grüne Kobold greift die Freiheitsstatue an! Geh auf ihre Insel (gelber Punkt): durch das Portal im Sanctum, oder schwimmend', en: 'The Green Goblin is attacking the Statue of Liberty! Go to its island (yellow dot): through the Sanctum\'s portal, or by swimming', gsw: 'De Grüen Kobold greift d Freiheitsstatue aa! Gang uf ihri Insle (gääle Punkt): dur s Portal im Sanctum, oder schwümmend' },
+  'Le Bouffon vert, plus fort que jamais ! Esquive ses piqués (Ctrl), relance-lui ses citrouilles (G), frappe-le quand il cale': { de: 'Der Grüne Kobold, stärker als je zuvor! Weich seinen Sturzflügen aus (Strg), wirf ihm seine Kürbisse zurück (G), schlag zu, wenn er stockt', en: 'The Green Goblin, stronger than ever! Dodge his dives (Ctrl), throw his pumpkins back at him (G), hit him when he stalls', gsw: 'De Grüen Kobold, stärcher als je! Wiich sine Sturzflüg uus (Strg), rüehr em sini Kürbis zrugg (G), schlah zue, wänn er stockt' },
+  'Le Bouffon vert tourne autour de toi. Ses <b>citrouilles</b> : attrape-les avec ta toile (<b>G</b>), et relance-les. Ses <b>piqués</b> : <b>Ctrl</b> quand ça picote. Tes amis collent son planeur : il cale, frappe-le !': { de: 'Der Grüne Kobold kreist um dich. Seine <b>Kürbisse</b>: Fang sie mit deinem Netz (<b>G</b>) und wirf sie zurück. Seine <b>Sturzflüge</b>: <b>Strg</b>, wenn es kribbelt. Deine Freunde verkleben seinen Gleiter: Er stockt, schlag zu!', en: 'The Green Goblin circles around you. His <b>pumpkins</b>: catch them with your web (<b>G</b>), and throw them back. His <b>dives</b>: <b>Ctrl</b> when it tingles. Your friends web up his glider: it stalls, hit him!', gsw: 'De Grüen Kobold kreist um dich ume. Sini <b>Kürbis</b>: Fang si mit dim Netz (<b>G</b>) und rüehr si zrugg. Sini <b>Sturzflüg</b>: <b>Strg</b>, wänns chriblet. Dini Fründe verchlebed sin Gleiter: Er stockt, schlah zue!' },
+  '« HA HA HA ! Tous ces Spiderman... rien que pour moi ? »': { de: '„HA HA HA! All diese Spidermen... nur für mich?“', en: '“HA HA HA! All these Spidermen... just for me?”', gsw: '«HA HA HA! All die Spiderman... nur für mich?»' },
+  '« On est là, {heros} ! Ensemble, on va l\'avoir ! »': { de: '„Wir sind da, {heros}! Zusammen kriegen wir ihn!“', en: '“We\'re here, {heros}! Together, we\'ll get him!”', gsw: '«Mir sind da, {heros}! Zäme verwütsched mir en!»' },
+  'Tu remontes sur le piédestal de la statue.': { de: 'Du kletterst wieder auf den Sockel der Statue.', en: 'You climb back onto the statue\'s pedestal.', gsw: 'Du chläderisch wieder uf de Sockel vo de Statue.' },
+  'SON PLANEUR EXPLOSE !': { de: 'SEIN GLEITER EXPLODIERT!', en: 'HIS GLIDER EXPLODES!', gsw: 'SIN GLEITER EXPLODIERT!' },
+  'Le Bouffon vert tombe ! Rattrape-le avec ta toile (G) !': { de: 'Der Grüne Kobold stürzt! Fang ihn mit deinem Netz (G)!', en: 'The Green Goblin is falling! Catch him with your web (G)!', gsw: 'De Grüen Kobold gheit abe! Fang en mit dim Netz (G)!' },
+  'RATTRAPÉ !': { de: 'GEFANGEN!', en: 'CAUGHT!', gsw: 'GFANGE!' },
+  'Ta toile le tient : tu le descends doucement, en haut du fort.': { de: 'Dein Netz hält ihn: Du lässt ihn sanft hinunter, oben auf das Fort.', en: 'Your web holds him: you lower him gently, onto the top of the fort.', gsw: 'Dis Netz hebt en: Du laasch en sanft abe, obe uf s Fort.' },
+  '{nom} l\'a rattrapé de justesse ! La police arrive en bateau... Regarde le ciel !': { de: '{nom} hat ihn gerade noch gefangen! Die Polizei kommt mit dem Boot... Schau in den Himmel!', en: '{nom} caught him just in time! The police are coming by boat... Look at the sky!', gsw: '{nom} hät en grad no gfange! D Polizei chunnt mit em Schiff... Lueg in Himmel!' },
+  'La police arrive en bateau pour l\'emmener... Regarde le ciel !': { de: 'Die Polizei kommt mit dem Boot, um ihn mitzunehmen... Schau in den Himmel!', en: 'The police are coming by boat to take him away... Look at the sky!', gsw: 'D Polizei chunnt mit em Schiff, zum en mitnää... Lueg in Himmel!' },
+  '« Merci, {heros} ! Chacun rentre dans son monde... Salut ! »': { de: '„Danke, {heros}! Jeder geht zurück in seine Welt... Tschüss!“', en: '“Thanks, {heros}! Everyone goes back to their own world... Bye!”', gsw: '«Merci, {heros}! Jede gaht zrugg i sini Wält... Tschüss!»' },
+  'Le Bouffon vert ! Et les Spiderman d\'autres mondes...': { de: 'Der Grüne Kobold! Und die Spidermen aus anderen Welten...', en: 'The Green Goblin! And the Spidermen from other worlds...', gsw: 'De Grüen Kobold! Und d Spiderman us andere Wälte...' },
+  'Ta toile le tient : tu le descends doucement...': { de: 'Dein Netz hält ihn: Du lässt ihn sanft hinunter...', en: 'Your web holds him: you lower him gently...', gsw: 'Dis Netz hebt en: Du laasch en sanft abe...' },
+  'Le Bouffon vert tombe ! Ta toile (G), vite !': { de: 'Der Grüne Kobold stürzt! Dein Netz (G), schnell!', en: 'The Green Goblin is falling! Your web (G), quick!', gsw: 'De Grüen Kobold gheit abe! Dis Netz (G), schnäll!' },
+  'Le Bouffon vert est emballé ! Un feu d\'artifice...': { de: 'Der Grüne Kobold ist eingewickelt! Ein Feuerwerk...', en: 'The Green Goblin is wrapped up! Fireworks...', gsw: 'De Grüen Kobold isch iigwicklet! Es Füürwärch...' },
+  'Les Spiderman d\'autres mondes rentrent chez eux...': { de: 'Die Spidermen aus anderen Welten gehen nach Hause...', en: 'The Spidermen from other worlds are going home...', gsw: 'D Spiderman us andere Wälte gönd hei...' },
+  'Tu te réveilles sur l\'île de la statue de la Liberté (-100 $) : le Bouffon vert est encore là !': { de: 'Du wachst auf der Insel der Freiheitsstatue auf (-100 $): Der Grüne Kobold ist immer noch da!', en: 'You wake up on the Statue of Liberty\'s island (-$100): the Green Goblin is still there!', gsw: 'Du wachsch uf de Insle vo de Freiheitsstatue uf (-100 $): De Grüen Kobold isch immer no da!' },
+  'Mysterio et la DeLorean': { de: 'Mysterio und der DeLorean', en: 'Mysterio and the DeLorean', gsw: 'De Mysterio und de DeLorean' },
+  'La DeLorean a disparu ! Mysterio l\'a cachée dans son studio, à Brooklyn : vas-y (point jaune). Encore {n} drones': { de: 'Der DeLorean ist verschwunden! Mysterio hat ihn in seinem Studio in Brooklyn versteckt: Geh hin (gelber Punkt). Noch {n} Drohnen', en: 'The DeLorean has disappeared! Mysterio has hidden it in his studio, in Brooklyn: go there (yellow dot). {n} drones left', gsw: 'De DeLorean isch verschwunde! De Mysterio hät en i sim Studio z Brooklyn versteckt: Gang hii (gääle Punkt). No {n} Drohne' },
+  'Mets ton costume (<b>H</b>) : ton <b>sens d\'araignée</b> trouvera les drones cachés de Mysterio. Plus il picote, plus tu regardes vers un drone !': { de: 'Zieh dein Kostüm an (<b>H</b>): Dein <b>Spinnensinn</b> findet die versteckten Drohnen von Mysterio. Je mehr es kribbelt, desto genauer schaust du zu einer Drohne!', en: 'Put on your suit (<b>H</b>): your <b>spider-sense</b> will find Mysterio\'s hidden drones. The more it tingles, the closer you\'re looking towards a drone!', gsw: 'Zieh dis Kostüm aa (<b>H</b>): Din <b>Spinnesinn</b> findet di versteckte Drohne vom Mysterio. Je meh es chriblet, desto gnauer luegsch zu nere Drohne!' },
+  'Plus d\'illusions ! Monte dans la vraie DeLorean, dans la cour du studio (point jaune)': { de: 'Keine Illusionen mehr! Steig in den echten DeLorean, im Hof des Studios (gelber Punkt)', en: 'No more illusions! Get into the real DeLorean, in the studio\'s courtyard (yellow dot)', gsw: 'Kei Illusione meh! Stiig in echte DeLorean, im Hof vom Studio (gääle Punkt)' },
+  '« Bienvenue dans mon monde, {heros} ! Ici, rien n\'est vrai... »': { de: '„Willkommen in meiner Welt, {heros}! Hier ist nichts echt...“', en: '“Welcome to my world, {heros}! Nothing here is real...”', gsw: '«Willkomme i minere Wält, {heros}! Da isch nüt echt...»' },
+  '« Tu cherches ta DeLorean ? Laquelle ? HA HA HA ! »': { de: '„Du suchst deinen DeLorean? Welchen? HA HA HA!“', en: '“Looking for your DeLorean? Which one? HA HA HA!”', gsw: '«Suechsch din DeLorean? Welle? HA HA HA!»' },
+  '« Tu ne peux pas te fier à tes yeux, {heros}... »': { de: '„Du kannst deinen Augen nicht trauen, {heros}...“', en: '“You can\'t trust your eyes, {heros}...”', gsw: '«Du chasch dine Auge nöd traue, {heros}...»' },
+  '« Mes illusions sont parfaites ! Tu ne trouveras jamais mes drones ! »': { de: '„Meine Illusionen sind perfekt! Meine Drohnen findest du nie!“', en: '“My illusions are perfect! You\'ll never find my drones!”', gsw: '«Mini Illusione sind perfekt! Mini Drohne findsch nie!»' },
+  'Les <b>illusions</b> de Mysterio ! Ses <b>drones</b> sont cachés : tourne-toi lentement, ton <b>sens d\'araignée</b> picote plus fort quand tu regardes vers l\'un d\'eux. Tout près, il apparaît : casse-le !': { de: 'Die <b>Illusionen</b> von Mysterio! Seine <b>Drohnen</b> sind versteckt: Dreh dich langsam, dein <b>Spinnensinn</b> kribbelt stärker, wenn du zu einer hinschaust. Ganz nah taucht sie auf: Mach sie kaputt!', en: 'Mysterio\'s <b>illusions</b>! His <b>drones</b> are hidden: turn slowly, your <b>spider-sense</b> tingles harder when you look towards one of them. Up close, it appears: smash it!', gsw: 'D <b>Illusione</b> vom Mysterio! Sini <b>Drohne</b> sind versteckt: Dräi dich langsam, din <b>Spinnesinn</b> chriblet stärcher, wänn du zu einere luegsch. Ganz nöch tauchts uf: Mach si kaputt!' },
+  'UN DRONE !': { de: 'EINE DROHNE!', en: 'A DRONE!', gsw: 'E DROHNE!' },
+  'UN DRONE SCINTILLE !': { de: 'EINE DROHNE GLITZERT!', en: 'A DRONE IS GLITTERING!', gsw: 'E DROHNE GLITZERET!' },
+  'Casse-le : coup de poing tout près, ou ta toile (G)': { de: 'Mach sie kaputt: Faustschlag ganz nah, oder dein Netz (G)', en: 'Smash it: a punch up close, or your web (G)', gsw: 'Mach si kaputt: Fuuschtschlag ganz nöch, oder dis Netz (G)' },
+  'Là-bas (point jaune) ! Casse-le : coup de poing tout près, ou ta toile (G)': { de: 'Da drüben (gelber Punkt)! Mach sie kaputt: Faustschlag ganz nah, oder dein Netz (G)', en: 'Over there (yellow dot)! Smash it: a punch up close, or your web (G)', gsw: 'Det äne (gääle Punkt)! Mach si kaputt: Fuuschtschlag ganz nöch, oder dis Netz (G)' },
+  'DRONE CASSÉ !': { de: 'DROHNE KAPUTT!', en: 'DRONE SMASHED!', gsw: 'DROHNE KAPUTT!' },
+  'Une partie des illusions s\'efface. Encore {n}': { de: 'Ein Teil der Illusionen verschwindet. Noch {n}', en: 'Part of the illusions fades away. {n} left', gsw: 'En Teil vo de Illusione verschwindet. No {n}' },
+  'LES ILLUSIONS S\'EFFACENT !': { de: 'DIE ILLUSIONEN VERSCHWINDEN!', en: 'THE ILLUSIONS FADE AWAY!', gsw: 'D ILLUSIONE VERSCHWINDED!' },
+  'La vraie DeLorean est revenue dans la cour du studio... et Mysterio aussi ! Emballe-le !': { de: 'Der echte DeLorean ist wieder im Hof des Studios... und Mysterio auch! Wickle ihn ein!', en: 'The real DeLorean is back in the studio\'s courtyard... and so is Mysterio! Wrap him up!', gsw: 'De echt DeLorean isch wieder im Hof vom Studio... und de Mysterio au! Wickle en ii!' },
+  'POUF !': { de: 'PUFF!', en: 'POOF!', gsw: 'PUFF!' },
+  'Une fausse DeLorean : une illusion de Mysterio !': { de: 'Ein falscher DeLorean: eine Illusion von Mysterio!', en: 'A fake DeLorean: one of Mysterio\'s illusions!', gsw: 'En falsche DeLorean: e Illusion vom Mysterio!' },
+  'MYSTERIO EST EMBALLÉ !': { de: 'MYSTERIO IST EINGEWICKELT!', en: 'MYSTERIO IS WRAPPED UP!', gsw: 'DE MYSTERIO ISCH IIGWICKLET!' },
+  'Fini, les illusions ! La police va l\'emmener.': { de: 'Schluss mit den Illusionen! Die Polizei nimmt ihn mit.', en: 'No more illusions! The police will take him away.', gsw: 'Fertig mit de Illusione! D Polizei nimmt en mit.' },
+  'Mysterio ! Esquive (Ctrl) ses boules de fumée verte, et emballe-le': { de: 'Mysterio! Weich seinen grünen Rauchkugeln aus (Strg) und wickle ihn ein', en: 'Mysterio! Dodge (Ctrl) his green smoke balls, and wrap him up', gsw: 'De Mysterio! Wiich sine grüene Rauchchugle uus (Strg) und wickle en ii' },
+  'Mysterio est emballé !': { de: 'Mysterio ist eingewickelt!', en: 'Mysterio is wrapped up!', gsw: 'De Mysterio isch iigwicklet!' },
+  'Ton sens d\'araignée picote fort : un drone est par là ! Encore {n}': { de: 'Dein Spinnensinn kribbelt stark: Da ist eine Drohne! Noch {n}', en: 'Your spider-sense is tingling hard: a drone is over there! {n} left', gsw: 'Din Spinnesinn chriblet starch: Det isch e Drohne! No {n}' },
+  'Mysterio a caché ta DeLorean : trouve et casse ses drones, avec ton sens d\'araignée !': { de: 'Mysterio hat deinen DeLorean versteckt: Finde seine Drohnen mit deinem Spinnensinn und mach sie kaputt!', en: 'Mysterio has hidden your DeLorean: find and smash his drones, with your spider-sense!', gsw: 'De Mysterio hät din DeLorean versteckt: Find sini Drohne mit dim Spinnesinn und mach si kaputt!' },
+  'Tu te réveilles devant le studio de Mysterio (-100 $) : Mysterio est encore là !': { de: 'Du wachst vor dem Studio von Mysterio auf (-100 $): Mysterio ist immer noch da!', en: 'You wake up in front of Mysterio\'s studio (-$100): Mysterio is still there!', gsw: 'Du wachsch vor em Studio vom Mysterio uf (-100 $): De Mysterio isch immer no da!' },
+  'Tu te réveilles devant le studio de Mysterio (-100 $) : ses illusions sont toujours là !': { de: 'Du wachst vor dem Studio von Mysterio auf (-100 $): Seine Illusionen sind immer noch da!', en: 'You wake up in front of Mysterio\'s studio (-$100): his illusions are still there!', gsw: 'Du wachsch vor em Studio vom Mysterio uf (-100 $): Sini Illusione sind immer no da!' },
 };
 
 // la langue choisie : le navigateur s'en souvient pour la prochaine fois
@@ -4880,6 +4971,14 @@ const REGLAGES = {
   rechargeBruit: 8,          // ...et un marteau-piqueur ou la sirène du chantier attend tant de secondes avant de refaire du bruit
   retourVenom: 45,           // secondes : pendant que tu libères les cocons, Venom revient tous les tant (mission « Les cocons de Venom »)...
   attaqueVenom: 18,          // ...et il attaque tant de secondes avant de repartir
+  coupsVenom: 25,            // ce que fait un coup de Venom, avec toi contre Carnage, quand le bruit ou le feu l'affaiblit (mission « Carnage »)
+  forceReunis: 0.4,          // la vie du Vautour, de Docteur Octopus et de Venom quand ils reviennent ensemble (0.4 = 40 % de leur vie ; mission « Le sort du Docteur Strange »)...
+  degatsReunis: 0.6,         // ...et ce qui reste de leurs coups (0.6 = 60 %)
+  aideAmis: 9,               // secondes : un Spiderman d'un autre monde t'aide tous les tant (il sonne le méchant qu'il suit, ou fait du bruit contre Venom)
+  bouffonFinal: 1.25,        // la vie du Bouffon vert, sur la statue de la Liberté (1.25 = une fois et quart sa vie ; mission « La statue de la Liberté »)...
+  chuteBouffon: 5,           // ...et en m/s, la vitesse à laquelle il tombe quand son planeur explose (rattrape-le avec ta toile !)
+  dronesMysterio: 6,         // combien de drones cachés font les illusions de Mysterio (mission « Mysterio et la DeLorean »)...
+  aideDrone: 40,             // ...secondes : sans trouver de drone pendant tant de temps, le plus proche scintille un moment
   vitesseBatarang: 40,       // m/s : les batarangs et les filets volent à cette vitesse
   graviteVoiture: 9.8,       // la vraie gravité de la Terre pour les voitures qui sautent (mets 1.6 pour rouler sur la Lune !)
   degatsVoitures: 1,         // 1 = normal, 2 = les voitures s'abîment deux fois plus vite, 0 = jamais
@@ -5463,8 +5562,19 @@ const ENNEMIS = {
   // tant de secondes avant de frapper) ; portee : jusqu'où il frappe ; degatsToile : sa toile, qui te tire vers lui ; tir : les secondes
   // entre deux attaques ; vitesse : en courant ; pris : ta toile ne le tient que tant de secondes. Ton sens d'araignée ne le sent pas
   // (sens: false). resiste : ce qui reste de tes coups (presque rien), sauf quand le bruit ou le feu l'affaiblit (REGLAGES.venomFaible).
-  // Missions 15 et 16 (et 17, 18 : voir majVenom)
+  // Missions 15 et 16 (et 17, où il est avec toi, et 18 : voir majVenom)
   venom:     { nom: 'Venom', vie: 600, degats: 8, elan: 0.75, portee: 2.8, degatsToile: 4, vue: 150, tir: [2.2, 3.2], vitesse: 5.5, taille: 1.5, resiste: 0.05, pris: 0.8, sens: false, boss: true },
+  // Carnage (Cletus Kasady et le « petit » rouge de Venom) : comme Venom (voir majVenom), mais plus rapide, et ses bras deviennent des lames
+  // (portee). saut : les secondes entre deux bonds sur un mur, d'où il te saute dessus. Ton sens d'araignée ne le sent pas non plus ; le
+  // bruit et le feu l'affaiblissent. Mission 17, avec Venom
+  carnage:   { nom: 'Carnage', vie: 900, degats: 7, elan: 0.6, portee: 3.2, degatsToile: 4, vue: 150, tir: [2, 3], vitesse: 7.5, taille: 1.25, resiste: 0.05, pris: 0.6, saut: [6, 9], sens: false, boss: true },
+  // Mysterio (Quentin Beck), le maître des illusions : sa combinaison verte, sa cape violette, son bocal de fumée verte sur la tête. Peu
+  // solide (vie), il disparaît dans la fumée et réapparaît ailleurs dans la cour (saut : les secondes entre deux) ; ses gants lancent des
+  // boules de fumée verte (degats ; tir : les secondes entre deux). Mission 20 (DELOREAN_MYSTERIO)
+  mysterio:  { nom: 'Mysterio', vie: 110, degats: 4, vue: 120, tir: [3, 4.2], saut: [6, 8], vitesse: 3, boss: true },
+  // un faux Spiderman de Mysterio (une illusion) : il court vers toi, et frappe (elan : il lève le poing tant de secondes avant ; ça
+  // picote). Battu, il part en fumée verte
+  illusion:  { nom: 'Faux Spiderman', vie: 45, degats: 5, elan: 0.6, portee: 1.8, vue: 80, tir: [1.4, 2.2], vitesse: 5.5 },
   // les camarades de classe de Peter (Ned, MJ...), le passant de la ruelle, les acheteurs sous le pont : des gens d'une mission, que rien ne touche
   camarade:  { nom: 'Camarade de classe', vie: 100 },
 };
@@ -6323,7 +6433,7 @@ const MISSIONS = [
 //  LES MISSIONS DES AUTRES CHAPITRES (voir CHAPITRES, tout en haut du fichier) : une liste par chapitre, comme MISSIONS.
 //  La dernière mission de chaque chapitre : retrouver la DeLorean, cachée dans la ville (sa cachette, dans CHAPITRES), puis repartir avec.
 //  Au chapitre 2, Iron Man a ses 12 missions avant celle-là ; au chapitre 3, Batman en a 12 ; au chapitre 4, Superman en a 12 ;
-//  au chapitre 5, Spiderman a pour l'instant ses 12 premières (MISSIONS_NEWYORK), avant la DeLorean.
+//  au chapitre 5, Spiderman en a 19 (MISSIONS_NEWYORK). À New York, c'est Mysterio qui l'a cachée (DELOREAN_MYSTERIO).
 // =====================================================================
 const RETROUVER_DELOREAN = { nom: 'La DeLorean a disparu', recompense: 1000, etapes: [
   { type: 'conduire', voiture: 'DeLorean', texte: 'La DeLorean est repartie toute seule : retrouve-la (point jaune) et monte dedans' },
@@ -6767,7 +6877,8 @@ const DELOREAN_MXYZPTLK = { nom: 'Mister Mxyzptlk', recompense: 20000, etapes: [
 // ruelle, puis le costume qu'il se coud chez tante May ; le catch, contre Crusher Hogan ; les armes extraterrestres du Vautour (et le Vautour
 // lui-même, qui s'envole) ; l'ascenseur de l'Empire State ; le ferry coupé en deux (et Iron Man, qui lui offre un vrai costume) ; le combat
 // contre le Vautour, sur l'avion des Avengers ; le Bouffon vert, au festival d'Oscorp, entre les gratte-ciel, puis sur le pont de Queensboro ;
-// Docteur Octopus, à la banque, sur le pont de Brooklyn et sur le métro aérien. Spiderman ne tue jamais,
+// Docteur Octopus, à la banque, sur le pont de Brooklyn et sur le métro aérien, puis dans son labo ; le costume noir, et Venom ; Carnage,
+// avec Venom ; le sort raté du Docteur Strange ; le Bouffon vert, sur la statue de la Liberté. Spiderman ne tue jamais,
 // comme Batman : ceux qu'il met au tapis finissent emballés dans sa toile, et la police les embarque. Avec la fille du menu (Gwen Stacy,
 // Spider-Gwen), ce sont les mêmes missions, et les mêmes amis.
 // Les nouvelles étapes :
@@ -6828,6 +6939,16 @@ const DELOREAN_MXYZPTLK = { nom: 'Mister Mxyzptlk', recompense: 20000, etapes: [
 //  venom (le combat contre Venom, dans la cour du chantier : le bruit et le feu l'affaiblissent. À la fin de sa vie, il s'enfuit)
 //  cocons (6 cocons noirs, en haut de 6 tours de Midtown : coups chacun, de poing ou de toile. Venom revient de temps en temps
 //    (REGLAGES.retourVenom), puis repart. Le dernier libéré : il vient te parler de Carnage)
+//  timesSquare (Carnage sème la panique à Times Square : approche-toi, et Venom arrive, pour se battre avec toi)
+//  carnage (le combat contre Carnage, avec Venom : le bruit et le feu l'affaiblissent. À la fin de sa vie, Venom l'emporte)
+//  sanctuaire (va voir le Docteur Strange, au Sanctuaire : son sort rate, et le ciel se fissure)
+//  mechants (le Vautour, Docteur Octopus et Venom reviennent ensemble, un peu moins forts ; les Spiderman d'autres mondes t'aident
+//    (SPIDERMAN_AUTRES_MONDES). Chaque méchant battu est aspiré par un portail du Docteur Strange)
+//  statue (va sur l'île de la statue de la Liberté : le Bouffon vert arrive, et les Spiderman d'autres mondes)
+//  bouffonStatue (le combat contre le Bouffon vert, plus fort, sur l'échafaudage. À la fin, son planeur explose : rattrape-le avec ta toile ;
+//    un feu d'artifice, et les Spiderman rentrent chez eux)
+//  mysterio (Mysterio a caché la DeLorean, au studio : ses illusions, ses drones cachés à trouver avec ton sens d'araignée et à casser,
+//    puis lui-même, dans la cour. Voir MYSTERIO, et DELOREAN_MYSTERIO)
 //  bulle (sur une étape) : une bulle d'aide qui s'ouvre quand l'étape commence (les touches à connaître)
 //  noir: true (sur une étape « eliminer ») : tu y as le costume noir (la mission « Le costume noir » : « Encore ! Plus fort ! »)
 //  Pour « eliminer », à New York : 'voyou' (avec passant: true, ils embêtent un passant, et attendent de te voir), 'trafiquant' (les hommes du
@@ -6961,12 +7082,58 @@ const MISSIONS_NEWYORK = [
     { type: 'cocons', coups: 3, texte: 'Venom a enfermé 6 personnes dans des cocons, en haut de 6 tours de Midtown (points jaunes sur la carte) ! 3 coups chacun (coups de poing ou ta toile). Encore {n} cocons',
       bulle: 'Les cocons : <b>3 coups</b> chacun, de poing (<b>clic gauche</b>, tout près) ou de toile (<b>G</b>). Venom revient de temps en temps : éloigne-toi, il repartira.' },
   ]},
+  // Venom : La Dernière Danse (2024) et les BD : Carnage, le « petit » rouge de Venom, sème la panique. Venom aide Spiderman
+  { nom: 'Carnage', recompense: 45000, etapes: [
+    { type: 'timesSquare', texte: 'Un monstre rouge sème la panique à Times Square ! Vas-y (point jaune)' },
+    { type: 'carnage', texte: 'CARNAGE ! Bats-le avec Venom. Le bruit et le feu l\'affaiblissent : les sirènes (flèches jaunes) et les bouteilles de gaz (flèches orange)',
+      bulle: 'Carnage craint le <b>bruit</b> et le <b>feu</b>, comme Venom : attire-le près d\'une <b>sirène</b> ou d\'une <b>bouteille de gaz</b>, puis frappe-la, ou ta toile (<b>G</b>). Il saute sur les murs, et te tombe dessus : ça picote, <b>Ctrl</b> !' },
+  ]},
+  // Spider-Man : No Way Home (2021) : un sort du Docteur Strange rate, les méchants reviennent tous, et des Spiderman d'autres mondes arrivent
+  { nom: 'Le sort du Docteur Strange', recompense: 40000, etapes: [
+    { type: 'sanctuaire', texte: 'Tout le monde sait qui est {super}... Va demander un sort au Docteur Strange, au Sanctuaire (point jaune)' },
+    { type: 'mechants', texte: 'Le Vautour, Docteur Octopus et Venom, tous à la fois ! Bats-les avec les Spiderman d\'autres mondes. Encore {n}' },
+  ]},
+  // le grand final : sur l'échafaudage de la statue de la Liberté, contre le Bouffon vert, avec les Spiderman d'autres mondes
+  { nom: 'La statue de la Liberté', recompense: 60000, etapes: [
+    { type: 'statue', texte: 'Le Bouffon vert attaque la statue de la Liberté ! Va sur son île (point jaune) : par le portail du Sanctuaire, ou à la nage' },
+    { type: 'bouffonStatue', texte: 'Le Bouffon vert, plus fort que jamais ! Esquive ses piqués (Ctrl), relance-lui ses citrouilles (G), frappe-le quand il cale',
+      bulle: 'Le Bouffon vert tourne autour de toi. Ses <b>citrouilles</b> : attrape-les avec ta toile (<b>G</b>), et relance-les. Ses <b>piqués</b> : <b>Ctrl</b> quand ça picote. Tes amis collent son planeur : il cale, frappe-le !' },
+  ]},
 ];
+// les Spiderman d'autres mondes (missions « Le sort du Docteur Strange » et « La statue de la Liberté ») : leur nom, le dessin de leur costume
+// (comme au magasin de la tour des Avengers : DESSINS_SPIDER), les méchants qu'ils suivent d'abord (suit), et guitare : sa guitare fait mal à
+// Venom (le bruit). Tu peux en enlever un, ou en ajouter un autre (avec le dessin 'iron spider', 'noir' ou 'gwen' : des costumes du magasin)
+const SPIDERMAN_AUTRES_MONDES = [
+  { nom: 'Miles Morales', dessin: 'miles', suit: ['vautour', 'octopus', 'venom'] },
+  { nom: 'Spider-Man 2099', dessin: '2099', suit: ['octopus', 'vautour', 'venom'] },
+  { nom: 'Spider-Punk', dessin: 'punk', suit: ['venom', 'octopus', 'vautour'], guitare: true },
+];
+// Mysterio et ses illusions (la mission « Mysterio et la DeLorean ») : combien de fausses DeLorean autour du studio (en toucher une : elle
+// part en fumée verte, et un faux Spiderman en sort), combien de faux Spiderman au plus en même temps, et ce que dit Mysterio, de temps en
+// temps ({heros} : ton nom de super-héros). Ses drones cachés : REGLAGES.dronesMysterio
+const MYSTERIO = {
+  fausses: 5,
+  faux: 3,
+  phrases: [
+    '« Bienvenue dans mon monde, {heros} ! Ici, rien n\'est vrai... »',
+    '« Tu cherches ta DeLorean ? Laquelle ? HA HA HA ! »',
+    '« Tu ne peux pas te fier à tes yeux, {heros}... »',
+    '« Mes illusions sont parfaites ! Tu ne trouveras jamais mes drones ! »',
+  ],
+};
+// à New York, Mysterio a caché la DeLorean dans son studio : ses illusions, ses drones à trouver (avec le sens d'araignée) et à casser, puis
+// lui-même ; et 88 miles à l'heure pendant 3 secondes (comme le Sphinx et Mister Mxyzptlk)
+const DELOREAN_MYSTERIO = { nom: 'Mysterio et la DeLorean', recompense: 20000, etapes: [
+  { type: 'mysterio', lieu: 'ɱ', texte: 'La DeLorean a disparu ! Mysterio l\'a cachée dans son studio, à Brooklyn : vas-y (point jaune). Encore {n} drones',
+    bulle: 'Mets ton costume (<b>H</b>) : ton <b>sens d\'araignée</b> trouvera les drones cachés de Mysterio. Plus il picote, plus tu regardes vers un drone !' },
+  { type: 'conduire', voiture: 'DeLorean', texte: 'Plus d\'illusions ! Monte dans la vraie DeLorean, dans la cour du studio (point jaune)' },
+  RETROUVER_DELOREAN.etapes[1],
+]};
 const MISSIONS_CHAPITRES = {
   2: [...MISSIONS_MALIBU, DELOREAN_MANDARIN],
   3: [...MISSIONS_GOTHAM, DELOREAN_SPHINX],
   4: [...MISSIONS_METROPOLIS, DELOREAN_MXYZPTLK],
-  5: [...MISSIONS_NEWYORK, RETROUVER_DELOREAN],
+  5: [...MISSIONS_NEWYORK, DELOREAN_MYSTERIO],
 };
 // les missions d'un chapitre (1 = le premier), et celles du chapitre où l'on est
 const missionsDu = n => n === 1 ? MISSIONS : MISSIONS_CHAPITRES[n] || [];
@@ -17588,6 +17755,11 @@ const TENUES = {
   bouffon: () => ({ peau: '#3f8a2c', haut: '#3f8a2c', bas: '#3f8a2c', chaussures: '#5a2a72', cheveux: '#3f8a2c', carrure: 1.05 }),   // (sa peau : ses mains, dans ses gants verts ; voir creerBouffon)
   octopus: () => ({ peau: '#e2b894', haut: '#3a5a34', bas: '#2a2a26', chaussures: '#1a1410', cheveux: '#2a1c12', carrure: 1.12 }),   // (son long manteau vert, ses lunettes, ses bras : voir creerOctopus)
   venom: () => ({ peau: '#0b0b0e', haut: '#0b0b0e', bas: '#0b0b0e', chaussures: '#0b0b0e', cheveux: '#0b0b0e', carrure: 1.2 }),   // (tout noir : ses yeux, sa bouche, son araignée blanche, voir creerVenom)
+  carnage: () => ({ peau: '#c8101a', haut: '#c8101a', bas: '#c8101a', chaussures: '#c8101a', cheveux: '#c8101a', carrure: 1.05 }),   // (rouge vif : ses filaments noirs, ses bras-lames, voir creerCarnage)
+  mysterio: () => ({ peau: '#2f6a3a', haut: '#3c7a46', bas: '#3c7a46', chaussures: '#7a5a1a', cheveux: '#3c7a46', carrure: 1.05 }),   // (sa combinaison verte, sa cape violette, son bocal : voir creerMysterio)
+  illusion: () => ({ peau: '#c8141c', haut: '#c8141c', bas: '#1a3a9a', chaussures: '#c8141c', cheveux: '#c8141c', carrure: 1 }),   // (un faux Spiderman : habillé comme le vrai, voir creerIllusion)
+  venomAmi: () => TENUES.venom(),   // (Venom, ton ami contre Carnage : comme Venom)
+  allieSpider: () => ({ peau: '#18204c', haut: '#18204c', bas: '#18204c', chaussures: '#18204c', cheveux: '#18204c', carrure: 1 }),   // (un Spiderman d'un autre monde : son costume, voir creerAllieSpider)
   camarade: (fille = Math.random() < 0.5) => ({ peau: hasard(PEAUX), haut: hasard(['#c83a3a', '#3a6ac8', '#e8c040', '#5a9a5a', '#f0f0ee', '#8a4ab0']), bas: hasard(['#2a3a5a', '#3a3a42', '#6a5040']),
     chaussures: hasard(['#eee', '#222', '#a03030']), cheveux: hasard(['#1a1208', '#3a2a1a', '#8a6a3a', '#d8c080', '#a0401a']), cheveuxLongs: fille, fille, taille: entre(0.9, 0.97), carrure: 1 }),
 };
@@ -17598,11 +17770,11 @@ const TENUES = {
 // marche dans les rues. Les vigiles, les chiens et les gangs restent aussi dans leur pâté, mais n'attaquent que si on les provoque
 const NAZIS = ['soldat', 'boss', 'hitler', 'militaire', 'engel', 'anneaux', 'raza', 'monger', 'whiplash', 'whiplashArmure', 'drone', 'helico', 'extremis', 'killian', 'hulk', 'sentinelle', 'ultron', 'voyou', 'homme', 'pingouin',
   'bandit', 'doubleFace', 'mercenaire', 'bane', 'clown', 'joker', 'acolyte', 'sphinx', 'missile', 'luthor', 'droneLex', 'antenne', 'robotPirate', 'sonde', 'porteur', 'reparateur',
-  'brainiac', 'coeurMonde', 'zod', 'faora', 'doomsday', 'mxyzptlk', 'trafiquant', 'crusher', 'vautour', 'bouffon', 'octopus', 'venom'], VIGILES = ['garde', 'chien', 'gang'];
+  'brainiac', 'coeurMonde', 'zod', 'faora', 'doomsday', 'mxyzptlk', 'trafiquant', 'crusher', 'vautour', 'bouffon', 'octopus', 'venom', 'carnage', 'mysterio', 'illusion'], VIGILES = ['garde', 'chien', 'gang'];
 const VOLANTS = ['drone', 'helico', 'sentinelle', 'ultron', 'missile', 'droneLex', 'robotPirate', 'sonde', 'porteur', 'coeurMonde', 'zod', 'faora', 'mxyzptlk', 'vautour', 'bouffon'],
   LOURDS = ['monger', 'whiplash', 'whiplashArmure', 'helico', 'killian', 'hulk', 'ultron', 'raza', 'pingouin', 'doubleFace', 'bane', 'joker', 'sphinx', 'missile', 'luthor', 'antenne',
-    'porteur', 'reparateur', 'brainiac', 'coeurMonde', 'zod', 'faora', 'doomsday', 'mxyzptlk', 'crusher', 'vautour', 'bouffon', 'octopus', 'venom'];
-const LIBRES = ['whiplash', 'killian', 'hulk', 'doomsday', 'octopus', 'venom'];   // ceux-là ne gardent pas de pâté : ils vont où ils veulent
+    'porteur', 'reparateur', 'brainiac', 'coeurMonde', 'zod', 'faora', 'doomsday', 'mxyzptlk', 'crusher', 'vautour', 'bouffon', 'octopus', 'venom', 'carnage'];
+const LIBRES = ['whiplash', 'killian', 'hulk', 'doomsday', 'octopus', 'venom', 'carnage', 'mysterio', 'illusion'];   // ceux-là ne gardent pas de pâté : ils vont où ils veulent
 const fiche = p => ENNEMIS[p.elite ? 'elite' : p.type];   // sa ligne du tableau ENNEMIS
 const personnes = [];
 // le corps de ceux qui ne sont pas faits comme tout le monde (voir « Les missions d'Iron Man ») : une armure, des fouets, un hélicoptère...
@@ -17612,7 +17784,8 @@ const CORPS = { monger: () => creerMonger(), whiplash: t => creerWhiplash(t, fal
   bandit: t => creerBandit(t), doubleFace: t => creerDoubleFace(t), mercenaire: t => creerMercenaire(t), bane: t => creerBane(t),
   clown: t => creerClown(t), joker: t => creerJoker(t), acolyte: t => creerAcolyte(t), sphinx: t => creerSphinx(t),
   luthor: () => creerDrone({ ...ARMURE_LUTHOR, taille: ENNEMIS.luthor.taille }, false), droneLex: () => creerDrone(ARMURE_DRONE_LEX), robotPirate: () => creerDrone(ARMURE_ROBOT_PIRATE, false),
-  crusher: t => creerCrusher(t), vautour: t => creerVautour(t), bouffon: t => creerBouffon(t), octopus: t => creerOctopus(t), venom: t => creerVenom(t) };
+  crusher: t => creerCrusher(t), vautour: t => creerVautour(t), bouffon: t => creerBouffon(t), octopus: t => creerOctopus(t), venom: t => creerVenom(t),
+  carnage: t => creerCarnage(t), mysterio: t => creerMysterio(t), illusion: t => creerIllusion(t), allieSpider: t => creerHumain(t), venomAmi: t => creerVenom(t) };
 function creerPersonne(type, x, z, tenue = TENUES[type]?.(), y = hauteurSol(x, z)) {
   const h = type === 'chien' ? creerChien() : CORPS[type] ? CORPS[type](tenue) : creerHumain(tenue);
   if (type === 'boss') h.g.scale.setScalar(1.15);
@@ -21755,7 +21928,7 @@ function majSpiderMobile(dt) {
 // « sens: false », dans ENNEMIS : Venom), une roquette, une voiture qui fonce sur lui (lancée, ou qui roule vite), une voiture en feu qui va
 // sauter, et ce qu'une mission lui annonce (picoter). La fenêtre : REGLAGES.sensAraignee (plus longue avec l'amélioration) ---
 // sens : { t : le picotement dure encore t secondes ; attaque : dans combien de secondes ça arrive ; de : d'où ça vient }
-const sens = { t: 0, attaque: Infinity, de: null };
+const sens = { t: 0, attaque: Infinity, de: null, piste: 0 };   // (piste : de 0 à 1, une mission te fait chercher quelque chose de caché, les drones de Mysterio : le picotement, sans attaque)
 const fenetreSens = () => R_.sensAraignee * niveauAvengers('sens', 'fenetre');
 // quelque chose (de : un personnage, une voiture, un point) va le toucher dans « dans » secondes : le picotement
 function declarerMenace(de, dans) {
@@ -21812,14 +21985,14 @@ function majSens(dt) {
   if (J.esquive && (J.esquive.t += dt) >= J.esquive.garde) J.esquive = null;   // (fini : ce qui arrive le touche de nouveau)
   if (actif) chercherMenaces();
   if (!sensH && chezPeter) { sensH = new THREE.Mesh(GEO_SENS, M_SENS); sensH.raycast = () => {}; sensH.position.y = 0.06; joueurH.tete.add(sensH); }
-  if (sensH) { sensH.visible = sens.t > 0; if (sensH.visible) sensH.scale.setScalar(1 + 0.12 * Math.sin(temps * 45)); }
+  if (sensH) { sensH.visible = sens.t > 0 || (sens.piste > 0.05 && actif); if (sensH.visible) sensH.scale.setScalar(sens.t > 0 ? 1 + 0.12 * Math.sin(temps * 45) : 0.55 + 0.6 * sens.piste + 0.1 * sens.piste * Math.sin(temps * 45)); }
   $('sens').style.display = sens.t > 0 && (J.vue === 1 || tropPres) ? 'block' : 'none';
 }
 // --- L'esquive : Ctrl pendant le picotement. Il bondit de côté (de REGLAGES.esquive mètres, en REGLAGES.dureeEsquive secondes) en faisant la
 // roue ; ce qui arrivait le rate. Q ou D : de ce côté ; sinon, de côté par rapport à ce qui arrive (pas vers un mur) ---
 // Venom se dresse pour frapper, tout près (ton sens d'araignée ne le sent pas : il faut le regarder ; Ctrl esquive quand même)
 // (rend ce Venom, ou rien : sans picotement, l'esquive part de lui, et sa garde dure jusqu'à son coup)
-const venomSeDresse = () => chezPeter && personnes.find(p => p.type === 'venom' && !p.supprimer && p.venom?.attaque?.sorte === 'frappe' && p.venom.attaque.t < fiche(p).elan && dist(p, J) < 6) || null;
+const venomSeDresse = () => chezPeter && personnes.find(p => (p.type === 'venom' || p.type === 'carnage') && !p.supprimer && !p.cinema && p.venom?.combat && p.venom?.attaque?.sorte === 'frappe' && p.venom.attaque.t < fiche(p).elan && dist(p, J) < 6) || null;
 const peutEsquiver = () => chezPeter && (sens.t > 0 || venomSeDresse()) && enCostumeSpider() && libreAPied() && !J.nage && !J.superman && !J.esquive && !(J.tEsquive > 0) && !J.roule && !J.echelle && !cocon;   // (en volant, Ctrl descend toujours)
 function esquiver() {
   const V = sens.t > 0 ? null : venomSeDresse();   // (pas de picotement : c'est Venom qui se dresse, tout près ; le dernier picotement, lui, peut venir de loin et de longtemps)
@@ -23176,7 +23349,7 @@ function blesser(p, degats, parJoueur = true) {
   if (p.type === 'mxyzptlk') { if (parJoueur) chatouilleMxy(); return; }   // (Mister Mxyzptlk : rien ne lui fait de mal)
   if (p.type === 'doomsday') degats = degatsDoomsday(p, degats, parJoueur);   // (sans la lance de kryptonite, presque rien)
   if (p.type === 'octopus' && octopusProtege(p, parJoueur)) return;   // (Docteur Octopus : seul Spiderman lui fait mal ; à la mission 11, seulement ses voitures renvoyées)
-  if (p.type === 'venom') degats = degatsVenom(p, degats, parJoueur);   // (Venom : presque rien, sauf quand le bruit ou le feu l'affaiblit)
+  if (p.type === 'venom' || p.type === 'carnage') degats = degatsVenom(p, degats, parJoueur);   // (Venom, Carnage : presque rien, sauf quand le bruit ou le feu l'affaiblit)
   if (!parJoueur && passantDuPont(p)) return;   // (les passants du pont de Brooklyn, à la mission « L'autoroute aux tentacules » : ce que Docteur Octopus jette ne les blesse pas)
   if (p.plancher !== undefined) degats = Math.min(degats, Math.max(0, p.vie - p.plancher));   // (une mission où il s'enfuit à la moitié de sa vie : il ne tombe jamais plus bas)
   if (p.affaibli && !parJoueur) degats = Math.min(degats, Math.max(0, p.vie - fiche(p).vie * 0.25));   // (à la revanche, ni la police ni une voiture qui explose ne l'achèvent : c'est Batman qui finit le travail)
@@ -23190,6 +23363,7 @@ function blesser(p, degats, parJoueur = true) {
   liberer(p);
   p.mort = 0.001; p.chute = Math.cos(angleVers(p, J) - p.angle) > 0 ? -1 : 1;
   if (CHAPITRE.sansReproche && parJoueur && ['pieton', 'flic', 'garde', 'rescape', 'passager', 'camarade'].includes(p.type)) victime();   // un héros sans reproche : une victime (voir l'amende)
+  if (p.type === 'illusion') { dissiperIllusion(p); return; }   // (un faux Spiderman de Mysterio : une illusion, qui part en fumée verte)
   if (CHAPITRE.neTuePas && !(chezPeter && (p.h.drone || p.h.helico || p.h.machine))) { assommer(p); return; }   // à Gotham, Batman ne tue jamais : il est seulement assommé (et un passant reste une victime) ; à New York, Spiderman non plus, mais une machine (un drone, un hélicoptère : pas des gens) est abattue
   if (p.type === 'anneaux' && Math.random() < 0.25) creerObjet({ type: 'arme', arme: p.armeIdx, x: p.x, z: p.z, y: p.y });   // une fois sur quatre, il lâche son fusil
   if (p.type === 'monger') mongerVaincu(p);
@@ -23240,6 +23414,7 @@ const abrite = () => J.voiture && !J.voiture.forme.ouvert;   // une carrosserie 
 // quelque part : le bouclier d'Iron Man arrête ce qui vient de devant lui
 function blesserJoueur(degats, gilet = true, de = null) {
   if (J.mort || voyage || (estBlindee(J.voiture) && !J.voiture.forme.ouvert) || invincible() || sceneEmbuscade() || J.esquive) return;   // (ni pendant l'esquive de Spiderman : ce qui arrivait le rate)   // dans une voiture blindée, rien ne passe (sauf sur le Batpod, qui est ouvert ; ni quand il est parti dans un autre chapitre, ni pendant l'embuscade)
+  if (de?.reuni) degats *= R_.degatsReunis;   // (le Vautour, Docteur Octopus et Venom, revenus ensemble par le sort raté du Docteur Strange : un peu moins forts)
   if (J.robot?.armure) { toucherArmure(J.robot, degats); return; }   // dans l'armure : c'est elle qui encaisse tout, jusqu'à ce qu'elle casse
   if (de && bouclierLeve() && Math.abs(diffAngle(J.lacet, angleVers(J, de))) < armureDe(J.ironman.armure).bouclier.angle * Math.PI / 180) { // le bouclier, levé vers là d'où ça vient
     joueurH.ironman?.bouclier?.getWorldPosition(vTmp2); etincelles(vTmp2.clone(), 5, 3); bip(2400, 1500, 0.1, 'sine', 0.05);
@@ -24754,6 +24929,7 @@ function dansLeDos(p) {
 function majPersonne(p, dt) {
   const d = dist(p, J);
   p.h.g.visible = d < (p.lourd ? 450 : 220);   // (Iron Monger, si grand, se voit de plus loin)
+  if (p.cinema) { p.cinema(p, dt, d); return; }   // (à New York : une mission le fait bouger à sa façon, il est aspiré par un portail du Docteur Strange... voir « Les missions de Spiderman »)
   if (p.h.helico) { majHelico(p, dt, d); return; }   // un hélicoptère du Mandarin : il vole, il tire, il tombe (voir « Les missions d'Iron Man »)
   if (p.type === 'missile') { majMissile(p, dt, d); return; }   // un missile de Lex Luthor (voir « Les missions de Superman »)
   if (p.type === 'lois') { majLois(p, dt); return; }            // Lois Lane, qui tombe du toit du Daily Planet
@@ -24779,7 +24955,9 @@ function majPersonne(p, dt) {
   }
   if (p.type === 'crusher') { majCrusher(p, dt, d); return; }   // Crusher Hogan, le catcheur : ses coups, ses charges (et la toile qui le colle)
   if (p.type === 'octopus') { majOctopus(p, dt, d); return; }   // Docteur Octopus : ses quatre bras de métal (il marche dessus, grimpe aux murs, frappe, lance)
-  if (p.type === 'venom') { majVenom(p, dt, d); return; }       // Venom : il court, bondit, frappe, lance sa toile ; le bruit et le feu l'affaiblissent
+  if (p.type === 'venom' || p.type === 'carnage') { majVenom(p, dt, d); return; }       // Venom (et Carnage) : il court, bondit, frappe, lance sa toile ; le bruit et le feu l'affaiblissent
+  if (p.type === 'mysterio') { majMysterio(p, dt, d); return; }   // Mysterio : il disparaît dans sa fumée, et lance des boules de fumée verte
+  if (p.type === 'illusion') { majIllusion(p, dt, d); return; }   // un faux Spiderman de Mysterio : il court vers toi, et frappe
   if (p.spider) { majFigurantSpider(p, dt, d); return; }        // un figurant des missions de Spiderman (sa classe, le passant de la ruelle...)
   if (p.releve !== undefined) { relever(p, dt); return; }
   if (p.pris) { majPris(p, dt); return; }   // emballé dans un filet, ou paralysé
@@ -32982,7 +33160,8 @@ if (chezPeter && PARC_CENTRAL) { // la grande clairière de Central Park (les vo
 // les étapes qui n'existent qu'à New York (voir MISSIONS_NEWYORK)
 const TYPES_SPIDERMAN = ['morsure', 'couture', 'catch', 'vente', 'filature', 'vautour', 'empire', 'vitre', 'cabine', 'amis', 'ferry', 'bateau', 'retenir', 'soudure',
   'cargo', 'vautourAvion', 'plage', 'festival', 'balcon', 'bouffon', 'planeur', 'telepherique', 'bouffonPont', 'banque', 'octopusBanque', 'coffre', 'sauverVoitures', 'renvoyer',
-  'metro', 'octopusTrain', 'freins', 'labo', 'octopusLabo', 'brasEtoile', 'noyerEtoile', 'meteorite', 'cloches', 'chantier', 'venom', 'cocons'];
+  'metro', 'octopusTrain', 'freins', 'labo', 'octopusLabo', 'brasEtoile', 'noyerEtoile', 'meteorite', 'cloches', 'chantier', 'venom', 'cocons',
+  'timesSquare', 'carnage', 'sanctuaire', 'mechants', 'statue', 'bouffonStatue', 'mysterio'];
 const TYPES_FERRY = ['ferry', 'bateau', 'retenir', 'soudure'], TYPES_AVION = ['cargo', 'vautourAvion', 'plage'], TYPES_FESTIVAL = ['festival', 'balcon', 'bouffon'];
 // figeSpider : une scène d'une mission le tient (la morsure, la couture, Crusher Hogan qui l'a attrapé) : il ne bouge plus (voir mettreAJour)
 let figeSpider = false;
@@ -34396,9 +34575,14 @@ function versGarde(p, B, m, sol) {
 }
 // son rire : « HA HA HA HA ! », de plus en plus aigu
 function rireBouffon(p, dire = false) { p.bouffon.rire = 1.1; if (dire && dist(p, J) < 120) annonce('', tr('HA HA HA HA !'), 1.5); }
+// le sol sous le Bouffon vert (sur la statue de la Liberté, quand tu es sous un plancher de l'échafaudage, il descend jusqu'à toi, à travers)
+function solBouffon(p, B) {
+  const sol = hauteurSol(p.x, p.z, p.y + 0.5);
+  return B.surPlace && !J.mort && hauteurSol(J.x, J.z, J.y + 40) > J.y + 2 ? Math.min(sol, J.y) : sol;
+}
 function majBouffon(p, dt, d) {
-  const B = p.bouffon ||= { mode: 'plane', t: 0, centre: { x: p.x, y: p.y, z: p.z } }, E = fiche(p), h = p.h, sol = hauteurSol(p.x, p.z, p.y + 0.5);
-  B.t += dt; p.sonne = Math.max(0, (p.sonne || 0) - dt);
+  const B = p.bouffon ||= { mode: 'plane', t: 0, centre: { x: p.x, y: p.y, z: p.z } }, E = fiche(p), h = p.h, sol = solBouffon(p, B);
+  B.t += dt; p.sonne = Math.max(0, (p.sonne || 0) - dt * (B.surPlace ? 0.7 : 1));   // (sur la statue de la Liberté, il reste sonné plus longtemps : 3 s)
   let m = { vx: 0, vy: 0, vz: 0 }, penche = 0.15, regard = null, bras = 0;
   if (p.vie <= 0) { B.vy = (B.vy || 0) - R_.gravite * dt; m.vy = B.vy; if (B.garde) versGarde(p, B, m, sol); }   // (au tapis, en l'air : il tombe ; au-dessus du fleuve, sur le pont)
   else switch (B.mode) {
@@ -34421,7 +34605,13 @@ function majBouffon(p, dt, d) {
       } else if (B.t > 3) { B.mode = 'remonte'; B.t = 0; }
       break; }
     case 'nargue': { const q = { x: p.x, y: J.y + 0.9, z: p.z }; m = versVautour(p, q, 3, dt); regard = J; if (B.t > 2.2) { B.mode = 'remonte'; B.t = 0; } break; }
-    case 'sonne': m.vy = Math.max(-9, (sol - p.y) * 6); if (B.garde) versGarde(p, B, m, sol); penche = -0.3; regard = J; if (p.sonne <= 0) { B.mode = 'remonte'; B.t = 0; } break;
+    case 'sonne': // (surPlace : sur la statue de la Liberté, son planeur cale à ta hauteur, à 2 m de toi, du côté de la mer, et il se secoue)
+      if (B.surPlace) {
+        const L = statueLiberte, a = Math.atan2(J.x - L.x, J.z - L.z), q = { x: J.x + Math.sin(a) * 2, z: J.z + Math.cos(a) * 2 }, l = Math.hypot(q.x - p.x, q.z - p.z);
+        m.vy = clamp((Math.max(sol, J.y) + 0.6 - p.y) * 3, -12, 12); B.secoue = 0.1;
+        if (l > 0.3) { const v = Math.min(l * 3, 12); m.vx = (q.x - p.x) / l * v; m.vz = (q.z - p.z) / l * v; }
+      } else m.vy = Math.max(-9, (sol - p.y) * 6);
+      if (B.garde) versGarde(p, B, m, sol); penche = -0.3; regard = J; if (p.sonne <= 0) { B.mode = 'remonte'; B.t = 0; } break;
     case 'remonte': m = { vx: Math.sin(p.angle) * -4, vy: 6, vz: Math.cos(p.angle) * -4 }; regard = J; if (B.t > 1) { B.mode = B.apres || 'tourne'; B.t = 0; } break;
     case 'fuite': { const c = B.cap ?? (B.cap = angleVers(J, p)); m = { vx: Math.sin(c) * 30, vy: 8, vz: Math.cos(c) * 30 }; penche = 0.6; if (B.t > 6) p.supprimer = true; break; }
     case 'trajet': majTrajetBouffon(p, dt, d); m = B.m; penche = 0.5; break;
@@ -36325,10 +36515,10 @@ function creerVenom(t) {
   }
   return h;
 }
-function creerVenomPerso(x, z, y, angle) {
-  const p = creerPersonne('venom', x, z, undefined, y);
+function creerVenomPerso(x, z, y, angle, type = 'venom') {   // (type : 'carnage', pour Carnage, qui fait comme lui)
+  const p = creerPersonne(type, x, z, undefined, y);
   p.angle = angle; p.zone = null; p.plancher = 1;
-  p.venom = { etat: 'chasse', t: 0, cd: 1.5, faible: 0, tBond: 0, tToile: 0, vy: 0, combat: false };
+  p.venom = { etat: 'chasse', t: 0, cd: 1.5, faible: 0, tBond: 0, tToile: 0, vy: 0, combat: false, tSaut: entre(...(fiche(p).saut || [6, 9])) };
   return p;
 }
 // un grand bond (vers : où il retombe ; h : de combien il monte en plus ; apres : quand il retombe)
@@ -36364,13 +36554,13 @@ function affaiblirVenom(p, texte) {
   const V = p?.venom;
   if (!V || V.etat !== 'chasse' || V.bond || p.vie <= p.plancher + 0.5) return;
   V.faible = R_.venomFaible; finToileVenom(V.attaque); V.attaque = null; liberer(p);
-  annonce(tr('VENOM HURLE !'), tr(texte) + ' · ' + tr('Frappe-le, vite !'), 2.5);
+  annonce(tr(p.type === 'carnage' ? 'CARNAGE HURLE !' : 'VENOM HURLE !'), tr(texte) + ' · ' + tr('Frappe-le, vite !'), 2.5);
   bip(800, 200, 0.9, 'sawtooth', 0.15);
 }
 // ce que lui font tes coups : presque rien, sauf quand il est affaibli (voir blesser)
 function degatsVenom(p, degats, parJoueur) {
   if (p.venom?.faible > 0) return degats;
-  if (parJoueur && temps - (p.tProtege ?? -9) > 4) { p.tProtege = temps; annonce('', tr(coconsMission ? 'Tes coups ne lui font presque rien ! Libère les cocons : il finira par repartir' : 'Tes coups ne lui font presque rien ! Le bruit et le feu l\'affaiblissent'), 2.5); }
+  if (parJoueur && temps - (p.tProtege ?? -9) > 4) { p.tProtege = temps; annonce('', tr(coconsMission ? 'Tes coups ne lui font presque rien ! Libère les cocons : il finira par repartir' : strangeMission ? 'Tes coups ne lui font presque rien ! Le bruit lui fait mal : la guitare de Spider-Punk' : 'Tes coups ne lui font presque rien ! Le bruit et le feu l\'affaiblissent'), 2.5); }
   return degats * (fiche(p).resiste ?? 0.05);
 }
 function majVenom(p, dt, d) {
@@ -36383,7 +36573,11 @@ function majVenom(p, dt, d) {
   if (V.bond) { // un grand bond
     const B = V.bond; B.t += dt; const s = Math.min(1, B.t / B.T);
     p.x = lerp(B.de.x, B.vers.x, s); p.z = lerp(B.de.z, B.vers.z, s); p.y = lerp(B.de.y, B.vers.y, s) + Math.sin(Math.PI * s) * B.h; vise = angleVers(B.de, B.vers); pose = { plie: 0.7, leve: 1.3 };
+    if (B.saut && !J.mort) picoter(p, Math.max(0, B.T - B.t));   // (Carnage te saute dessus, de son mur : ça picote, Ctrl l'esquive)
     if (s >= 1) { V.bond = null; V.vy = 0; if (dist(p, J) < 14) { bruit(0.5, 200, 0.3); J.secousse = Math.max(J.secousse || 0, 0.15); } B.apres?.(p); }
+  } else if (V.mur) { // (Carnage, accroché à un mur : il te regarde... puis te saute dessus)
+    V.mur.t -= dt; vise = angleVers(p, J); pose = { leve: 1.8, plie: 0.7, ecarte: 1 };
+    if (V.mur.t <= 0 || !combat) { V.mur = null; if (combat) sauterSurJ(p); }
   } else {
     const sol = hauteurSol(p.x, p.z, p.y + 0.5);   // (lâché en l'air : il tombe)
     if (p.y > sol + 0.05) { V.vy -= R_.gravite * dt; p.y = Math.max(sol, p.y + V.vy * dt); } else { p.y = sol; V.vy = 0; }
@@ -36395,6 +36589,7 @@ function majVenom(p, dt, d) {
     else if (combat) {
       const loin = V.zone && (J.x < V.zone[0] - 12 || J.x > V.zone[2] + 12 || J.z < V.zone[1] - 12 || J.z > V.zone[3] + 12);
       if (loin) { if (dist(p, V.base) > 3) { vise = angleVers(p, V.base); vitesse = E.vitesse * 0.6; } }   // (Spiderman est parti loin du chantier : il l'attend au milieu)
+      else if (E.saut && (V.tSaut -= dt) <= 0 && sauterAuMur(p)) {}   // (Carnage : il bondit sur un mur)
       else if (Math.abs(dy) < 2.2 && dh < E.portee + 0.4 && V.cd <= 0) { V.attaque = { sorte: 'frappe', t: 0 }; V.cd = entre(...E.tir); }
       else if (J.sol && !J.nage && Math.abs(dy) >= 2.2 && dh < 45 && V.tBond <= 0) bondVersJ(p);
       else if ((!J.sol || Math.abs(dy) >= 2.2) && dh < 32 && V.cd <= 0 && V.tToile <= 0) { V.attaque = { sorte: 'toile', t: 0 }; V.cd = entre(...E.tir); V.tToile = 4; }
@@ -36419,7 +36614,7 @@ function majAttaqueVenom(p, dt, d) {
       p.angle = lerpAngle(p.angle, angleVers(p, J), 8 * dt);
       if (!A.cri) {
         A.cri = true; bip(160, 90, 0.5, 'sawtooth', 0.1 * clamp(1 - d / 40, 0.2, 1));
-        if (!V.prevenu && d < 8) { V.prevenu = true; annonce(tr('TON SENS NE PICOTE PAS !'), tr('Venom, ton sens d\'araignée ne le sent pas : regarde-le. Il se dresse ? Ctrl !'), 3); }
+        if (!V.prevenu && d < 8) { V.prevenu = true; annonce(tr('TON SENS NE PICOTE PAS !'), tr(p.type === 'carnage' ? 'Ton sens d\'araignée ne sent pas Carnage : regarde-le. Il lève ses lames ? Ctrl !' : 'Venom, ton sens d\'araignée ne le sent pas : regarde-le. Il se dresse ? Ctrl !'), 3); }
       }
       return;
     }
@@ -36727,6 +36922,794 @@ function mortVenom() {
   if (M?.p && !M.p.supprimer && M.phase === 'cocons') { M.p.supprimer = true; M.p = null; M.tVenom = R_.retourVenom; }
 }
 
+// --- Carnage (Cletus Kasady et le « petit » rouge de Venom) : rouge vif, des filaments noirs partout, de grands yeux blancs en pointe, ses
+// dents, et ses bras qui deviennent des lames (une grande lame rouge sombre au bout de chaque main), des vrilles qui sortent de son dos. Il
+// fait comme Venom (majVenom), en plus rapide ; et il bondit sur les murs, d'où il te saute dessus (sauterAuMur, sauterSurJ) ---
+const formesCarnage = () => formePartagee('Carnage', () => ({ lame: new THREE.ConeGeometry(0.05, 0.75, 4).scale(1, 1, 0.35).rotateX(Math.PI).translate(0, -0.4, 0),
+  filament: new THREE.BoxGeometry(0.012, 0.3, 0.012), vrille: new THREE.CylinderGeometry(0.008, 0.022, 0.5, 4).translate(0, 0.25, 0) }));
+function creerCarnage(t) {
+  const h = creerHumain(t), F = formesVenom(), C = formesCarnage();
+  h.g.scale.setScalar(ENNEMIS.carnage.taille || 1.25);
+  if (h.cheveux) h.cheveux.visible = false;
+  for (const s of [-1, 1]) piece(F.oeil, '#f6f6f4', h.tete, s * 0.05, 0.036, 0.108).rotation.z = s * 0.75;   // ses yeux blancs, en pointe
+  piece(F.bouche, '#3a0608', h.tete, 0, -0.058, 0.104);   // sa bouche...
+  for (let k = 0; k < 7; k++) piece(F.dent, '#f4f2ea', h.tete, (k - 3) * 0.02, -0.043, 0.124 - Math.abs(k - 3) * 0.005).rotation.x = Math.PI;   // ...et ses dents
+  for (let k = 0; k < 6; k++) piece(F.dent, '#f4f2ea', h.tete, (k - 2.5) * 0.02, -0.074, 0.12 - Math.abs(k - 2.5) * 0.005);
+  for (const b of [h.brasD, h.brasG]) piece(C.lame, '#7a0810', b.main, 0, 0, 0);   // ses bras-lames
+  for (let k = 0; k < 16; k++) piece(C.filament, '#0b0b0e', h.haut, entre(-0.16, 0.16), entre(0.12, 0.6), k % 2 ? 0.135 : -0.135).rotation.z = entre(-1.2, 1.2);   // ses filaments noirs
+  for (const b of [h.brasD, h.brasG, h.jambeD, h.jambeG]) for (let k = 0; k < 2; k++) piece(C.filament, '#0b0b0e', b.haut || b, entre(-0.03, 0.03), -0.15 - k * 0.12, 0.05).rotation.z = entre(-0.8, 0.8);
+  for (let k = 0; k < 5; k++) piece(C.vrille, '#b00c16', h.haut, entre(-0.12, 0.12), 0.5, -0.13).rotation.set(-0.5 - Math.random() * 0.7, 0, entre(-0.9, 0.9));   // ses vrilles, dans son dos
+  return h;
+}
+// il bondit sur un mur (à 16 m au plus, de 5 à 8 m de haut), s'y accroche (V.mur), te regarde... et te saute dessus
+function sauterAuMur(p) {
+  const V = p.venom, y = p.y + entre(5, 8), m = murProche(p.x, y, p.z, 16);
+  V.tSaut = entre(...fiche(p).saut);
+  if (!m || m.d < 3 || J.mort) { V.tSaut = 1.5; return false; }
+  const x = p.x + Math.sin(m.a) * (m.d - 0.7), z = p.z + Math.cos(m.a) * (m.d - 0.7);
+  if (dansBatiment(x, y, z) || !dansBatiment(x + Math.sin(m.a) * 1.2, y + 1.5, z + Math.cos(m.a) * 1.2)) { V.tSaut = 1.5; return false; }   // (un vrai mur, plus haut que lui)
+  bondVenom(p, { x, y, z }, 1.5, q => { q.venom.mur = { t: entre(0.7, 1.2) }; q.venom.vy = 0; q.angle = angleVers(q, J); });
+  return true;
+}
+// de son mur, il te saute dessus : à l'arrivée, ses lames (sauf si tu as esquivé)
+function sauterSurJ(p) {
+  const a = angleVers(J, p), q = { x: J.x + Math.sin(a) * 1.2, z: J.z + Math.cos(a) * 1.2 };
+  q.y = hauteurSol(q.x, q.z, J.y + 1.5);
+  if (Math.abs(q.y - J.y) > 1.2 || q.y < EAU) { q.x = J.x; q.z = J.z; q.y = Math.max(hauteurSol(J.x, J.z, J.y + 0.5), EAU + 0.5); }
+  bondVenom(p, q, 1, o => { if (o.vie > 0 && !J.mort && o.venom.combat && Math.hypot(J.x - o.x, J.z - o.z) < 2.4 && Math.abs(J.y - o.y) < 2) { blesserJoueur(fiche(o).degats, true, o); if (!J.esquive) repousserJ(o, 6); } });
+  p.venom.bond.saut = true; p.venom.tBond = 2;
+}
+
+// --- les amis de Spiderman (missions 17 à 19) : Venom, avec toi contre Carnage ; les Spiderman d'autres mondes (SPIDERMAN_AUTRES_MONDES),
+// contre les méchants réunis, puis contre le Bouffon vert. Un ami suit un méchant (cible ; choisir : qui il suit quand le sien est battu),
+// saute de place en place autour de lui (à ta hauteur), et t'aide tous les REGLAGES.aideAmis secondes (aider : ce qu'il fait). Rien ne le
+// blesse, et tes coups le traversent (spider). Tombé à l'eau, ou trop loin : il te rejoint ---
+const amisSpider = [];
+function creerAmiSpider(type, x, z, y, quoi = {}) {
+  const p = creerPersonne(type, x, z, TENUES[type]?.(), y);
+  Object.assign(p, { invincible: true, alerte: false, zone: null, vie: 100, peur: 0, spider: { ami: true }, anime: majAmiSpider });
+  p.ami = { cible: null, bond: null, t: 0, vy: 0, tAide: entre(3, R_.aideAmis), tSaut: entre(0.5, 1.5), tPose: 0, ...quoi };
+  amisSpider.push(p);
+  return p;
+}
+// un Spiderman d'un autre monde (S : sa ligne de SPIDERMAN_AUTRES_MONDES), habillé du costume du magasin qui porte son dessin
+function amiAutreMonde(S, x, z, y, choisir) {
+  const p = creerAmiSpider('allieSpider', x, z, y, { nom: S.nom, guitare: !!S.guitare, suit: S.suit, choisir, aider: aideAutreMonde, couleur: '#ff8a30' });
+  habillerSpiderman(p.h, { dessin: S.dessin });
+  return p;
+}
+function majAmiSpider(p, dt, d) {
+  const A = p.ami, h = p.h;
+  A.t += dt; A.tPose = Math.max(0, A.tPose - dt);
+  let c = A.cible;
+  if (!c || c.supprimer || c.vie <= 0 || c.cinema || c.assomme) c = A.cible = A.choisir ? A.choisir(p) : null;
+  const ref = c && !VOLANTS.includes(c.type) ? c : J;   // (il reste près de celui qu'il suit ; s'il vole, près de toi)
+  if (A.bond) { // un bond
+    const B = A.bond; B.t += dt; const s = Math.min(1, B.t / B.T);
+    p.x = lerp(B.de.x, B.vers.x, s); p.z = lerp(B.de.z, B.vers.z, s); p.y = lerp(B.de.y, B.vers.y, s) + Math.sin(Math.PI * s) * B.h;
+    if (s >= 1) { A.bond = null; A.vy = 0; B.apres?.(p); }
+  } else {
+    const sol = hauteurSol(p.x, p.z, p.y + 0.5);
+    if (p.y > sol + 0.05) { A.vy -= R_.gravite * dt; p.y = Math.max(sol, p.y + A.vy * dt); } else { p.y = sol; A.vy = 0; }
+    if ((p.y < EAU - 0.3 || dist(p, J) > 70) && !J.mort && !A.reste) { const q = placeAmi(J, 0); if (q) { gouttes(p.x, p.y + 1, p.z, 4, A.couleur, 1.2, 0.6, 0.5); Object.assign(p, q); A.vy = 0; } }   // (tombé à l'eau, ou trop loin : il te rejoint)
+    if (!A.reste && (A.tSaut -= dt) <= 0) { A.tSaut = entre(1.6, 3.2); const q = placeAmi(ref, ref === J ? 0 : 1.5); if (q) sauterAmi(p, q); }
+  }
+  if (c && A.aider && !A.reste && (A.tAide -= dt) <= 0 && !J.mort && !figeSpider) { A.tAide = A.aider(p, c) ? R_.aideAmis * entre(0.85, 1.2) : 1; if (A.tAide > 1) A.tPose = 0.6; }
+  p.angle = lerpAngle(p.angle, angleVers(p, A.regarde || c || J), 6 * dt);
+  if (!h.g.visible) return;
+  h.g.position.set(p.x, p.y, p.z); h.g.rotation.set(0, p.angle, 0);
+  animerHumain(h, 0, dt, A.tPose > 0 ? { tend: 1, leve: 1.3 } : A.bond ? { plie: 0.7, leve: 1.2 } : A.pose === 'acclame' ? { leve: 1.6 + 0.4 * Math.sin(temps * 9 + p.z) } : { plie: 0.4 });
+  membresMous(h, dt, { sol: p.y });
+}
+// une place pour lui, à 3 à 7 m de o, sur le sol (le toit, l'échafaudage) où tu es : ni dans un mur, ni dans l'eau
+function placeAmi(o, ecart = 1.5) {
+  const ref = hauteurSol(J.x, J.z, J.y + 0.5);
+  for (let k = 0; k < 8; k++) {
+    const a = entre(0, 6.28), r = entre(3, 7), x = o.x + Math.sin(a) * r, z = o.z + Math.cos(a) * r, y = hauteurSol(x, z, ref + 2);
+    if (y > EAU + 0.3 && Math.abs(y - ref) < 2.5 + ecart && !dansBatiment(x, y + 1, z)) return { x, y, z };
+  }
+  return null;
+}
+function sauterAmi(p, q, apres = null) {
+  const d = Math.hypot(q.x - p.x, q.z - p.z);
+  p.ami.bond = { de: V3(p.x, p.y, p.z), vers: V3(q.x, q.y, q.z), t: 0, T: clamp((d + Math.abs(q.y - p.y)) / 16, 0.35, 1.4), h: 1 + d * 0.12 + Math.max(0, q.y - p.y) * 0.3, apres };
+}
+// ils rentrent chez eux, chacun par un portail (renvoyerAmis) ; ou ils s'en vont tout de suite (le code MISSION : enleverAmis)
+function renvoyerAmis() { for (const p of amisSpider) if (!p.supprimer && !p.cinema) aspirer(p, true); amisSpider.length = 0; }
+function enleverAmis() { for (const p of amisSpider) p.supprimer = true; amisSpider.length = 0; }
+// un Spiderman d'un autre monde aide (c : le méchant qu'il suit) : sa toile colle les ailes du Vautour (il tombe, sonné), les bras de Docteur
+// Octopus, le planeur du Bouffon vert (sonnés : tes coups comptent double) ; la guitare de Spider-Punk fait mal à Venom. Rend vrai s'il a aidé
+function aideAutreMonde(a, c) {
+  const nom = a.ami.nom, E = fiche(c);
+  if (dist(a, c) > (c.type === 'venom' ? 12 : 30)) return false;
+  if (c.type === 'venom') {
+    if (!a.ami.guitare || c.venom.faible > 0 || c.venom.bond) return false;   // (seule la guitare de Spider-Punk lui fait mal)
+    gouttes(a.x, a.y + 1.3, a.z, 3, '#f4f2ea', 5, 0.6, 0.3); bip(196, 392, 0.5, 'sawtooth', 0.08); bip(294, 588, 0.5, 'square', 0.05);
+    affaiblirVenom(c, 'La guitare de Spider-Punk lui fait mal !');
+    return true;
+  }
+  if (c.type === 'vautour') { const V = c.vautour; if (!['tourne', 'remonte', 'tire', 'escorte', 'pique'].includes(V.mode)) return false; V.mode = 'sonne'; V.t = 0; c.sonne = E.sonne; annonce('', tr('{nom} colle les ailes du Vautour : il tombe, sonné ! Frappe-le !', { nom }), 2.5); }
+  else if (c.type === 'octopus') { if (c.sonne > 0) return false; c.sonne = E.sonne; annonce('', tr('{nom} colle les bras de Docteur Octopus : il est sonné ! Frappe-le !', { nom }), 2.5); }
+  else if (c.type === 'bouffon') { const B = c.bouffon; if (c.sonne > 0 || B.mode !== 'tourne' || B.t < 4) return false;   // (pas avant qu'il ait tourné 4 s : il a le temps d'attaquer)
+    B.mode = 'sonne'; B.t = 0; c.sonne = E.sonne; annonce('', tr('{nom} colle le planeur du Bouffon vert : il cale ! Frappe-le !', { nom }), 2.5); }
+  else return false;
+  a.h.g.updateMatrixWorld(true);
+  fil(a.h.brasD.main.getWorldPosition(V3()), V3(c.x, c.y + 1.2 * c.h.g.scale.y, c.z), 0.3); bip(1800, 600, 0.08, 'triangle', 0.04 * clamp(1 - dist(a, J) / 60, 0.1, 1));
+  return true;
+}
+
+// --- les portails du Docteur Strange (des étincelles orange, en cercle) : un portail s'ouvre à côté d'un méchant battu, et l'aspire (mission
+// 18) ; un Spiderman d'un autre monde y rentre chez lui (ami). Il tourne, rapetisse, et disparaît dedans ; le portail se referme ---
+const portailsStrange = [];   // { g, m, t, vie : quand il se referme, taille }
+function ouvrirPortail(x, y, z, face, taille = 1) {
+  const g = new THREE.Group(), m = new THREE.Mesh(GEO_PORTAIL, M_PORTAIL);
+  g.add(m, new THREE.Mesh(GEO_PORTAIL_LUEUR, M_PORTAIL_LUEUR)); g.position.set(x, y, z); g.rotation.y = face; g.scale.setScalar(0.01); scene.add(g);
+  const P = { g, m, t: 0, vie: Infinity, taille }; portailsStrange.push(P);
+  bip(300, 900, 0.6, 'sine', 0.08 * clamp(1 - Math.hypot(x - J.x, z - J.z) / 80, 0.1, 1));
+  return P;
+}
+function majPortailsStrange(dt) {
+  for (const P of [...portailsStrange]) {
+    P.t += dt; P.m.rotation.z += dt * 2.5;
+    P.g.scale.setScalar(Math.max(0.01, Math.min(1, P.t / 0.5, (P.vie - P.t) / 0.5) * P.taille));
+    if (P.t > P.vie) { scene.remove(P.g); portailsStrange.splice(portailsStrange.indexOf(P), 1); }
+  }
+}
+function finirPortailsStrange() { for (const P of portailsStrange) scene.remove(P.g); portailsStrange.length = 0; }
+function aspirer(p, ami = false) {
+  const a = ami ? p.angle : angleVers(J, p) + entre(-1, 1), s = p.h.g.scale.y, x = p.x + Math.sin(a) * 2.6, z = p.z + Math.cos(a) * 2.6, y = p.y + 1.6 * s;
+  const P = ouvrirPortail(x, y, z, Math.atan2(p.x - x, p.z - z), Math.max(1, s));
+  p.cinema = majAspire; p.aspire = { t: 0, P, de: V3(p.x, p.y, p.z), dernier: V3(p.x, p.y, p.z), taille: p.h.g.scale.x, ami };
+  p.invincible = true; liberer(p); if (J.serre === p) J.serre = null;
+  if (p.venom) { finToileVenom(p.venom.attaque); p.venom.attaque = null; p.venom.combat = false; }
+  if (p.octo?.attaque) lacherOcto(p);
+}
+function majAspire(p, dt) {
+  const A = p.aspire, P = A.P, h = p.h;
+  A.t += dt;
+  if (A.t > 0.5) {
+    const s = clamp((A.t - 0.5) / 1.1, 0, 1), e = s * s;
+    p.x = lerp(A.de.x, P.g.position.x, e); p.y = lerp(A.de.y, P.g.position.y - 0.8 * A.taille, e); p.z = lerp(A.de.z, P.g.position.z, e);
+    h.g.scale.setScalar(A.taille * (1 - 0.95 * e)); p.angle += dt * 10 * s;
+    if (s >= 1) { p.supprimer = true; P.vie = P.t + 0.6; return; }
+  }
+  if (p.octo) { for (const b of p.octo.bras) b.add(V3(p.x - A.dernier.x, p.y - A.dernier.y, p.z - A.dernier.z)); }   // (ses bras le suivent)
+  A.dernier.set(p.x, p.y, p.z);
+  if (!h.g.visible) return;
+  h.g.position.set(p.x, p.y, p.z); h.g.rotation.set(A.t > 0.5 ? 0.4 : 0, p.angle, 0);
+  if (p.octo) poserBrasOctopus(p);
+  else if (h.tete) animerHumain(h, 0, dt, A.ami ? { leve: 1.6 } : { leve: 2.2, ecarte: 1 });
+}
+
+// --- 17. Carnage : à Times Square, Carnage sème la panique (les gens s'enfuient). Approche-toi : Venom arrive, et se bat avec toi (un ami : il
+// bondit sur Carnage, le repousse, et ses coups comptent quand Carnage est affaibli : REGLAGES.coupsVenom). Comme Venom, Carnage craint le
+// bruit et le feu : les 2 sirènes d'alarme et les 4 bouteilles de gaz des stands de hot-dogs (flèches, comme au chantier). À la fin de sa
+// vie, Venom l'emporte, d'un grand bond ---
+let carnageMission = null;   // { et, phase : 'attente', 'arrivee', 'pret', 'combat', 'emporte', 'fini' ; t ; p : Carnage ; v : Venom ; sources ; gens }
+const TYPES_CARNAGE = ['timesSquare', 'carnage'];
+function creerSourcesTimesSquare(M) {
+  const T = timesSquare;
+  M.sources = [['sirene', -20, 4], ['sirene', 12, -8], ['gaz', -10, 12], ['gaz', 8, 10], ['gaz', -18, -3], ['gaz', 2, -10]]
+    .map(([sorte, dx, dz]) => creerSource(sorte, T.x + dx, T.z + dz, hauteurSol(T.x + dx, T.z + dz, T.y + 1)));
+}
+function commencerCarnage(et) {
+  const M = carnageMission ||= { phase: 'attente', t: 0, sources: [], gens: [] };
+  M.et = et;
+  if (!M.sources.length) creerSourcesTimesSquare(M);
+  leverJour();   // (Venom est tout noir : on se bat en plein jour)
+  if (!M.p || M.p.supprimer) carnageEnVille(M);
+  if (et.type === 'timesSquare') { M.phase = 'attente'; return; }
+  if (!M.v || M.v.supprimer) venomAmi(M, true);   // (la page rechargée, le code MISSION : Venom est déjà là)
+  const p = M.p; p.venom.combat = true; p.alerte = true; p.invincible = false; p.venom.etat = 'chasse';
+  M.phase = 'combat'; M.t = 0; ciblesSpider = M.sources;
+}
+// Carnage, sur l'estrade de Times Square ; autour, les gens qui s'enfuient
+function carnageEnVille(M) {
+  const T = timesSquare, E = T.estrade, p = M.p = creerVenomPerso(E.x, E.z, E.y, 0, 'carnage');
+  p.invincible = true;
+  p.venom.zone = [T.x - 24, T.z - 17, T.x + 16, T.z + 21]; p.venom.base = { x: T.x - 4, z: T.z + 2, y: hauteurSol(T.x - 4, T.z + 2, T.y + 1) };
+  if (M.gens.length) return;
+  for (let k = 0; k < 6; k++) {
+    const a = k / 6 * 6.28 + 0.4, x = T.x + Math.sin(a) * 8, z = T.z + Math.cos(a) * 8, f = figurant('camarade', x, z, hauteurSol(x, z, T.y + 1), TENUES.camarade(k % 2 === 0), { pose: 'peur', vite: 4.5 });
+    f.spider.vers = { x: T.x + Math.sin(a) * 60, z: T.z + Math.cos(a) * 60 }; f.spider.arrive = q => renvoyerFigurants([q]);
+    M.gens.push(f);
+  }
+}
+// Venom arrive d'un bond, depuis un toit, à côté de toi (tout : il est déjà là)
+function venomAmi(M, tout = false) {
+  const a = J.lacet + Math.PI / 2, x = J.x + Math.sin(a) * 5, z = J.z + Math.cos(a) * 5, hx = x + Math.sin(a) * 14, hz = z + Math.cos(a) * 14;
+  const choisir = () => { const p = carnageMission?.p; return p && !p.supprimer && carnageMission.phase === 'combat' ? p : null; };
+  const v = M.v = creerAmiSpider('venomAmi', tout ? x : hx, tout ? z : hz, tout ? hauteurSol(x, z, J.y + 1.5) : Math.max(hauteurSol(hx, hz, J.y + 40), EAU + 0.5), { nom: 'Venom', couleur: '#050507', choisir, aider: aideVenom });
+  if (!tout) { const y = hauteurSol(x, z, J.y + 1.5); if (y > EAU) sauterAmi(v, { x, y, z }); }
+  return v;
+}
+// Venom aide : il bondit sur Carnage, et le repousse (Carnage lâche son attaque) ; quand le bruit ou le feu affaiblit Carnage, ses coups comptent
+function aideVenom(v, c) {
+  const V = c.venom;
+  if (!V || V.bond || V.mur || V.etat !== 'chasse' || dist(v, c) > 25) return false;
+  const a = angleVers(c, v);
+  sauterAmi(v, { x: c.x + Math.sin(a) * 1.6, y: c.y, z: c.z + Math.cos(a) * 1.6 }, () => {
+    if (c.supprimer || c.cinema || V.etat !== 'chasse' || carnageMission?.phase !== 'combat') return;
+    finToileVenom(V.attaque); V.attaque = null; V.cd = Math.max(V.cd, 1.2);
+    const b = angleVers(v, c), ax = c.x, az = c.z; c.x += Math.sin(b) * 2.5; c.z += Math.cos(b) * 2.5; resoudre(c, 0.6, 2.6, { x: ax, z: az });
+    bruit(0.5 * clamp(1 - dist(c, J) / 60, 0.1, 1), 300, 0.25); gouttes(c.x, c.y + 1.4, c.z, 3, '#050507', 1, 0.5, 0.4);
+    if (V.faible > 0) { blesser(c, R_.coupsVenom, false); annonce('', tr('Venom frappe Carnage !'), 1.5); }
+  });
+  return true;
+}
+function majCarnage(dt) {
+  const M = carnageMission, T = timesSquare, p = M.p;
+  M.t += dt;
+  majSources(M, dt);
+  if (M.phase === 'attente' && p && !p.supprimer && !p.venom.bond && (M.tCri = (M.tCri || 0) - dt) <= 0) { M.tCri = entre(2.5, 4.5); bip(140, 80, 0.6, 'sawtooth', 0.12 * clamp(1 - dist(p, J) / 120, 0, 1)); }   // (il hurle, sur l'estrade)
+  if (M.phase === 'attente' && !J.mort && Math.hypot(J.x - T.x, J.z - T.z) < 60) {
+    M.phase = 'arrivee'; M.t = 0; venomAmi(M);
+    annonce(tr('CARNAGE !'), tr('« Ha ha ! Un petit Spiderman, rien que pour moi ! »'), 4); bip(160, 60, 1.2, 'sawtooth', 0.15);
+  }
+  if (M.phase === 'arrivee' && M.t > 3.5) { M.phase = 'pret'; annonce('VENOM', tr('« Carnage est à nous deux, {heros}. Le bruit et le feu : il les craint, comme nous ! »', { heros: nomSuper() }), 5); }
+  if (M.phase === 'combat' && p) {
+    if (M.v && !M.v.supprimer && p.venom.faible > 0 && M.v.ami.tAide > 1) M.v.ami.tAide = 0.5;   // (Carnage hurle : Venom lui saute dessus)
+    if (p.vie <= p.plancher + 0.5 && !p.venom.bond && !p.venom.mur) emporterCarnage(M);
+  }
+  if (M.phase === 'emporte' && M.t > 4.5) M.phase = 'fini';
+}
+// à la fin de sa vie : Venom saute sur Carnage... et l'emporte, d'un grand bond, sur un toit, où ils disparaissent
+function emporterCarnage(M) {
+  const p = M.p, v = M.v, V = p.venom;
+  M.phase = 'emporte'; M.t = 0; ciblesSpider = [];
+  V.combat = false; V.etat = 'calme'; V.faible = 0; finToileVenom(V.attaque); V.attaque = null; p.invincible = true; liberer(p);
+  annonce(tr('VENOM L\'EMPORTE !'), tr('« Celui-là, il est à nous. Merci, {heros}... À la prochaine ! »', { heros: nomSuper() }), 5); bip(120, 60, 1.2, 'sawtooth', 0.15);
+  const a = angleVers(J, p), x = p.x + Math.sin(a) * 40, z = p.z + Math.cos(a) * 40, haut = { x, z, y: Math.max(hauteurSol(x, z, p.y + 60), EAU + 0.5) };
+  if (!v || v.supprimer) { partirVenom(p, haut); return; }
+  Object.assign(v.ami, { choisir: null, cible: null, aider: null, reste: true });
+  sauterAmi(v, { x: p.x, y: p.y, z: p.z }, () => {
+    gouttes(p.x, p.y + 1.5, p.z, 8, '#9a0a10', 1.5, 1, 1); bruit(0.7, 200, 0.4);
+    partirVenom(p, haut);
+    sauterAmi(v, haut, q => { gouttes(q.x, q.y + 1.5, q.z, 8, '#050507', 2, 1.2, 1); q.supprimer = true; });
+  });
+}
+function finirCarnage(suite, parCode = false) {
+  const M = carnageMission;
+  if (!M || TYPES_CARNAGE.includes(suite?.type)) return;
+  if (M.p && !M.p.supprimer) { finToileVenom(M.p.venom.attaque); M.p.supprimer = true; }
+  if (M.v && !M.v.supprimer) M.v.supprimer = true;
+  for (const s of M.sources) { const q = { x: s.x, z: s.z }; s.fleche.visible = false; if (parCode) scene.remove(s.g); else remettrePlusTard(() => loinDe(q, 150) || horsDeVue(q), () => scene.remove(s.g)); }
+  for (const f of M.gens) if (!f.supprimer) { if (parCode) f.supprimer = true; else renvoyerFigurants([f]); }
+  if (ciblesSpider === M.sources) ciblesSpider = [];
+  enleverAmis(); carnageMission = null;
+}
+
+// --- 18. Le sort du Docteur Strange : au Sanctuaire, Peter demande un sort au Docteur Strange (que tout le monde oublie qui est Spiderman)...
+// qui rate : des fissures orange dans le ciel, et les méchants reviennent tous à la fois : le Vautour, Docteur Octopus et Venom (et le Bouffon
+// vert, au loin, qui file vers la statue de la Liberté). Ils sont un peu moins forts (REGLAGES.forceReunis, degatsReunis), mais ensemble.
+// Trois Spiderman d'autres mondes sortent de portails pour t'aider (SPIDERMAN_AUTRES_MONDES) : chacun suit un méchant, et le sonne de temps
+// en temps (la guitare de Spider-Punk fait mal à Venom : aideAutreMonde). Chaque méchant battu est aspiré par un portail du Docteur Strange ---
+let strangeMission = null;   // { et, phase : 'attente', 'sort', 'pret', 'combat', 'fin', 'fini' ; t ; strange ; mechants ; fissures ; bouffon ; amis }
+const TYPES_STRANGE = ['sanctuaire', 'mechants'];
+const M_FISSURE = chezPeter ? new THREE.MeshBasicMaterial({ color: '#ffc060', toneMapped: false }) : null;
+const TENUE_STRANGE = () => ({ peau: '#e0b896', haut: '#1e2c6a', bas: '#1a1a24', chaussures: '#3a2a1a', cheveux: '#2a2420', carrure: 1.05 });
+const rueSanctuaire = () => { const S = sanctuaire, z = S.z + 23; return { x: S.x, z, y: hauteurSol(S.x, z, S.y + 1) }; };   // (la rue, devant le Sanctuaire)
+function commencerStrange(et) {
+  const M = strangeMission ||= { phase: 'attente', t: 0, mechants: [], fissures: null };
+  M.et = et;
+  if (!M.strange || M.strange.supprimer) docteurStrange(M);
+  if (et.type === 'sanctuaire') { M.phase = 'attente'; return; }
+  if (!M.fissures) fissuresCiel(M);
+  M.strange.spider.pose = 'acclame';
+  if (!M.mechants.length) mechantsReunis(M);
+  M.phase = 'combat'; M.t = 0;
+}
+// le Docteur Strange, sur le perron du Sanctuaire : sa tunique bleue, sa cape rouge
+function docteurStrange(M) {
+  const S = sanctuaire, x = S.x, z = S.z + 15.8, p = M.strange = figurant('camarade', x, z, hauteurSol(x, z, S.y + 2), TENUE_STRANGE(), { pose: 'debout', regarde: 'J' });
+  p.angle = 0;
+  piece(formePartagee('CapeStrange', () => new THREE.BoxGeometry(0.5, 1.15, 0.03).translate(0, -0.5, 0)), '#b81c1c', p.h.haut, 0, 0.6, -0.15).rotation.x = 0.1;
+}
+// 6 fissures orange, en zigzag, dans le ciel au-dessus du Sanctuaire
+function fissuresCiel(M) {
+  const g = new THREE.Group(), C = rueSanctuaire(), geo = formePartagee('Fissure', () => new THREE.BoxGeometry(1, 1, 1));
+  for (let k = 0; k < 6; k++) {
+    const a = k / 6 * 2 * Math.PI + entre(-0.3, 0.3), d = entre(70, 110), f = new THREE.Group();
+    f.position.set(C.x + Math.sin(a) * d, C.y + entre(60, 100), C.z + Math.cos(a) * d); f.rotation.y = a + Math.PI; g.add(f);
+    let cx = 0, cy = 0;
+    for (let i = 0; i < 5; i++) {
+      const L = entre(10, 20), b = entre(-0.5, 0.5) + (i % 2 ? 0.6 : -0.6), m = new THREE.Mesh(geo, M_FISSURE);
+      m.scale.set(entre(1.8, 3.2), L, 0.6); m.position.set(cx - Math.sin(b) * L / 2, cy + Math.cos(b) * L / 2, 0); m.rotation.z = b; f.add(m);
+      cx -= Math.sin(b) * L; cy += Math.cos(b) * L;
+    }
+  }
+  scene.add(g); M.fissures = { g, ferme: 0 };
+}
+// les méchants, qui sortent des fissures : le Vautour (en l'air), Docteur Octopus et Venom (dans la rue)
+function mechantsReunis(M) {
+  const C = rueSanctuaire(), f = R_.forceReunis;
+  const v = creerPersonne('vautour', C.x + 20, C.z - 8, undefined, C.y + 25); v.vautour = { mode: 'tourne', t: 0, combat: true };
+  const o = creerOcto(C.x + 10, C.z + 8, hauteurSol(C.x + 10, C.z + 8, C.y + 1), 0, { voitures: false, objets: false }); o.octo.combat = true; o.octo.arrache = false;
+  const w = creerVenomPerso(C.x - 10, C.z + 8, hauteurSol(C.x - 10, C.z + 8, C.y + 1), 0); w.venom.combat = true; w.venom.base = C;
+  for (const p of [v, o, w]) { Object.assign(p, { reuni: true, alerte: true, invincible: false, plancher: 1, vie: Math.round(fiche(p).vie * f) }); p.angle = angleVers(p, J); gouttes(p.x, p.y + 1.5, p.z, 6, '#ff8a30', 2, 0.8, 1); }
+  M.mechants = [v, o, w];
+  annonce(tr('LES MÉCHANTS REVIENNENT !'), tr('Le Vautour, Docteur Octopus et Venom... tous à la fois !'), 4); bip(150, 60, 1.2, 'sawtooth', 0.12);
+  M.tAmis = M.amis ? 0 : 2.5;
+}
+// trois portails s'ouvrent : les Spiderman d'autres mondes en sortent d'un bond
+function arriveeAmisStrange(M) {
+  M.amis = true;
+  const choisir = a => { const l = strangeMission?.mechants.filter(p => !p.supprimer && !p.cinema && p.vie > 0) || []; for (const t of a.ami.suit || []) { const p = l.find(q => q.type === t); if (p) return p; } return l[0] || null; };
+  SPIDERMAN_AUTRES_MONDES.forEach((S, k) => {
+    const q = placeAmi(J, 0) || { x: J.x + 3, y: J.y, z: J.z }, P = ouvrirPortail(q.x, q.y + 1.7, q.z, entre(0, 6.28)); P.vie = 2.5;
+    const p = amiAutreMonde(S, q.x, q.z, q.y, choisir); p.ami.tSaut = 1.2 + k * 0.3; p.ami.tAide = 4 + k * 2;
+  });
+  annonce(tr('DES SPIDERMAN D\'AUTRES MONDES !'), tr('« Salut ! On vient d\'autres mondes. On t\'aide ! »'), 4);
+  bulleSpider('Tes amis t\'aident : <b>Miles Morales</b> fait tomber le Vautour, <b>Spider-Man 2099</b> sonne Docteur Octopus, et la guitare de <b>Spider-Punk</b> fait mal à Venom. Frappe-les à ce moment-là !');
+}
+const mechantsDebout = () => strangeMission ? strangeMission.mechants.filter(p => !p.supprimer && !p.cinema).length : 3;
+function majStrange(dt) {
+  const M = strangeMission, S = sanctuaire;
+  M.t += dt;
+  if (M.phase === 'attente' && !J.mort && Math.hypot(J.x - S.x, J.z - S.z - 19) < 9) {
+    M.phase = 'sort'; M.t = 0; M.dit = 0;
+    annonce(tr('DOCTEUR STRANGE'), tr('« Un sort pour que tout le monde oublie qui est {super} ? Bon... Ne bouge pas. »', { super: nomSuper() }), 4.5);
+  }
+  if (M.phase === 'sort') {
+    if (M.t > 2.5 && !M.dit) { M.dit = 1; M.strange.spider.pose = 'acclame'; const q = M.strange; M.mandala = ouvrirPortail(q.x, q.y + 1.8, q.z + 1.2, 0, 0.7); }
+    if (M.t > 5.5 && M.dit === 1) { M.dit = 2; fissuresCiel(M); J.secousse = Math.max(J.secousse || 0, 0.5); bruit(0.8, 300, 1); bip(900, 80, 1.5, 'sawtooth', 0.12); annonce(tr('LE SORT RATE !'), tr('« Oh non... Le ciel se fissure ! Quelque chose arrive... »'), 4); }
+    if (M.t > 8.5) M.phase = 'pret';
+  }
+  if (M.fissures) { const F = M.fissures; F.g.children.forEach((f, k) => { const s = (1 + 0.06 * Math.sin(temps * 5 + k)) * (1 - F.ferme); f.scale.setScalar(Math.max(0.01, s)); }); }
+  if (M.phase === 'combat') {
+    if (M.tAmis > 0 && (M.tAmis -= dt) <= 0) arriveeAmisStrange(M);
+    for (const p of M.mechants) if (!p.supprimer && !p.cinema && p.vie <= (p.plancher || 0) + 0.5 && !p.venom?.bond) { // battu : un portail l'aspire
+      aspirer(p); annonce(tr('ASPIRÉ !'), tr('{nom} est aspiré par un portail du Docteur Strange !', { nom: tr(fiche(p).nom) }), 3);
+    }
+    if (!M.bouffon && M.t > 12) { // au loin : le Bouffon vert, qui file vers la statue de la Liberté
+      const L = statueLiberte, a = angleVers(J, L) + 1.2, x = J.x + Math.sin(a) * 70, z = J.z + Math.cos(a) * 70, b = M.bouffon = creerPersonne('bouffon', x, z, undefined, J.y + 45);
+      b.invincible = true; b.bouffon = { mode: 'vers', t: 0, but: { x: L.x, y: L.balcon.y + 50, z: L.z }, vite: 26, ensuite: 'fuite' }; rireBouffon(b);
+      annonce('', tr('Là-haut : le Bouffon vert ! Il file vers la statue de la Liberté...'), 4);
+    }
+    if (!mechantsDebout()) {
+      M.phase = 'fin'; M.t = 0;
+      annonce(tr('DOCTEUR STRANGE'), tr('« Ils sont tous rentrés chez eux. Je referme le ciel... Mais le Bouffon vert est parti vers la statue de la Liberté ! »'), 5);
+    }
+  }
+  if (M.phase === 'fin') {
+    if (M.fissures) M.fissures.ferme = Math.min(1, M.t / 2);
+    if (M.mandala && M.mandala.vie === Infinity) M.mandala.vie = M.mandala.t + 0.5;
+    if (M.t > 2.5 && amisSpider.length) { annonce('', tr('« On se retrouve à la statue de la Liberté ! »'), 3); renvoyerAmis(); }
+    if (M.t > 5) M.phase = 'fini';
+  }
+}
+function finirStrange(suite, parCode = false) {
+  const M = strangeMission;
+  if (!M || TYPES_STRANGE.includes(suite?.type)) return;
+  for (const p of M.mechants) if (!p.supprimer) { if (p.venom) finToileVenom(p.venom.attaque); if (J.serre === p) J.serre = null; p.supprimer = true; }
+  if (M.bouffon && !M.bouffon.supprimer) M.bouffon.supprimer = true;
+  if (M.fissures) scene.remove(M.fissures.g);
+  if (M.strange && !M.strange.supprimer) { M.strange.spider.pose = 'debout'; if (parCode) M.strange.supprimer = true; else renvoyerFigurants([M.strange]); }
+  if (parCode) enleverAmis(); else renvoyerAmis();
+  if (parCode) finirPortailsStrange(); else if (M.mandala) M.mandala.vie = M.mandala.t + 0.5;
+  strangeMission = null;
+}
+
+// --- 19. La statue de la Liberté (le grand final) : un échafaudage sur la face sud de la statue (4 planchers de bois, ajoutés pour la mission
+// et enlevés après). Le Bouffon vert, revenu plus fort (REGLAGES.bouffonFinal), tourne autour de toi sur son planeur et lance ses
+// citrouilles ; les Spiderman d'autres mondes collent son planeur avec leur toile (il cale à ta hauteur, sonné) et attrapent ses citrouilles
+// au vol. À la fin de sa vie, son planeur explose : il tombe (REGLAGES.chuteBouffon) : rattrape-le avec ta toile (G) ! Emballé, la police
+// l'emmènera ; un feu d'artifice ; et les Spiderman rentrent chez eux, chacun par un portail ---
+let statueMission = null;   // { et, phase : 'attente', 'arrivee', 'pret', 'combat', 'chute', 'tenu', 'fete', 'part', 'fini' ; t ; p : le Bouffon ; ech : l'échafaudage ; chute }
+const TYPES_STATUE = ['statue', 'bouffonStatue'];
+function construireEchafaudage() {
+  const S = statueLiberte, g = new THREE.Group(), boites = [], yb = S.balcon.y, F = formePartagee('Echafaudage', () => ({ planche: new THREE.BoxGeometry(1, 1, 1), tube: new THREE.CylinderGeometry(0.07, 0.07, 1, 6).translate(0, 0.5, 0) }));
+  const bois = mat('#a8763c'), metal = mat('#8e949c', { metalness: 0.6, roughness: 0.45 }), x1 = S.x - 7, x2 = S.x + 7, z1 = S.z + 4.9, z2 = S.z + 8.9;
+  const boite = (m, x, y, z, l, h, p) => { const o = new THREE.Mesh(F.planche, m); o.scale.set(l, h, p); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+  for (const h of [8, 16, 24, 32]) { // un plancher, et son garde-corps (le long du bord extérieur)
+    const y = yb + h;
+    boite(bois, S.x, y - 0.13, (z1 + z2) / 2, x2 - x1, 0.26, z2 - z1);
+    boites.push(ajouterCollision(x1, z1, x2, z2, y, y - 0.26));
+    boite(metal, S.x, y + 1, z2 - 0.05, x2 - x1, 0.07, 0.07); boite(metal, S.x, y + 0.5, z2 - 0.05, x2 - x1, 0.05, 0.05);
+  }
+  for (const x of [x1, x2]) for (const z of [z1, z2]) { const t = new THREE.Mesh(F.tube, metal); t.position.set(x, yb, z); t.scale.y = 33.5; t.castShadow = true; g.add(t); }   // les poteaux
+  for (let k = 0; k < 4; k++) for (const x of [x1, x2]) { const o = boite(metal, x, yb + 4 + k * 8, z2, 0.06, 11.3, 0.06); o.rotation.x = (k % 2 ? 1 : -1) * 0.785; }   // les croix, sur les côtés
+  scene.add(g);
+  return { g, boites, x: S.x, z: S.z };
+}
+function enleverEchafaudage(E) { scene.remove(E.g); for (const b of E.boites) retirerCollision(b); }
+function commencerStatue(et) {
+  const M = statueMission ||= { phase: 'attente', t: 0 };
+  M.et = et;
+  if (!M.ech) M.ech = construireEchafaudage();
+  if (et.type === 'statue') { M.phase = 'attente'; return; }
+  if (!M.p || M.p.supprimer) bouffonStatue(M, true);
+  if (!amisSpider.length) arriveeAmisStatue(M);
+  Object.assign(M.p, { invincible: false, alerte: true }); M.p.bouffon = { mode: 'tourne', t: 0, surPlace: true };
+  M.phase = 'combat'; M.t = 0;
+}
+// le Bouffon vert arrive du ciel, en riant (tout : il est déjà là)
+function bouffonStatue(M, tout = false) {
+  const S = statueLiberte, p = M.p = creerPersonne('bouffon', S.x + 40, S.z + 30, undefined, S.balcon.y + (tout ? 10 : 40));
+  Object.assign(p, { vie: Math.round(fiche(p).vie * R_.bouffonFinal), plancher: 1, invincible: true, alerte: true });
+  p.bouffon = tout ? { mode: 'tourne', t: 0, surPlace: true } : { mode: 'vers', t: 0, but: { x: J.x + 8, y: J.y + 8, z: J.z + 8 }, vite: 22, ensuite: 'nargue' };
+  rireBouffon(p, true);
+  return p;
+}
+function arriveeAmisStatue(M) {
+  const choisir = () => { const p = statueMission?.p; return p && !p.supprimer && !p.cinema && p.vie > 0 ? p : null; };
+  SPIDERMAN_AUTRES_MONDES.forEach((S, k) => {
+    const q = placeAmi(J, 0) || { x: J.x + 3, y: J.y, z: J.z }, P = ouvrirPortail(q.x, q.y + 1.7, q.z, entre(0, 6.28)); P.vie = 2.5;
+    const p = amiAutreMonde(S, q.x, q.z, q.y, choisir); p.ami.tSaut = 1 + k * 0.3; p.ami.tAide = 5 + k * 2.5;
+  });
+}
+function majStatueMission(dt) {
+  const M = statueMission, S = statueLiberte, p = M.p;
+  M.t += dt;
+  if (M.phase === 'attente' && !J.mort && Math.hypot(J.x - S.x, J.z - S.z) < 45 && J.y > EAU + 1) {
+    M.phase = 'arrivee'; M.t = 0; bouffonStatue(M); arriveeAmisStatue(M);
+    annonce(tr('LE BOUFFON VERT !'), tr('« HA HA HA ! Tous ces Spiderman... rien que pour moi ? »'), 4);
+  }
+  if (M.phase === 'arrivee' && M.t > 3.5) { M.phase = 'pret'; annonce('', tr('« On est là, {heros} ! Ensemble, on va l\'avoir ! »', { heros: nomSuper() }), 3.5); }
+  if (M.phase === 'combat' && p) {
+    // tombé à l'eau (ou loin de l'île) : il remonte sur le piédestal
+    M.nage = (J.nage || (J.sol && J.y < S.y - 0.5)) && !J.mort && Math.hypot(J.x - S.x, J.z - S.z) < 300 ? (M.nage || 0) + dt : 0;
+    if (M.nage > 2) { const B = S.balcon; Object.assign(J, { x: B.x, z: B.z, y: B.y, vy: 0, sol: true, nage: false, lance: null, balance: null, mur: null }); J.lacet = 0; M.nage = 0; annonce('', tr('Tu remontes sur le piédestal de la statue.'), 3); }
+    // les Spiderman d'autres mondes attrapent ses citrouilles au vol (avec leur toile)
+    for (const c of [...citrouilles]) {
+      if (c.tenue || c.renvoyee || c.de !== p) continue;
+      const a = amisSpider.find(q => !q.supprimer && !q.cinema && Math.hypot(q.x - c.pos.x, q.y + 1 - c.pos.y, q.z - c.pos.z) < 12);
+      if (a && Math.random() < dt * 0.8) { a.h.g.updateMatrixWorld(true); fil(a.h.brasD.main.getWorldPosition(V3()), c.pos.clone(), 0.25); scene.remove(c.m); citrouilles.splice(citrouilles.indexOf(c), 1); etincelles(c.pos.clone(), 6, 2); a.ami.tPose = 0.4; }
+    }
+    if (p.vie <= p.plancher + 0.5) exploserPlaneur(M);
+  }
+  if (M.phase === 'chute' && M.t > 12) poserBouffon(M, true);   // (au cas où : il ne tombe pas sans fin)
+  if (M.phase === 'fete') {
+    if ((M.tArtifice = (M.tArtifice || 0) - dt) <= 0 && M.t < 9) { M.tArtifice = entre(0.3, 0.6); feuArtifice({ x: S.x + entre(-35, 35), y: S.balcon.y + entre(30, 70), z: S.z + entre(-35, 35) }); }
+    if (M.t > 9.5) {
+      M.phase = 'part'; M.t = 0;
+      annonce('', tr('« Merci, {heros} ! Chacun rentre dans son monde... Salut ! »', { heros: nomSuper() }), 4);
+      for (const a of amisSpider) Object.assign(a.ami, { reste: false, pose: null, regarde: null });
+    }
+  }
+  if (M.phase === 'part') {
+    const a = amisSpider.find(q => !q.supprimer && !q.cinema);
+    if (a && M.t > 1 + 0.8 * (SPIDERMAN_AUTRES_MONDES.length - amisSpider.filter(q => !q.supprimer && !q.cinema).length)) { aspirer(a, true); amisSpider.splice(amisSpider.indexOf(a), 1); }
+    if (!amisSpider.length && M.t > 4) M.phase = 'fini';
+  }
+}
+// à la fin de sa vie : son planeur explose (sans te faire de mal), et il tombe, en battant des bras
+function exploserPlaneur(M) {
+  const p = M.p, S = statueLiberte;
+  M.phase = 'chute'; M.t = 0;
+  finirCitrouilles();
+  p.invincible = true; p.sonne = 0; p.cinema = majChuteBouffon; p.h.planeur.visible = false; for (const f of p.h.flammes) f.visible = false;
+  exploser(V3(p.x, p.y + 0.5, p.z), 4, 0, 0, null, false, false, false); J.secousse = Math.max(J.secousse || 0, 0.3);
+  M.chute = { tenu: false, vers: { x: S.fort.x, z: S.fort.z } };
+  annonce(tr('SON PLANEUR EXPLOSE !'), tr('Le Bouffon vert tombe ! Rattrape-le avec ta toile (G) !'), 4);
+  actionPhoto(80, true);
+}
+function majChuteBouffon(p, dt) {
+  const M = statueMission, C = M?.chute, h = p.h;
+  if (!C) { p.cinema = null; return; }
+  if (C.tenu) { // au bout de ta toile : tu le descends doucement, jusqu'en haut du fort
+    const q = C.pose, dx = q.x - p.x, dy = q.y - p.y, dz = q.z - p.z, l = Math.hypot(dx, dy, dz), v = Math.min(l, 6 * dt);
+    if (l > 0.05) { p.x += dx / l * v; p.y += dy / l * v; p.z += dz / l * v; }
+    joueurH.g.updateMatrixWorld(true); const main = joueurH.brasD.main.getWorldPosition(V3()), b = V3(p.x, p.y + 1.6, p.z);
+    C.fil.position.copy(main); C.fil.lookAt(b); C.fil.scale.set(0.3, 0.3, main.distanceTo(b));
+    if (l < 0.1 || M.t > 10) { poserBouffon(M); return; }
+  } else {
+    p.y -= R_.chuteBouffon * dt;
+    const l = Math.hypot(C.vers.x - p.x, C.vers.z - p.z); if (l > 1) { p.x += (C.vers.x - p.x) / l * 2 * dt; p.z += (C.vers.z - p.z) / l * 2 * dt; }   // (il dérive vers l'île)
+    if (p.y <= Math.max(hauteurSol(p.x, p.z, p.y + 0.5), EAU)) { poserBouffon(M, true); return; }
+  }
+  if (!h.g.visible) return;
+  h.g.position.set(p.x, p.y, p.z); h.g.rotation.set(C.tenu ? 0 : Math.sin(temps * 3) * 0.3, p.angle + (C.tenu ? 0 : temps * 1.5), 0);   // (il tombe en tournant ; au bout de ta toile, il pend)
+  animerHumain(h, 0, dt, { leve: 2 + 0.5 * Math.sin(temps * 12), ecarte: 1 });
+}
+// ta toile (G), pendant qu'il tombe : tu le rattrapes (à 80 m au plus)
+function toileBouffonStatue() {
+  const M = statueMission, p = M?.p;
+  if (M?.phase !== 'chute' || !p || M.chute.tenu || dist(p, J) > 80 * porteeToile()) return false;
+  thwip(); M.chute.tenu = true; M.t = 0;
+  const S = statueLiberte; M.chute.pose = { x: S.fort.x + entre(-3, 3), z: S.fort.z - 2, y: hauteurSol(S.fort.x, S.fort.z - 2, S.fort.y + 1) };
+  M.chute.fil = new THREE.Mesh(GEO_BALLE, M_FIL); scene.add(M.chute.fil);
+  annonce(tr('RATTRAPÉ !'), tr('Ta toile le tient : tu le descends doucement, en haut du fort.'), 3);
+  actionPhoto(80, true);
+  return true;
+}
+// il est en bas : emballé (parAmi : tu l'as raté, un Spiderman d'un autre monde l'a rattrapé de justesse)
+function poserBouffon(M, parAmi = false) {
+  const p = M.p, C = M.chute;
+  if (C?.fil) scene.remove(C.fil);
+  M.chute = null; p.cinema = null; p.plancher = undefined; p.invincible = false;
+  if (parAmi) { const S = statueLiberte; Object.assign(p, { x: S.fort.x + entre(-3, 3), z: S.fort.z - 2 }); }
+  p.y = hauteurSol(p.x, p.z, p.y + 1); p.bouffon.mode = 'sonne';
+  blesser(p, p.vie + 1, true);   // (au tapis : emballé dans ta toile, voir assommer)
+  const a = amisSpider[0];
+  annonce(tr('LE BOUFFON VERT EST EMBALLÉ !'), parAmi && a ? tr('{nom} l\'a rattrapé de justesse ! La police arrive en bateau... Regarde le ciel !', { nom: a.ami.nom }) : tr('La police arrive en bateau pour l\'emmener... Regarde le ciel !'), 5);
+  M.phase = 'fete'; M.t = 0; M.tArtifice = 0.5;
+  for (const q of amisSpider) Object.assign(q.ami, { reste: true, pose: 'acclame', regarde: J, cible: null, choisir: null });
+  bip(500, 1500, 0.5, 'triangle', 0.25);
+}
+function finirStatue(suite, parCode = false) {
+  const M = statueMission;
+  if (!M || TYPES_STATUE.includes(suite?.type)) return;
+  if (M.chute?.fil) scene.remove(M.chute.fil);
+  if (M.p && !M.p.supprimer && (parCode || M.p.vie > 0)) M.p.supprimer = true;
+  if (M.ech) { const E = M.ech; if (parCode || loinDe(E, 150)) enleverEchafaudage(E); else remettrePlusTard(() => loinDe(E, 150), () => enleverEchafaudage(E)); }   // (l'échafaudage s'en va quand tu es loin de l'île)
+  if (parCode) enleverAmis(); else renvoyerAmis();
+  if (parCode) finirPortailsStrange();
+  finirCitrouilles();
+  statueMission = null;
+}
+
+// --- 20. Mysterio et la DeLorean (DELOREAN_MYSTERIO) : Mysterio a caché la DeLorean dans son studio, à Brooklyn. Approche-toi : ses
+// illusions ! Un brouillard vert, la ville qui ondule et change de couleur (l'image elle-même, voir teinterMirage : aucun programme à
+// compiler), de fausses DeLorean (en toucher une : elle part en fumée verte, et un faux Spiderman en sort), et de faux Spiderman qui
+// t'attaquent (MYSTERIO). Ses drones cachés (REGLAGES.dronesMysterio : invisibles) font les illusions : ton sens d'araignée les sent (le
+// picotement grandit quand tu regardes vers un drone proche ; tout près, il apparaît). Casse-les (coup de poing ou ta toile) : chacun efface
+// une partie des illusions. Tous cassés : la vraie DeLorean revient dans la cour, et Mysterio aussi (peu solide). Emballé, la police
+// l'emmène ; puis 88 miles à l'heure ---
+let mysterioMission = null;   // { et, phase : 'attente', 'illusions', 'combat', 'fini' ; t ; drones ; fausses ; p : Mysterio ; boules ; tAide ; tFaux ; kPhrase }
+let mirage = 0, brumeMirage = null;   // (la force des illusions, de 0 à 1 ; la brume d'avant, pour la remettre : voir teinterMirage)
+const mysterioCache = () => !!mysterioMission && ['attente', 'illusions'].includes(mysterioMission.phase);   // (il a caché la DeLorean : voir placeDeLorean, appuyerT)
+const M_LENTILLE = chezPeter ? new THREE.MeshBasicMaterial({ color: '#5aff7a', toneMapped: false }) : null;
+const formesMysterio = () => formePartagee('Mysterio', () => ({ bocal: new THREE.SphereGeometry(0.2, 16, 12), cape: new THREE.BoxGeometry(0.52, 1.25, 0.03).translate(0, -0.6, 0),
+  col: new THREE.TorusGeometry(0.15, 0.03, 6, 16).rotateX(Math.PI / 2), motif: new THREE.BoxGeometry(0.05, 0.05, 0.02),
+  drone: new THREE.SphereGeometry(0.32, 12, 8), lentille: new THREE.SphereGeometry(0.13, 10, 8), helice: new THREE.BoxGeometry(0.5, 0.03, 0.07), boule: new THREE.SphereGeometry(0.22, 10, 8) }));
+// Mysterio : sa combinaison verte à motifs, sa cape violette, son col doré, et son bocal plein de fumée verte, à la place de la tête
+function creerMysterio(t) {
+  const h = creerHumain(t), F = formesMysterio();
+  if (h.cheveux) h.cheveux.visible = false;
+  const b = new THREE.Mesh(F.bocal, mat('#9ae8a8', { emissive: '#2a9a3a', metalness: 0.3, roughness: 0.08 })); b.position.set(0, 0.04, 0); b.castShadow = true; h.tete.add(b);
+  piece(F.col, '#c8a030', h.tete, 0, -0.15, 0);
+  piece(F.cape, '#5a2a8a', h.haut, 0, 0.62, -0.16).rotation.x = 0.08;
+  for (let k = 0; k < 12; k++) piece(F.motif, '#1e4a26', h.haut, entre(-0.15, 0.15), entre(0.1, 0.55), 0.13).rotation.z = Math.PI / 4;
+  return h;
+}
+// un faux Spiderman : habillé comme le vrai (le costume classique)
+function creerIllusion(t) { const h = creerHumain(t); habillerSpiderman(h, {}); return h; }
+function majIllusion(p, dt, d) {
+  const E = fiche(p), I = p.faux ||= { cd: entre(...E.tir), coup: null, tFumee: 0 }, h = p.h;
+  p.touche = Math.max(0, (p.touche || 0) - dt);
+  if (p.pris) { if ((p.pris.reste = Math.min(p.pris.reste, 1.5) - dt) <= 0) liberer(p); }
+  p.y = hauteurSol(p.x, p.z, p.y + 1);
+  const dh = Math.hypot(J.x - p.x, J.z - p.z);
+  let v = 0;
+  if (I.coup) { // il lève le poing (ça picote), puis frappe
+    I.coup.t += dt; picoter(p, Math.max(0, E.elan - I.coup.t));
+    if (I.coup.t >= E.elan && !I.coup.fait) { I.coup.fait = true; if (dh < E.portee + 0.6 && Math.abs(J.y - p.y) < 2 && !J.mort) { blesserJoueur(E.degats, true, p); if (!J.esquive) repousserJ(p, 4); } }
+    if (I.coup.t > E.elan + 0.4) I.coup = null;
+  } else if (!J.mort && !p.pris && !figeSpider) {
+    if (dh > E.portee * 0.8) v = E.vitesse;
+    else if ((I.cd -= dt) <= 0) { I.cd = entre(...E.tir); I.coup = { t: 0 }; }
+  }
+  p.angle = lerpAngle(p.angle, angleVers(p, J), 8 * dt);
+  if (v) { const ax = p.x, az = p.z; p.x += Math.sin(p.angle) * v * dt; p.z += Math.cos(p.angle) * v * dt; resoudre(p, 0.4, 1.8, { x: ax, z: az }); }
+  if (!h.g.visible) return;
+  h.g.position.set(p.x, p.y, p.z); h.g.rotation.set(0, p.angle, 0);
+  animerHumain(h, v, dt, I.coup && I.coup.t < E.elan ? { tend: 1, leve: 1.2, touche: p.touche / 0.3 } : { touche: p.touche / 0.3 });
+  membresMous(h, dt, { sol: p.y });
+  if ((I.tFumee -= dt) <= 0 && d < 50) { I.tFumee = 0.6; gouttes(p.x, p.y + 1, p.z, 1, '#5aff7a', 0.9, 0.5, 0.4); }   // (une illusion : de la fumée verte s'en échappe)
+}
+// battu (ou les illusions s'effacent) : il part en fumée verte
+function dissiperIllusion(p) {
+  gouttes(p.x, p.y + 1, p.z, 8, '#5aff7a', 1.8, 0.9, 0.8); bip(1200, 300, 0.3, 'sine', 0.06 * clamp(1 - dist(p, J) / 60, 0.1, 1));
+  p.vie = 0; p.supprimer = true; liberer(p);
+}
+// les places des drones, autour du studio (au-dessus du toit, sur le mur de la cour, dans le grand plateau, dans les rues autour...)
+function placesDrones() {
+  const S = studioMysterio, X = n => S.x - 30 + n, Z = n => S.z - 16 + n, l = [[8, 13.5, 6], [56.5, 5.2, 36], [36, 6, 57.5], [20, 5, 18], [72, 7, 30], [30, 9, 74], [-12, 8, 40], [50, 13, -8]], places = [];
+  for (let k = 0; k < R_.dronesMysterio; k++) {
+    const [a, h, b] = l[k] || [30 + Math.cos(k * 2.4) * entre(45, 90), 7, 30 + Math.sin(k * 2.4) * entre(45, 90)], x = X(a), z = Z(b);
+    let y = S.y + h; if (dansBatiment(x, y, z)) y = hauteurSol(x, z, 500) + 2.5;
+    places.push({ x, y, z });
+  }
+  return places;
+}
+function creerDroneMysterio(q) {
+  const F = formesMysterio(), g = new THREE.Group(); g.position.set(q.x, q.y, q.z); g.visible = false; scene.add(g);
+  g.add(new THREE.Mesh(F.drone, mat('#3a3e46', { metalness: 0.7, roughness: 0.35 })));
+  const l = new THREE.Mesh(F.lentille, M_LENTILLE); l.position.set(0, -0.06, 0.26); g.add(l);
+  const helices = [-1, 1].map(s => { const m = new THREE.Mesh(F.helice, mat('#1a1a1c')); m.position.set(s * 0.32, 0.24, 0); g.add(m); return m; });
+  const d = { g, helices, x: q.x, y: q.y, z: q.z, y0: q.y, rayon: 0.6, pret: false, casse: false, vu: false };
+  d.toucher = () => casserDrone(d);
+  return d;
+}
+// les fausses DeLorean : la forme de la vraie (et ses matières : rien à compiler), dans la cour et les rues autour
+function placerFausses(M) {
+  const S = studioMysterio, c = S.cour, l = [[c.x - 13, c.z + 3, 0.4], [c.x + 13, c.z - 3, -0.6], [S.x - 44, S.z + 34, 1.57], [S.x + 44, S.z + 30, -1.57], [S.x + 6, S.z + 62, 3.14], [S.x - 20, S.z + 62, 0], [S.x + 44, S.z - 6, 0.2]];
+  M.fausses = [];
+  for (let k = 0; k < Math.min(MYSTERIO.fausses, l.length); k++) {
+    const [x, z, a] = l[k], y = hauteurSol(x, z, S.y + 2);
+    if (dansBatiment(x, y + 1, z) || y < EAU + 0.2) continue;
+    const o = modeleVoiture(typeNomme('DeLorean'), '#b4b8bc', false); o.m.position.set(x, y, z); o.m.rotation.y = a; scene.add(o.m);
+    M.fausses.push({ m: o.m, x, y, z });
+  }
+}
+function commencerMysterio(et) {
+  const M = mysterioMission ||= { phase: 'attente', t: 0, drones: [], fausses: [], boules: [], kPhrase: 0 };
+  M.et = et;
+  for (const v of voitures) if (v.type.nom === 'DeLorean' && !v.supprimer) { if (J.voiture === v) sortirVoiture(); v.supprimer = true; }   // (il l'a cachée : elle n'est plus là)
+  if (arrivee?.v?.type.nom === 'DeLorean') arrivee = null;
+}
+// à 130 m du studio : les illusions commencent
+function commencerIllusions(M) {
+  M.phase = 'illusions'; M.t = 0; M.tAide = R_.aideDrone; M.tFaux = 6; M.tPhrase = 14;
+  M.drones = placesDrones().map(creerDroneMysterio); ciblesSpider = M.drones;
+  placerFausses(M);
+  annonce('MYSTERIO', tr(MYSTERIO.phrases[0], { heros: nomSuper() }), 5); bip(400, 200, 1, 'sine', 0.1); M.kPhrase = 1;
+  bulleSpider('Les <b>illusions</b> de Mysterio ! Ses <b>drones</b> sont cachés : tourne-toi lentement, ton <b>sens d\'araignée</b> picote plus fort quand tu regardes vers l\'un d\'eux. Tout près, il apparaît : casse-le !');
+}
+const dronesRestants = () => mysterioMission ? mysterioMission.drones.filter(d => !d.casse).length : R_.dronesMysterio;
+// le sens d'araignée : vers quel drone caché (à 55 m au plus) regardes-tu ? Le picotement (sens.piste) grandit ; tout près, il apparaît
+function majPisteDrones(M, dt) {
+  let best = 0;
+  const dir = camera.getWorldDirection(V3()), c = camera.position;
+  for (const d of M.drones) {
+    if (d.casse || d.vu) continue;
+    const dJ = Math.hypot(d.x - J.x, d.y - J.y - 1, d.z - J.z);
+    if (dJ > 55) continue;
+    const v = V3(d.x - c.x, d.y - c.y, d.z - c.z), ang = Math.acos(clamp(v.dot(dir) / (v.length() || 1), -1, 1)), f = clamp(1 - ang / 0.7, 0, 1) * clamp(1.15 - dJ / 55, 0, 1);
+    best = Math.max(best, f);
+    if (dJ < 22 && ang < 0.35 && enCostumeSpider()) devoilerDrone(M, d);   // (tout près, et tu le regardes : il apparaît)
+  }
+  sens.piste = enCostumeSpider() && !J.mort ? best : 0;
+  if (sens.piste > 0.05 && (M.tBip = (M.tBip || 0) - dt) <= 0) { M.tBip = lerp(1.1, 0.15, sens.piste); bip(2600 + sens.piste * 900, 3000, 0.06, 'sawtooth', 0.01 + sens.piste * 0.02); }
+}
+function devoilerDrone(M, d, aide = false) {
+  d.vu = true; d.pret = true; d.g.visible = true; M.tAide = R_.aideDrone;
+  flash(V3(d.x, d.y, d.z), 1.5); gouttes(d.x, d.y, d.z, 4, '#5aff7a', 1.2, 0.6, 0.4); bip(1400, 2200, 0.2, 'triangle', 0.08);
+  annonce(tr(aide ? 'UN DRONE SCINTILLE !' : 'UN DRONE !'), tr(aide ? 'Là-bas (point jaune) ! Casse-le : coup de poing tout près, ou ta toile (G)' : 'Casse-le : coup de poing tout près, ou ta toile (G)'), 2.5);
+}
+function casserDrone(d) {
+  const M = mysterioMission;
+  if (d.casse || !M) return;
+  d.casse = true; d.pret = false; scene.remove(d.g);
+  const P = V3(d.x, d.y, d.z); etincelles(P, 12, 5); flash(P, 2); gouttes(d.x, d.y, d.z, 6, '#5aff7a', 2, 0.8, 0.6); bruit(0.6, 900, 0.3);
+  actionPhoto(40);
+  const n = dronesRestants();
+  if (n) annonce(tr('DRONE CASSÉ !'), tr('Une partie des illusions s\'efface. Encore {n}', { n }), 3);
+  else finDesIllusions(M);
+}
+// les 6 drones cassés : plus d'illusions. La vraie DeLorean revient dans la cour (trois éclairs), et Mysterio en sort, dans sa fumée
+function finDesIllusions(M) {
+  M.phase = 'combat'; M.t = 0; ciblesSpider = [];
+  for (const f of M.fausses) { gouttes(f.x, f.y + 0.8, f.z, 6, '#5aff7a', 2, 0.8, 1); scene.remove(f.m); } M.fausses = [];
+  for (const p of personnes) if (p.type === 'illusion' && !p.supprimer && p.vie > 0) dissiperIllusion(p);
+  const c = placeDeLorean();
+  if (c && !deLoreanLa()) arrivee = { t: 0, v: creerVoiture(c.x, c.z, c.a || 0, false, typeNomme('DeLorean')) };   // (trois éclairs, et la voilà : voir majArrivee)
+  const C = studioMysterio.cour, x = C.x + 8, z = C.z - 6, p = M.p = creerPersonne('mysterio', x, z, undefined, hauteurSol(x, z, C.y + 1));
+  Object.assign(p, { alerte: true, zone: null }); p.angle = angleVers(p, J);
+  gouttes(p.x, p.y + 1, p.z, 10, '#5aff7a', 2.5, 1.2, 1.2);
+  annonce(tr('LES ILLUSIONS S\'EFFACENT !'), tr('La vraie DeLorean est revenue dans la cour du studio... et Mysterio aussi ! Emballe-le !'), 5);
+}
+// Mysterio : il flotte un peu, garde ses distances, lance des boules de fumée verte (ça picote), et disparaît dans sa fumée pour réapparaître
+// ailleurs dans la cour
+function majMysterio(p, dt, d) {
+  const E = fiche(p), Q = p.mys ||= { cd: entre(...E.tir), saut: entre(...E.saut), t: 0, lance: 0 }, h = p.h;
+  Q.t += dt; Q.lance -= dt; p.touche = Math.max(0, (p.touche || 0) - dt);
+  if (p.pris) { if ((p.pris.reste = Math.min(p.pris.reste, 2) - dt) <= 0) liberer(p); }   // (ta toile ne le tient pas longtemps)
+  const combat = !J.mort && !p.pris && !figeSpider && mysterioMission?.phase === 'combat', dh = Math.hypot(J.x - p.x, J.z - p.z);
+  p.y = hauteurSol(p.x, p.z, p.y + 1);
+  let v = 0, a = angleVers(p, J);
+  if (combat) {
+    if ((Q.saut -= dt) <= 0) { Q.saut = entre(...E.saut); disparaitreMysterio(p); }
+    else {
+      if (dh < 5) { a = angleVers(J, p); v = E.vitesse; } else if (dh > 16) v = E.vitesse;   // (trop près, il recule ; trop loin, il approche)
+      if ((Q.cd -= dt) <= 0 && dh < 40) { Q.cd = entre(...E.tir); lancerBouleVerte(p); Q.lance = 0.5; }
+    }
+  }
+  if (v) { const ax = p.x, az = p.z; p.x += Math.sin(a) * v * dt; p.z += Math.cos(a) * v * dt; resoudre(p, 0.4, 1.8, { x: ax, z: az }); }
+  p.angle = lerpAngle(p.angle, angleVers(p, J), 6 * dt);
+  if (!h.g.visible) return;
+  h.g.position.set(p.x, p.y + 0.15 + Math.sin(Q.t * 2) * 0.1, p.z); h.g.rotation.set(0, p.angle, 0);
+  animerHumain(h, 0, dt, Q.lance > 0 ? { tend: 1, leve: 1.2, touche: p.touche / 0.3 } : { leve: 0.3, touche: p.touche / 0.3 });
+  membresMous(h, dt, { sol: p.y });
+  if ((Q.tFumee = (Q.tFumee || 0) - dt) <= 0 && d < 60) { Q.tFumee = 0.35; gouttes(p.x, p.y + 0.3, p.z, 1, '#5aff7a', 1.2, 0.8, 0.4); }   // (la fumée verte, à ses pieds)
+}
+function disparaitreMysterio(p) {
+  const C = studioMysterio.cour;
+  gouttes(p.x, p.y + 1, p.z, 10, '#5aff7a', 2.4, 1, 1); bip(900, 200, 0.4, 'sine', 0.08);
+  for (let k = 0; k < 10; k++) {
+    const x = C.x + entre(-20, 20), z = C.z + entre(-9, 11), y = hauteurSol(x, z, C.y + 1);
+    if (Math.abs(y - C.y) < 0.5 && !dansBatiment(x, y + 1, z) && Math.hypot(x - J.x, z - J.z) > 6) { Object.assign(p, { x, y, z }); break; }
+  }
+  liberer(p); gouttes(p.x, p.y + 1, p.z, 10, '#5aff7a', 2.4, 1, 1);
+}
+// une boule de fumée verte, lancée de son gant vers toi (16 m/s) : ça picote ; elle te touche, sauf si tu esquives
+function lancerBouleVerte(p) {
+  const M = mysterioMission; if (!M) return;
+  p.h.g.updateMatrixWorld(true);
+  const pos = p.h.brasD.main.getWorldPosition(V3()), dir = V3(J.x, J.y + 1, J.z).sub(pos).normalize(), m = new THREE.Mesh(formesMysterio().boule, M_LENTILLE);
+  m.position.copy(pos); scene.add(m);
+  M.boules.push({ m, pos, dir, t: 0, de: p });
+  bip(500, 900, 0.2, 'sine', 0.06);
+}
+function majBoulesVertes(M, dt) {
+  for (const B of [...M.boules]) {
+    B.t += dt; B.pos.addScaledVector(B.dir, 16 * dt); B.m.position.copy(B.pos);
+    const v = V3(J.x, J.y + 1, J.z).sub(B.pos), avant = v.dot(B.dir);
+    if (avant > 0) picoter(B.pos.clone(), avant / 16);
+    const touche = !J.mort && Math.hypot(J.x - B.pos.x, J.y + 1 - B.pos.y, J.z - B.pos.z) < 1.1;
+    if (touche) blesserJoueur(fiche(B.de).degats, true, B.de);
+    if (touche || B.t > 3 || B.pos.y < hauteurSol(B.pos.x, B.pos.z, B.pos.y + 1) + 0.1 || dansBatiment(B.pos.x, B.pos.y, B.pos.z)) {
+      gouttes(B.pos.x, B.pos.y, B.pos.z, 4, '#5aff7a', 1.4, 0.6, 0.4); scene.remove(B.m); M.boules.splice(M.boules.indexOf(B), 1);
+    }
+  }
+}
+function majMysterioMission(dt) {
+  const M = mysterioMission, S = studioMysterio;
+  M.t += dt;
+  if (M.phase === 'attente' && !J.mort && Math.hypot(J.x - S.cour.x, J.z - S.cour.z) < 130) commencerIllusions(M);
+  if (M.phase === 'illusions') {
+    majPisteDrones(M, dt);
+    for (const d of M.drones) if (d.g.visible) { d.g.position.y = d.y0 + Math.sin(temps * 2 + d.x) * 0.25; d.y = d.g.position.y; for (const hl of d.helices) hl.rotation.y += dt * 30; }
+    // une fausse DeLorean touchée : elle part en fumée, et un faux Spiderman en sort
+    for (const f of [...M.fausses]) if (!J.mort && Math.hypot(J.x - f.x, J.z - f.z) < 3.2 && Math.abs(J.y - f.y) < 2.5) {
+      gouttes(f.x, f.y + 0.8, f.z, 10, '#5aff7a', 2.4, 1, 1.2); scene.remove(f.m); M.fausses.splice(M.fausses.indexOf(f), 1); bip(700, 200, 0.4, 'sine', 0.1);
+      annonce(tr('POUF !'), tr('Une fausse DeLorean : une illusion de Mysterio !'), 2.5);
+      if (fauxSpiderman().length < MYSTERIO.faux) creerFauxSpiderman(f.x, f.z, f.y);
+    }
+    // de nouveaux faux Spiderman, de temps en temps (moins il reste de drones, moins il y en a)
+    if ((M.tFaux -= dt) <= 0) { M.tFaux = 12; if (!J.mort && fauxSpiderman().length < Math.ceil(MYSTERIO.faux * dronesRestants() / R_.dronesMysterio)) { const q = placeFaux(); if (q) creerFauxSpiderman(q.x, q.z, q.y); } }
+    if ((M.tPhrase -= dt) <= 0) { M.tPhrase = 16; annonce('MYSTERIO', tr(MYSTERIO.phrases[M.kPhrase++ % MYSTERIO.phrases.length], { heros: nomSuper() }), 4); }
+    // trop longtemps sans trouver de drone : le plus proche scintille (il apparaît, et le point jaune le montre)
+    if ((M.tAide -= dt) <= 0 && !J.mort) { const d = plusProche(M.drones.filter(q => !q.casse && !q.vu)); if (d) devoilerDrone(M, d, true); else M.tAide = R_.aideDrone; }
+  } else sens.piste = 0;
+  majBoulesVertes(M, dt);
+  if (M.phase === 'combat' && M.p && (M.p.vie <= 0 || M.p.supprimer)) { M.phase = 'fini'; M.t = 0; annonce(tr('MYSTERIO EST EMBALLÉ !'), tr('Fini, les illusions ! La police va l\'emmener.'), 4); }
+  // les illusions : leur force suit les drones qui restent (et s'efface quand ils sont tous cassés)
+  const but = M.phase === 'illusions' ? dronesRestants() / R_.dronesMysterio : 0;
+  mirage += clamp(but - mirage, -dt * 0.8, dt * 0.8);
+  majImageMirage(M);
+}
+const fauxSpiderman = () => personnes.filter(p => p.type === 'illusion' && !p.supprimer && p.vie > 0);
+function creerFauxSpiderman(x, z, y) {
+  const p = creerPersonne('illusion', x, z, undefined, y);
+  Object.assign(p, { alerte: true, zone: null }); p.angle = angleVers(p, J);
+  gouttes(x, y + 1, z, 8, '#5aff7a', 2, 0.9, 0.8);
+  return p;
+}
+// une place pour un faux Spiderman, à 10 à 16 m de toi, au même niveau (pas dans un mur, ni dans l'eau)
+function placeFaux() {
+  const ref = hauteurSol(J.x, J.z, J.y + 0.5);
+  for (let k = 0; k < 10; k++) { const a = entre(0, 6.28), r = entre(10, 16), x = J.x + Math.sin(a) * r, z = J.z + Math.cos(a) * r, y = hauteurSol(x, z, ref + 2); if (y > EAU + 0.3 && Math.abs(y - ref) < 1.5 && !dansBatiment(x, y + 1, z)) return { x, y, z }; }
+  return null;
+}
+// l'image elle-même ondule (elle penche d'un côté, puis de l'autre) et change de couleur : un filtre et une déformation de la page, pas de programme
+function majImageMirage(M) {
+  if (J.mort) return;   // (mort : l'image est grise, voir mourir)
+  const f = mirage, el = renderer.domElement;
+  const filtre = f > 0.01 ? `hue-rotate(${(45 * Math.sin(temps * 0.5) * f).toFixed(1)}deg) saturate(${(1 + 0.7 * f).toFixed(2)})` : '';
+  const forme = f > 0.01 ? `skew(${(2.4 * Math.sin(temps * 0.8) * f).toFixed(2)}deg, ${(1.3 * Math.sin(temps * 0.55 + 1) * f).toFixed(2)}deg) scale(${(1 + 0.06 * f).toFixed(3)})` : '';
+  if (filtre !== M.filtre) { M.filtre = filtre; el.style.filter = filtre; }
+  if (forme !== M.forme) { M.forme = forme; el.style.transform = forme; }
+}
+// la brume verte (après majCiel, qui refait la couleur de la brume à chaque image) : plus proche, plus verte
+const VERT_MIRAGE = new THREE.Color('#3aa84a');
+function teinterMirage() {
+  if (mirage <= 0.001) { if (brumeMirage) { scene.fog.near = brumeMirage.near; scene.fog.far = brumeMirage.far; brumeMirage = null; } return; }
+  brumeMirage ||= { near: scene.fog.near, far: scene.fog.far };
+  scene.fog.color.lerp(VERT_MIRAGE, 0.6 * mirage);
+  scene.fog.near = lerp(brumeMirage.near, 15, mirage); scene.fog.far = lerp(brumeMirage.far, 260, mirage);
+}
+// tout ce qui reste de Mysterio quand Spiderman meurt : ses boules, ses faux Spiderman
+function mortMysterio() {
+  const M = mysterioMission; if (!M) return;
+  for (const B of M.boules) scene.remove(B.m); M.boules = [];
+  for (const p of fauxSpiderman()) dissiperIllusion(p);
+}
+function finirMysterio(suite, parCode = false) {
+  const M = mysterioMission;
+  if (!M || suite?.type === 'mysterio') return;
+  for (const d of M.drones) scene.remove(d.g);
+  for (const f of M.fausses) scene.remove(f.m);
+  for (const B of M.boules) scene.remove(B.m);
+  for (const p of fauxSpiderman()) dissiperIllusion(p);
+  if (M.p && !M.p.supprimer && (parCode || M.p.vie > 0)) M.p.supprimer = true;
+  if (ciblesSpider === M.drones) ciblesSpider = [];
+  mirage = 0; sens.piste = 0; teinterMirage();
+  if (!J.mort) renderer.domElement.style.filter = ''; renderer.domElement.style.transform = '';
+  mysterioMission = null;
+}
+
 // --- les étapes de Spiderman, dans la machinerie des missions (voir commencerEtape, majEtape, finirEtape, etapeFinie, cibleMission,
 // texteEtape, action, tirer, accrocher, mourir, reapparaitre) ---
 let passantRuelle = null;   // (le passant que les voyous embêtent, au fond de la ruelle)
@@ -36758,6 +37741,11 @@ function commencerSpiderman(et) {
   if (et.type === 'cloches') commencerClocher(et);
   if (TYPES_VENOM.includes(et.type)) commencerVenomMission(et);
   if (et.type === 'cocons') commencerCocons(et);
+  // (missions 17 à 20) Carnage, avec Venom ; le sort du Docteur Strange ; la statue de la Liberté ; Mysterio et la DeLorean
+  if (TYPES_CARNAGE.includes(et.type)) commencerCarnage(et);
+  if (TYPES_STRANGE.includes(et.type)) commencerStrange(et);
+  if (TYPES_STATUE.includes(et.type)) commencerStatue(et);
+  if (et.type === 'mysterio') commencerMysterio(et);
 }
 function majMissionsSpiderman(et, dt) {
   if (morsure) majMorsure(dt);
@@ -36786,6 +37774,12 @@ function majMissionsSpiderman(et, dt) {
   if (clocherMission) majClocher(dt);
   if (venomMission) majVenomMission(dt);
   if (coconsMission) majCocons(dt);
+  if (carnageMission) majCarnage(dt);
+  if (strangeMission) majStrange(dt);
+  if (statueMission) majStatueMission(dt);
+  if (mysterioMission) majMysterioMission(dt);
+  if (portailsStrange.length) majPortailsStrange(dt);
+  for (let k = amisSpider.length - 1; k >= 0; k--) if (amisSpider[k].supprimer) amisSpider.splice(k, 1);   // (un ami parti)
   const T = timesSquare?.balcon.part;   // (le balcon de Times Square, dans son groupe : dessiné de près seulement)
   if (T?.g && !T.casse) T.g.visible = Math.hypot(camera.position.x - timesSquare.x, camera.position.z - timesSquare.z) < 500;
   if (passantRuelle && et?.passant && vague && !resteAEliminer(et.cible)) { annonce('', tr('Le passant : « Merci ! Mais... qui es-tu ? »'), 3); passantRuelle.spider.pose = 'debout'; renvoyerFigurants([passantRuelle]); passantRuelle = null; }
@@ -36805,10 +37799,11 @@ function finirSpiderman(avant, suite) {
   if (!TYPES_FERRY.includes(t)) finirFerryMission(suite);
   finirAvion(suite); finirFestival(suite);
   if (t !== 'planeur') finirPlaneur();
-  if (!['balcon', 'bouffon', 'planeur', 'telepherique', 'bouffonPont'].includes(t)) finirCitrouilles();
+  if (!['balcon', 'bouffon', 'planeur', 'telepherique', 'bouffonPont', 'statue', 'bouffonStatue'].includes(t)) finirCitrouilles();
   finirQueensboro(suite); finirBanque(suite); finirAutoroute(suite); finirMetro(suite); finirNoirSpider();
   const parCode = avant === null;   // (le code MISSION : tout s'en va tout de suite, même sous nos yeux, sinon la mission retapée en refait des neufs à côté)
   finirLabo(suite, parCode); finirSymbiote(suite, parCode); finirVenomMission(suite, parCode); finirCocons(suite, parCode);   // (missions 13 à 16)
+  finirCarnage(suite, parCode); finirStrange(suite, parCode); finirStatue(suite, parCode); finirMysterio(suite, parCode);   // (missions 17 à 20)
   if (!banqueMission && !autorouteMission && !metroMission && !laboMission) finirObjetsOcto();
 }
 function etapeFinieSpiderman(et) {
@@ -36854,6 +37849,13 @@ function etapeFinieSpiderman(et) {
     case 'chantier': return !!venomMission && !['attente', 'arrivee'].includes(venomMission.phase);
     case 'venom': return venomMission?.phase === 'fini';
     case 'cocons': return coconsMission?.phase === 'fini';
+    case 'timesSquare': return !!carnageMission && !['attente', 'arrivee'].includes(carnageMission.phase);
+    case 'carnage': return carnageMission?.phase === 'fini';
+    case 'sanctuaire': return !!strangeMission && !['attente', 'sort'].includes(strangeMission.phase);
+    case 'mechants': return strangeMission?.phase === 'fini';
+    case 'statue': return !!statueMission && !['attente', 'arrivee'].includes(statueMission.phase);
+    case 'bouffonStatue': return statueMission?.phase === 'fini';
+    case 'mysterio': return mysterioMission?.phase === 'fini';
   }
   return false;
 }
@@ -36902,6 +37904,16 @@ function cibleSpiderman(et) {
     case 'chantier': return venomMission?.phase === 'attente' ? chantier.entree : null;
     case 'venom': { const p = venomMission?.p; return p && !p.supprimer && venomMission.phase === 'combat' ? p : null; }
     case 'cocons': { const M = coconsMission; return M?.phase === 'cocons' ? plusProche(M.cocons.filter(c => !c.libre)) : M?.p && !M.p.supprimer ? M.p : null; }
+    // (missions 17 à 20)
+    case 'timesSquare': return carnageMission?.phase === 'attente' ? { x: timesSquare.x, y: timesSquare.y, z: timesSquare.z } : null;
+    case 'carnage': { const p = carnageMission?.p; return p && !p.supprimer && carnageMission.phase === 'combat' ? p : null; }
+    case 'sanctuaire': return strangeMission?.phase === 'attente' ? { x: sanctuaire.x, y: sanctuaire.y, z: sanctuaire.z + 19 } : null;
+    case 'mechants': return strangeMission?.phase === 'combat' ? plusProche(strangeMission.mechants.filter(p => !p.supprimer && !p.cinema)) : null;
+    case 'statue': return statueMission?.phase === 'attente' ? statueLiberte.fort : null;
+    case 'bouffonStatue': { const M = statueMission, p = M?.p; return p && !p.supprimer && (M.phase === 'combat' || (M.phase === 'chute' && !M.chute?.tenu)) ? p : null; }
+    case 'mysterio': { const M = mysterioMission, C = studioMysterio.cour; if (!M) return null;
+      return M.phase === 'attente' ? C : M.phase === 'combat' ? (M.p && !M.p.supprimer && M.p.vie > 0 ? M.p : null)
+        : M.phase === 'illusions' ? plusProche(M.drones.filter(d => d.vu && !d.casse)) || (Math.hypot(J.x - C.x, J.z - C.z) > 150 ? C : null) : null; }
   }
   return null;
 }
@@ -36961,6 +37973,17 @@ function texteSpiderman(et) {
     case 'cloches': return clocherMission?.phase === 'chute' ? 'Le costume noir tombe dans la rue...' : null;
     case 'venom': { const p = venomMission?.p; return venomMission?.phase === 'fuite' ? 'Venom s\'enfuit dans l\'ombre...' : p?.venom?.faible > 0 ? 'Il hurle et se tord : frappe-le, vite ! Tes coups comptent' : null; }
     case 'cocons': { const M = coconsMission, p = M?.p; return M?.phase === 'parle' ? 'Venom est là... mais il ne se bat pas.' : p && !p.supprimer && p.venom.etat === 'chasse' ? 'Venom est revenu ! Tes coups ne lui font presque rien : éloigne-toi, il repartira. Encore {n} cocons' : null; }
+    // (missions 17 à 20)
+    case 'timesSquare': return carnageMission?.phase === 'arrivee' ? 'Venom arrive !' : null;
+    case 'carnage': { const M = carnageMission, p = M?.p; return !M ? null : M.phase === 'emporte' || M.phase === 'fini' ? 'Venom emporte Carnage...' : p?.venom?.faible > 0 ? 'Il hurle et se tord : frappe-le, vite ! Tes coups comptent'
+      : p?.venom?.mur ? 'Carnage s\'accroche au mur... Il va te sauter dessus : Ctrl quand ça picote !' : null; }
+    case 'sanctuaire': { const M = strangeMission; return M?.phase === 'sort' ? (M.dit === 2 ? 'Le sort rate ! Le ciel se fissure...' : 'Le Docteur Strange lance son sort...') : null; }
+    case 'mechants': { const M = strangeMission; return M?.phase === 'fin' || M?.phase === 'fini' ? 'Le Docteur Strange referme le ciel...' : null; }
+    case 'statue': return statueMission?.phase === 'arrivee' ? 'Le Bouffon vert ! Et les Spiderman d\'autres mondes...' : null;
+    case 'bouffonStatue': { const M = statueMission, p = M?.p; return !M ? null : M.phase === 'chute' ? (M.chute?.tenu ? 'Ta toile le tient : tu le descends doucement...' : 'Le Bouffon vert tombe ! Ta toile (G), vite !')
+      : M.phase === 'fete' ? 'Le Bouffon vert est emballé ! Un feu d\'artifice...' : M.phase === 'part' || M.phase === 'fini' ? 'Les Spiderman d\'autres mondes rentrent chez eux...' : p?.sonne > 0 ? 'Il est sonné : frappe vite, tes coups comptent double !' : null; }
+    case 'mysterio': { const M = mysterioMission; return !M ? null : M.phase === 'combat' && M.p?.vie > 0 ? 'Mysterio ! Esquive (Ctrl) ses boules de fumée verte, et emballe-le' : M.phase === 'fini' ? 'Mysterio est emballé !'
+      : M.phase === 'illusions' && sens.piste > 0.5 ? 'Ton sens d\'araignée picote fort : un drone est par là ! Encore {n}' : null; }
     case 'freins': { const M = metroMission; return !M ? null : M.phase === 'porte' || M.phase === 'fini' ? 'Le train s\'arrête ! Les passagers te portent...' : M.phase === 'crash' ? 'BOUM !'
       : M.toiles.length > 1 ? 'Deux toiles : ça freine fort ! Garde-les enfoncées · à {d} m du bout' : M.toiles.length ? 'Ta toile freine ! Une deuxième, de l\'autre côté : clic gauche (ou G) · à {d} m du bout' : null; }
   }
@@ -36978,6 +38001,8 @@ function resteSpiderman(et) {
     case 'brasEtoile': return laboMission ? laboMission.bras.filter(b => !b.casse).length : 4;
     case 'cloches': return Math.max(0, (et.sonner || 5) - (clocherMission?.sons || 0));
     case 'cocons': return coconsMission ? coconsMission.cocons.filter(c => !c.libre).length : 6;
+    case 'mechants': return mechantsDebout();
+    case 'mysterio': return dronesRestants();
   }
   return null;
 }
@@ -37016,6 +38041,7 @@ function accrocherSpiderman(souris) {
   const et = MISSIONS_CH[missionIndex]?.etapes[etapeIndex], E = empireMission;
   // (au balcon, un invité qui tombe passe avant tout ; puis la citrouille qu'il tient, qu'il relance ; pendant la poursuite, le Bouffon. Une
   // citrouille en vol, là, seulement si on la vise : pas celle qui passe tout près)
+  if (et?.type === 'bouffonStatue' && toileBouffonStatue()) return true;   // (le Bouffon vert qui tombe de la statue : tu le rattrapes)
   if (et?.type === 'balcon' && festivalOscorp?.gens.some(p => p.balcon.etat === 'tombe') && toileInvite()) return true;
   if (citrouilles.some(c => c.tenue) && toileCitrouille()) return true;
   if (et?.type === 'planeur' && toilePlaneur()) return true;
@@ -37047,12 +38073,13 @@ function mourirSpiderman() {
   finirNoirSpider(); if (metroMission) enleverToilesMetro(metroMission);   // (l'écran noir d'un raté ; les toiles du train fou)
   if (laboMission?.E) laboMission.E.tire = null;   // (l'étoile reste où elle est)
   mortVenom();   // (sa toile en l'air ; aux cocons, il repart)
+  mort17a20();   // (Carnage, les méchants réunis, le Bouffon vert au bout de ta toile, Mysterio et ses faux Spiderman)
   if (K?.phase === 'combat' && K.p?.vie > 0) { K.phase = 'battu'; if (K.p.attrape) K.p.attrape = null; $('wasted').textContent = fille() ? tr("CRUSHER HOGAN T'A BATTUE...") : tr("CRUSHER HOGAN T'A BATTU..."); }
 }
 // où il se réveille (reapparaitre) : devant la salle de catch (et Crusher l'attend de nouveau dans la cage, sans rien payer) ; au pied de
 // l'Empire State (la minuterie recommence ; ou ses amis l'attendent encore). Rien : l'hôpital, comme d'habitude
 function reveilSpiderman() {
-  const K = combatCatch, E = empireMission, et = MISSIONS_CH[missionIndex]?.etapes[etapeIndex], q = reveilMissions5a8(et) || reveilMissions9a12(et) || reveilMissions13a16(et);
+  const K = combatCatch, E = empireMission, et = MISSIONS_CH[missionIndex]?.etapes[etapeIndex], q = reveilMissions5a8(et) || reveilMissions9a12(et) || reveilMissions13a16(et) || reveilMissions17a20(et);
   if (q) return q;
   if (K?.phase === 'battu') { const q = salleCatch.porte; return { x: q.x, z: q.z + 5, y: salleCatch.y, angle: Math.PI, gratuit: true, texte: 'Tu te réveilles devant la salle de catch. Crusher Hogan t\'attend : retourne dans la cage !', apres: relancerCatch }; }
   if (E && (E.phase === 'minuterie' || E.phase === 'amis') && Math.hypot(J.x - empire.x, J.z - empire.z) < 400) {
@@ -37122,6 +38149,30 @@ function reveilMissions13a16(et) {
   }
   return null;
 }
+// (missions 17 à 20) à Times Square (Carnage revient au milieu de la place) ; devant le Sanctuaire ; en haut du fort de la statue de la
+// Liberté ; dans la rue, devant le studio de Mysterio
+function reveilMissions17a20(et) {
+  const t = et?.type;
+  if (TYPES_CARNAGE.includes(t) && carnageMission) {
+    const T = timesSquare;
+    return { x: T.x, z: T.z + 14, y: T.y, angle: Math.PI, texte: carnageMission.phase === 'combat' ? 'Tu te réveilles à Times Square (-100 $) : Carnage est encore là !' : 'Tu te réveilles à Times Square (-100 $)',
+      apres: () => { const p = carnageMission?.p, V = p?.venom; if (V?.base && !V.bond && V.etat === 'chasse') { Object.assign(p, { x: V.base.x, y: V.base.y, z: V.base.z }); V.cd = 2; V.mur = null; } } };
+  }
+  if (TYPES_STRANGE.includes(t) && strangeMission) { const C = rueSanctuaire(); return { x: C.x, z: C.z + 8, y: C.y, angle: Math.PI, texte: strangeMission.phase === 'combat' ? 'Tu te réveilles devant le Sanctuaire (-100 $) : les méchants sont encore là !' : 'Tu te réveilles devant le Sanctuaire (-100 $)' }; }
+  if (TYPES_STATUE.includes(t) && statueMission && statueMission.phase !== 'attente') { const F = statueLiberte.fort; return { x: F.x, z: F.z, y: F.y, angle: Math.PI, texte: 'Tu te réveilles sur l\'île de la statue de la Liberté (-100 $) : le Bouffon vert est encore là !', apres: () => { J.y = hauteurSol(F.x, F.z, F.y + 1); } }; }   // (en haut du fort : voir apres)
+  if (t === 'mysterio' && mysterioMission && mysterioMission.phase !== 'attente') {
+    const S = studioMysterio, z = S.z + 48;
+    return { x: S.x, z, y: hauteurSol(S.x, z, S.y + 1), angle: Math.PI, texte: mysterioMission.phase === 'combat' ? 'Tu te réveilles devant le studio de Mysterio (-100 $) : Mysterio est encore là !' : 'Tu te réveilles devant le studio de Mysterio (-100 $) : ses illusions sont toujours là !' };
+  }
+  return null;
+}
+// tout ce qui reste quand Spiderman meurt (missions 17 à 20) : la toile de Carnage ou de Venom, en l'air ; le Bouffon vert au bout de ta
+// toile (il retombe : un ami le rattrapera) ; les boules et les faux Spiderman de Mysterio
+function mort17a20() {
+  for (const p of [carnageMission?.p, ...(strangeMission?.mechants || [])]) { const V = p?.venom; if (V) { finToileVenom(V.attaque); V.attaque = null; V.faible = 0; V.mur = null; } }
+  const C = statueMission?.chute; if (C?.tenu) { scene.remove(C.fil); C.fil = null; C.tenu = false; }
+  mortMysterio();
+}
 function relancerCatch() {
   const K = combatCatch;
   if (!K) return;
@@ -37134,7 +38185,8 @@ const occupeSpiderman = () => figeSpider || !!couture || (!!laboMission && laboM
   || (!!vautourMission && vautourMission.phase !== 'attente') || ['minuterie', 'amis', 'chute'].includes(empireMission?.phase)
   || (!!ferryMission && ferryMission.phase !== 'quai') || (!!avionAvengers && avionAvengers.phase !== 'attente') || (!!festivalOscorp && festivalOscorp.phase !== 'fete') || (!!planeurMission && planeurMission.phase !== 'attente')
   || !!noirSpiderman || (!!pontMission && pontMission.phase !== 'attente') || (!!banqueMission && banqueMission.phase !== 'attente') || (!!autorouteMission && autorouteMission.phase !== 'attente')
-  || (!!metroMission && metroMission.phase !== 'attente');
+  || (!!metroMission && metroMission.phase !== 'attente') || (!!carnageMission && carnageMission.phase !== 'attente') || (!!strangeMission && strangeMission.phase !== 'attente')
+  || (!!statueMission && statueMission.phase !== 'attente') || (!!mysterioMission && mysterioMission.phase !== 'attente');
 // peut-il porter quelqu'un dans ses bras ? Iron Man dans son armure ; Spiderman en costume
 const peutPorter = () => armureIronman() || (chezPeter && enCostumeSpider());
 
@@ -37305,6 +38357,7 @@ function appuyerT() {
     choisirDestination(true);
     if (destination) bip(900, 1300, 0.08, 'square', 0.08); else annonce('', tr("Retrouve d'abord la DeLorean de ce chapitre pour voyager"), 2);
   } else if (chezClark && lutinCache()) annonce('', tr('Mister Mxyzptlk a caché ta DeLorean : attrape les lettres de son nom à l\'envers !'), 2.5);
+  else if (chezPeter && mysterioCache()) annonce('', tr('Mysterio a caché ta DeLorean : trouve et casse ses drones, avec ton sens d\'araignée !'), 2.5);
   else if (!partie.trouvee[chapitre]) annonce('', tr("La DeLorean est cachée quelque part : retrouve-la d'abord !"), 2);
   else rappelerVoiture('DeLorean');
 }
@@ -37417,7 +38470,7 @@ function cacherDeLorean() {
 }
 // où elle attend qu'on la retrouve : sa cachette (au chapitre 1, le garage du bunker secret). Rien si elle est déjà à lui
 function placeDeLorean() {
-  if (!cachetteDeLorean(CHAPITRE.cachette) || (chezClark && lutinCache())) return null;   // (Mister Mxyzptlk l'a cachée : elle ne revient qu'avec son nom à l'envers)
+  if (!cachetteDeLorean(CHAPITRE.cachette) || (chezClark && lutinCache()) || (chezPeter && mysterioCache())) return null;   // (Mister Mxyzptlk l'a cachée : elle ne revient qu'avec son nom à l'envers ; Mysterio, qu'avec ses drones cassés)
   return CHAPITRE.cachette === '?' ? bunkerSecret?.garage || null : lieuProche(CHAPITRE.cachette, J);
 }
 // elle a explosé ou coulé avant qu'on la retrouve : au bout de 4 s (retourDeLorean), sa carcasse s'en va, et une neuve revient dans sa cachette,
@@ -38379,6 +39432,7 @@ function majCiel(dt) {
   majLumieresNuit(dt); majPhares();
   if (COUVERT) { couvrirCiel(h); if (ombreGrotte > 0.001) { ambiance.intensity *= 1 - 0.85 * ombreGrotte; soleil.intensity *= 1 - 0.95 * ombreGrotte; scene.fog.color.multiplyScalar(1 - 0.9 * ombreGrotte); } }   // sous la pluie, ou dans le brouillard : le ciel couvert (à Gotham) ; sous la terre, il n'éclaire presque plus
   if (chezClark) cielEspace();   // (la mission « Dans l'espace » : le ciel noir et ses étoiles)
+  if (chezPeter) teinterMirage();   // (la mission « Mysterio et la DeLorean » : la brume verte de ses illusions)
   majPluie(dt); majBatSignal(dt);
   majDetailsVoitures();     // (après les phares : la forme de loin prend leur matière)
   majOmbresPersonnages();   // (après le soleil, qui vient de bouger)
@@ -39224,7 +40278,9 @@ window.jeu = { THREE, cachettes, TRESORS, J, joueurH, criMJ, projeter, membresMo
   get pontMission() { return pontMission; }, get banqueMission() { return banqueMission; }, get autorouteMission() { return autorouteMission; }, get metroMission() { return metroMission; },
   get noirSpiderman() { return noirSpiderman; }, objetsOcto, creerOcto, creerOctopus, majOctopus, toilePont, toileCoffre, toileAutoroute, toileMetro, lancerSurOctopus, voitureSurOctopus, surLeTrain,
   get laboMission() { return laboMission; }, get meteoriteMission() { return meteoriteMission; }, get clocherMission() { return clocherMission; }, get venomMission() { return venomMission; },
-  get coconsMission() { return coconsMission; }, departVenom, get symbiote() { return symbiote; }, get ciblesSpider() { return ciblesSpider; }, creerVenomPerso, majVenom, affaiblirVenom, toucherSource, toileEtoile,
+  get coconsMission() { return coconsMission; }, get carnageMission() { return carnageMission; }, get strangeMission() { return strangeMission; }, get statueMission() { return statueMission; },
+  get mysterioMission() { return mysterioMission; }, get mirage() { return mirage; }, amisSpider, portailsStrange, toileBouffonStatue, casserDrone, devoilerDrone, SPIDERMAN_AUTRES_MONDES, MYSTERIO, DELOREAN_MYSTERIO, placeDeLorean, mysterioCache,
+  departVenom, get symbiote() { return symbiote; }, get ciblesSpider() { return ciblesSpider; }, creerVenomPerso, majVenom, affaiblirVenom, toucherSource, toileEtoile,
   toileCible, frapperSpiderman, sonnerCloche, toursCocons, bordDuToit, venomRevient, devantLabo, eauProcheLabo, COSTUME_SYMBIOTE, mettreSymbiote, enleverSymbiote, bondVersJ, dansLabo,
   sDuTrain, ancreDevant, boutTrain, remettrePont, remettreTrainFou, allerAuCoffre, trouverFacade, pointDuPont, milieuBrooklyn, voituresDuPont, mettreSurLeTrain, octopusProtege, clicSpiderman, actionSpiderman,
   surLeFerry, distPlateforme, loinAvion, dessusPlateforme, surPlateforme, hommesFerry, gensATenir, balconCasse, lancerCitrouille, creerBouffon, majBouffon, rireBouffon, accrocherSpiderman,
