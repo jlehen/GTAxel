@@ -469,6 +469,8 @@ for (const k in heros) {
 //  logo : le dessin de l'écran du chapitre, et sa façon de s'en aller : 'wolfenstein' (il brûle), 'ironman' (un tir de répulseur le brise),
 //    'batman' (il s'envole en chauves-souris), 'superman' (il part comme une fusée), 'spiderman' (une toile l'arrache)
 //  heure : l'heure ne bouge plus (13 = 1 h de l'après-midi, 1 = 1 h du matin) ; sans heure, le jour et la nuit tournent
+//  clairDeLune : la clarté de la nuit dans ce chapitre (sans : celle de REGLAGES, 0.3). 0 = une nuit toute noire, 1 = une nuit bien claire.
+//    À New York, la ville qui ne dort jamais, la nuit est deux fois plus claire (0.6) : ses lumières éclairent le ciel
 //  pluie : il pleut tout le temps (1 = une bonne pluie, 2 = un déluge, 0.3 = quelques gouttes ; sans : jamais). Le ciel est alors couvert :
 //    ni lune, ni étoiles, et les rues mouillées brillent sous les lampadaires. Si le jeu rame, mets 0.5
 //  brouillard : au-delà de ce nombre de mètres, tout disparaît dans le brouillard (sans : la brume de tous les jours, qui laisse voir à 10 km).
@@ -578,7 +580,7 @@ const CHAPITRES = [
     "Suis le <b>point jaune</b> : tes missions t'attendent, en commençant par la Forteresse de Solitude. À la fin, Mister Mxyzptlk a caché la DeLorean, au vieux théâtre (<b>♣</b> sur la carte) : attrape les lettres de son nom à l'envers, dans l'ordre, puis tiens 88 miles à l'heure pendant 3 secondes.",
   ]},
   { ville: 'New York', heros: 'Peter Parker', heroine: 'Gwen Stacy', super: 'Spiderman', superFille: 'Spider-Gwen', ami: 'Spider-Gwen', amiFille: 'Spiderman', triche: 'SPIDERMAN', logo: 'spiderman',
-    cachette: 'ɱ', sansReproche: true, neTuePas: true,
+    cachette: 'ɱ', sansReproche: true, neTuePas: true, clairDeLune: 0.6,
     // Peter : sa veste bleue ouverte sur un t-shirt gris, son jean, ses baskets, ses cheveux bruns en bataille et son sac à dos ;
     // Gwen : son gilet, sa jupe, ses collants et ses bottines, ses cheveux blonds et son serre-tête noir
     civil: { veste: '#3a68b0', chemise: '#8d9196', tshirt: true, pantalon: '#2a3850', chaussures: '#e4e2dc', cheveux: '#3a2414', bataille: true, sac: '#2b3140' },
@@ -5019,7 +5021,7 @@ const REGLAGES = {
   dureeCrepuscule: 60,       // le coucher du soleil : le ciel devient orange, puis bleu foncé, puis noir
   dureeNuit: 360,            // la nuit : la lune, les étoiles, les lampadaires, les fenêtres allumées et les phares
   dureeLever: 30,            // le lever du soleil
-  clairDeLune: 0.3,          // la lumière de la lune : 0 = une nuit toute noire, 1 = une nuit bien claire
+  clairDeLune: 0.3,          // la lumière de la lune : 0 = une nuit toute noire, 1 = une nuit bien claire (un chapitre peut avoir la sienne : clairDeLune, dans CHAPITRES ; New York, 0.6)
   lumieresNuit: 8,           // la nuit, les lampadaires (et les lampes de la maison où tu es) qui éclairent vraiment autour de toi : les autres brillent seulement. Mets 0 si le jeu rame (puis F5)
   pietonsNuit: 0.3,          // la nuit, il ne reste que 30 % des piétons de la foule choisie dans le menu...
   voituresNuit: 0.4,         // ...et 40 % des voitures
@@ -10369,7 +10371,11 @@ function batiment({ x, z, l, p, mat, porte = 's', etages = 1, hEtage = 3, plein 
   { const [xa, za] = P(-l / 2, -p / 2), [xb, zb] = P(l / 2, p / 2), pt = (u, w) => { const [X, Z] = P(u, w); return { x: X, z: Z }; };
     Object.assign(moi, { x1: Math.min(xa, xb), x2: Math.max(xa, xb), z1: Math.min(za, zb), z2: Math.max(za, zb), y1: Y0 + y0, y2: Y0 + y0 + hVisite,
       porte: { dedans: pt(decalagePorte, p / 2 - 1), dehors: pt(decalagePorte, p / 2 + 1.5) } }); }
-  const noterLampe = (u, k, w) => { const [X, Z] = P(u, w); moi.lampes.push({ x: X, y: Y0 + niveau(k + 1) - 0.5, z: Z, dedans: true }); };   // une lampe au plafond de l'étage k
+  // une lampe au plafond de l'étage k. Sous un plafond plus haut que 3 m (une salle, un hangar), elle est plus forte (force) et porte plus loin
+  // (portee) : le sol y est aussi clair que sous le plafond d'une pièce de 3 m (sa lampe, à 2,55 m du sol : force 10, portee 10 m).
+  // grandeur : combien de fois plus haut que là (2 : deux fois plus haut)
+  const grandeur = Math.max(1, (hEtage - 0.45) / 2.55);
+  const noterLampe = (u, k, w) => { const [X, Z] = P(u, w); moi.lampes.push({ x: X, y: Y0 + niveau(k + 1) - 0.5, z: Z, dedans: true, ...(grandeur > 1 && { force: 10 * grandeur ** 1.4, portee: 10 * grandeur }) }); };
   // les murs (au-dessus du toit, ils font un garde-fou), et leur peau à l'intérieur
   B(mat, 0, y0, -p / 2 + E / 2, l, hMur, E); B(mat, -l / 2 + E / 2, y0, 0, E, hMur, p - 2 * E); B(mat, l / 2 - E / 2, y0, 0, E, hMur, p - 2 * E);
   // le mur de la porte, en 3 morceaux : le dessin de chacun reprend là où s'arrêtent celui de gauche et celui d'en dessous
@@ -11573,6 +11579,9 @@ function construireTimesSquare(X, Z, rnd) {
     const c = { x: X(x) - Math.sin(a) * 0.1, z: Z(z) - Math.cos(a) * 0.1 };   // (le cadre noir, juste derrière)
     geoBloc('noirMeuble', new THREE.BoxGeometry(l + 0.6, h + 0.6, 0.12).rotateY(a).translate(c.x, y, c.z));
   }
+  // la nuit, les trois plus bas qui donnent sur la place (le Daily Bugle, Oscorp, Stark Industries) l'éclairent vraiment : une lumière à 10 m
+  // devant chacun, à 12 m de haut (force : 8 fois une lampe de maison ; portee : jusqu'où elle éclaire, en mètres)
+  for (const [, x, , z, , , a] of ecrans.slice(0, 3)) lampesNY.push({ x: X(x) + Math.sin(a) * 10, y: Y0 + 12, z: Z(z) + Math.cos(a) * 10, force: 80, portee: 45 });
   // l'estrade du festival, au nord de la place, et le balcon, au-dessus, contre l'immeuble des écrans (on y monte à pied par son escalier, à l'est)
   boite('bois', X(16), 0.2, Z(25), 18, 1.4, 8, true);
   for (let k = 0; k < 4; k++) boite('bois', X(26.4 + k * 0.6), 0.2, Z(25), 0.6, 0.35 * (4 - k), 3, true);   // ses marches, à l'est
@@ -11842,7 +11851,7 @@ function construireLycee(X, Z, rnd) {
 let salleCatch = null;
 function construireCatch(X, Z, rnd) {
   sol('paves', X(30), 0.21, Z(53), 56, 12);
-  const b = batiment({ x: X(30), z: Z(26), l: 48, p: 40, mat: 'tole', hEtage: 10, largeurPorte: 5, hauteurPorte: 3.6, sol: 'beton' });
+  const b = batiment({ x: X(30), z: Z(26), l: 48, p: 40, mat: 'tole', hEtage: 10, largeurPorte: 5, hauteurPorte: 3.6, sol: 'trottoir' });
   panneau('catchEnseigne', X(30), 6.8, Z(46.07), 18, 2.6);
   const ring = b.point(0, 0, -2);
   boite('noirMeuble', ring.x, 0.25, ring.z, 10, 1, 10, true); sol('bleu', ring.x, 1.27, ring.z, 9.6, 9.6);   // le ring
@@ -11854,6 +11863,12 @@ function construireCatch(X, Z, rnd) {
     ajouterCollision(ring.x + dx - l / 2 - 0.05, ring.z + dz - p / 2 - 0.05, ring.x + dx + l / 2 + 0.05, ring.z + dz + p / 2 + 0.05, Y0 + 6.25, Y0 + 1.25);
   }
   boite('metal', ring.x, 6.25, ring.z, 9.8, 0.15, 9.8, true);                         // le toit de la cage (Spiderman, qui grimpe au grillage de dedans, s'arrête dessous)
+  // ses 4 projecteurs, sous son toit : la nuit, le ring est bien éclairé. Ce sont des lampes de la salle : elles éclairent vraiment quand
+  // Spiderman est dedans (voir choisirSources). force : plus fort (une lampe de maison : 10) ; portee : jusqu'où elles éclairent, en mètres
+  for (const [dx, dz] of COINS) {
+    boite('lampe', ring.x + dx * 2.4, 6.0, ring.z + dz * 2.4, 0.7, 0.25, 0.7, false);
+    interieurs.at(-1).lampes.push({ x: ring.x + dx * 2.4, y: Y0 + 5.9, z: ring.z + dz * 2.4, dedans: true, haut: true, force: 40, portee: 14 });
+  }
   // la porte de la cage : ouverte d'habitude (sa boîte de collision est coupée) ; la mission « Le catch » la ferme (salleCatch.cage.porte)
   const grille = ajouterCollision(ring.x - 0.85, ring.z + 4.8 - 0.08, ring.x + 0.85, ring.z + 4.8 + 0.08, Y0 + 6.25, Y0 + 1.25);
   grille.h0 = grille.h; grille.h = -Infinity;
@@ -11951,7 +11966,7 @@ function construireChantier(X, Z, rnd) {
 let repaireVautour = null;
 function construireVautour(X, Z, rnd) {
   sol('beton2', X(30), 0.21, Z(30), S - 2, S - 2);
-  const b = batiment({ x: X(32), z: Z(26), l: 40, p: 34, mat: 'brique', hEtage: 8, largeurPorte: 6, hauteurPorte: 5, sol: 'beton' });
+  const b = batiment({ x: X(32), z: Z(26), l: 40, p: 34, mat: 'brique', hEtage: 8, largeurPorte: 6, hauteurPorte: 5, sol: 'trottoir' });
   toitLong('tole', X(32), 8.25, Z(26), 34, 40, 0.3, true);
   for (let k = 0; k < 6; k++) b.meuble(hasardR(['conteneur1', 'bois', 'conteneur3'], rnd), -14 + k * 5.5, 0, -10 + (k % 2) * 3, 3, 2 + (k % 3), 3);   // des caisses
   b.meuble('noirMeuble', 10, 0, 6, 6, 1, 2); b.meuble('vert', 10, 0, 6, 1.2, 0.4, 0.8, 1);   // l'établi, et une arme extraterrestre qui luit
@@ -11966,7 +11981,7 @@ let laboOctopus = null;
 function construireOctopus(X, Z, rnd) {
   sol('beton2', X(30), 0.21, Z(30), S - 2, S - 2);
   // le grand hangar, dans le pâté (ses cuves, ses machines)
-  const h = batiment({ x: X(32), z: Z(30), l: 40, p: 30, mat: 'tole', hEtage: 9, largeurPorte: 6, hauteurPorte: 5, sol: 'beton' });
+  const h = batiment({ x: X(32), z: Z(30), l: 40, p: 30, mat: 'tole', hEtage: 9, largeurPorte: 6, hauteurPorte: 5, sol: 'trottoir' });
   for (const u of [-14, -7]) h.meuble('metal', u, 0, -8, 4, 5, 4);                     // des cuves
   h.meuble('noirMeuble', 8, 0, -6, 10, 1.1, 3); h.meuble('ecran', 8, 0, -7.4, 8, 1.2, 0.08, 1.2);
   // le ponton, sur l'eau, juste à l'ouest de la rue du quai, et ses pilotis ; dessus, le labo du réacteur (sa porte donne sur la rue)
@@ -11988,7 +12003,7 @@ function construireOctopus(X, Z, rnd) {
 let studioMysterio = null;
 function construireStudio(X, Z, rnd) {
   sol('paves', X(30), 0.215, Z(43), 50, 26);
-  const b = batiment({ x: X(30), z: Z(16), l: 46, p: 24, mat: 'beton', hEtage: 11, largeurPorte: 8, hauteurPorte: 6, sol: 'beton', mur: 'noirMeuble' });
+  const b = batiment({ x: X(30), z: Z(16), l: 46, p: 24, mat: 'beton', hEtage: 11, largeurPorte: 8, hauteurPorte: 6, sol: 'trottoir', mur: 'noirMeuble' });
   toitLong('tole', X(30), 11.25, Z(16), 24, 46, 0.3, false);
   panneau('studioEnseigne', X(30), 8.2, Z(28.07), 18, 3);
   b.meuble('chateau', -14, 0, -6, 8, 7, 0.4); b.meuble('chateau', -18, 0, -2, 0.4, 5, 8);   // des décors : un château en carton...
@@ -39238,7 +39253,7 @@ function choisirSources() {
   const dedans = interieurDe(J);
   let l = [];
   if (sousTerre()) l = [...(souterrainEn(J.x, J.z, J.y)?.zone.lampes || galerie.lampes)];
-  else if (dedans) l = dedans.lampes.filter(q => q.y > J.y && (q.y < J.y + 4.5 || q.haut));   // les lampes au plafond de son étage (haut : celles d'un plafond très haut, le hall du magasin de Lucius Fox)
+  else if (dedans) l = dedans.lampes.filter(q => q.y > J.y && (q.y < J.y + Math.max(4.5, dedans.hEtage + 0.5) || q.haut));   // les lampes au plafond de son étage, même très haut (une salle, un hangar ; haut : toutes, comme dans le hall du magasin de Lucius Fox)
   else {
     const cx = Math.floor(J.x / MORCEAU), cz = Math.floor(J.z / MORCEAU);
     for (let a = cx - 1; a <= cx + 1; a++) for (let b = cz - 1; b <= cz + 1; b++)
@@ -39536,7 +39551,7 @@ function majCiel(dt) {
   u.sunPosition.value.copy(soleilDir);
   if (h < -0.8) { const r = Math.cos(THREE.MathUtils.degToRad(0.8)) / Math.hypot(soleilDir.x, soleilDir.z); u.sunPosition.value.set(soleilDir.x * r, -Math.sin(THREE.MathUtils.degToRad(0.8)), soleilDir.z * r); }
   u.eclat.value = doux(h, -10, -0.8);
-  const lueur = Math.max(0, R_.clairDeLune || 0);   // la nuit, la lune éclaire le pays et le ciel : on y voit les formes, en bleu (0 : tout noir)
+  const lueur = Math.max(0, (CHAPITRE.clairDeLune ?? R_.clairDeLune) || 0);   // la nuit, la lune éclaire le pays et le ciel : on y voit les formes, en bleu (0 : tout noir ; un chapitre peut avoir la sienne : à New York, plus claire)
   u.fondNuit.value.copy(C.fondNuit).multiplyScalar(lumiere.nuit * lueur);
   u.cloudCoverage.value = lerp(0.4, 0.15, lumiere.nuit);   // la nuit, le ciel se dégage
   // la lumière qui fait les ombres : le soleil (orange quand il est bas), puis la lune quand il est couché
