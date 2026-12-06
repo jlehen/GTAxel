@@ -3038,6 +3038,14 @@ const TRADUCTIONS = {
     de: 'Dein Kostüm ist fertig: <b>H</b>, um es anzuziehen oder auszuziehen, überall. Der Laden im <b>Avengers Tower</b> ist offen (<b>A</b> auf der Karte)!',
     en: 'Your suit is ready: <b>H</b> to put it on or take it off, anywhere. The <b>Avengers Tower</b> shop is open (<b>A</b> on the map)!',
     gsw: 'Dis Kostüm isch fertig: <b>H</b> zum s aalegge oder abzieh, überall. De Lade im <b>Avengers Tower</b> isch offe (<b>A</b> uf de Charte)!' },
+  'Le cadeau de Tony Stark : le <b>costume classique</b> ! Il te protège mieux. <b>H</b> : le mettre ou l\'enlever ; <b>J</b> : changer de costume.': {
+    de: 'Das Geschenk von Tony Stark: das <b>klassische Kostüm</b>! Es schützt dich besser. <b>H</b>: es anziehen oder ausziehen; <b>J</b>: das Kostüm wechseln.',
+    en: 'A gift from Tony Stark: the <b>classic suit</b>! It protects you better. <b>H</b>: put it on or take it off; <b>J</b>: change suits.',
+    gsw: 'S Gschänk vom Tony Stark: s <b>klassische Kostüm</b>! Es schützt di besser. <b>H</b>: s aalegge oder abzieh; <b>J</b>: s Kostüm wächsle.' },
+  'Le cadeau de Tony Stark : le costume de <b>Spider-Gwen</b> ! Il te protège mieux. <b>H</b> : le mettre ou l\'enlever ; <b>J</b> : changer de costume.': {
+    de: 'Das Geschenk von Tony Stark: das Kostüm von <b>Spider-Gwen</b>! Es schützt dich besser. <b>H</b>: es anziehen oder ausziehen; <b>J</b>: das Kostüm wechseln.',
+    en: 'A gift from Tony Stark: the <b>Spider-Gwen</b> suit! It protects you better. <b>H</b>: put it on or take it off; <b>J</b>: change suits.',
+    gsw: 'S Gschänk vom Tony Stark: s Kostüm vo de <b>Spider-Gwen</b>! Es schützt di besser. <b>H</b>: s aalegge oder abzieh; <b>J</b>: s Kostüm wächsle.' },
   'Une araignée descend du plafond, au bout de son fil...': { de: 'Eine Spinne lässt sich an ihrem Faden von der Decke herab...', en: 'A spider comes down from the ceiling on its thread...', gsw: 'E Spinne laht sich a ihrem Fade vo de Decki abe...' },
   'Ouh là... La tête te tourne !': { de: 'Uff... Dir wird schwindlig!', en: 'Whoa... Your head is spinning!', gsw: 'Uff... Dir wirds trümmlig!' },
   'Tu couds ton costume, sur la vieille machine à coudre de tante May...': {
@@ -25216,6 +25224,9 @@ function missions(dt) {
   if (m.batmobile && chezWayne) bulles = { liste: ['Ta Batmobile est à toi : en costume, <b>B</b> la fait venir, n\'importe où. Dedans, <b>R</b> : elle vole !'], k: 0, t: 4.5, montree: false };
   if (m.donne && chezWayne) donnerVehicule(m.donne);   // (le Bat : à lui, à la fin de la mission)
   if (m.donne && chezPeter) donnerCostumeAvengers(m.donne);   // (le costume classique : Tony Stark l'offre, à la fin de la mission du ferry)
+  if (m.donne === 'Costume classique' && chezPeter) bulles = { liste: [fille() ? 'Le cadeau de Tony Stark : le costume de <b>Spider-Gwen</b> ! Il te protège mieux. <b>H</b> : le mettre ou l\'enlever ; <b>J</b> : changer de costume.'
+    : 'Le cadeau de Tony Stark : le <b>costume classique</b> ! Il te protège mieux. <b>H</b> : le mettre ou l\'enlever ; <b>J</b> : changer de costume.',
+    MISSIONS_CH[missionIndex + 1]?.etapes[0]?.bulle].filter(Boolean), k: 0, t: 4.5, montree: false };   // (après « MISSION RÉUSSIE », qui cache le « à toi ! » du costume ; puis la bulle de la mission suivante)
   if (m.donne === 'Batpod' && chezWayne) bulles = { liste: ['Le Batpod est à toi ! <b>N</b> : le choisir ; <b>B</b> : il arrive à côté de toi. Dessus, <b>R</b> : le câble, qui retourne la voiture juste devant toi.'], k: 0, t: 4.5, montree: false };
   if (m.donne === 'Bat' && chezWayne) bulles = { liste: ['Le Bat a sauté avec la bombe... mais Lucius Fox en a un autre : il est à toi ! <b>B</b> : il arrive du ciel (même si tu nages) ; <b>N</b> : reprendre une Batmobile. Dedans, <b>R</b> : décoller ou se poser.'], k: 0, t: 4.5, montree: false };
   missionIndex++; etapeIndex = 0;
@@ -32418,7 +32429,10 @@ const TYPES_FERRY = ['ferry', 'bateau', 'retenir', 'soudure'], TYPES_AVION = ['c
 // figeSpider : une scène d'une mission le tient (la morsure, la couture, Crusher Hogan qui l'a attrapé) : il ne bouge plus (voir mettreAJour)
 let figeSpider = false;
 // une bulle d'aide, tout de suite (à la place de celles qui attendaient)
-function bulleSpider(texte) { bulles = { liste: [texte], k: 0, t: 0.3, montree: false }; $('bulle').style.opacity = 0; }
+function bulleSpider(texte) {
+  if (bulles?.liste.slice(bulles.k).includes(texte)) return;   // (elle attend déjà son tour, après une autre bulle : le cadeau de la mission d'avant)
+  bulles = { liste: [texte], k: 0, t: 0.3, montree: false }; $('bulle').style.opacity = 0;
+}
 
 // --- les figurants : sa classe, le guide d'Oscorp, le passant de la ruelle, les vendeurs et les acheteurs du pont. Rien ne les blesse ; ils
 // restent là (regarde : ils le regardent, ou regardent un point ; vers : ils y vont à pied ; pose : 'peur', 'acclame'), puis, quand on
@@ -33450,7 +33464,7 @@ function majFerry(dt) {
 function commencerFerryMission(et) {
   if (et.type === 'ferry') { // (on recommence : le ferry repart du quai, sans toile ni Iron Man)
     const M = ferryMission;
-    if (M) { for (const T of M.toiles) scene.remove(T.m); if (M.ironman) { scene.remove(M.ironman.h.g); if (M.ironman.rayon) scene.remove(M.ironman.rayon); } ferryMission = null; }
+    if (M) { for (const T of M.toiles) scene.remove(T.m); jeterIronmanSoudure(M); ferryMission = null; }
     if (ferryBateau) { for (let k = aRemettre.length - 1; k >= 0; k--) if (aRemettre[k].ferry) aRemettre.splice(k, 1); remettreFerry(); }
   }
   const F = preparerFerry(), M = ferryMission ||= { phase: 'attente', t: 0, hommes: [], toiles: [], reste: R_.ferryTemps };
@@ -33563,6 +33577,7 @@ function tisserToile() {
 // --- Iron Man : l'armure rouge et or (la Mark 85 du chapitre d'Iron Man), pilotée par la mission. Il arrive du ciel, soude le ferry au laser,
 // d'un bout à l'autre, dit ce qu'il a à dire, et repart ---
 function commencerSoudure() {
+  jeterIronmanSoudure(ferryMission);   // (jamais deux Iron Man)
   const M = ferryMission, F = ferryBateau, C = F.centre || F.P, h = creerHumain(TENUE_BJ);
   habillerIronman(h, toutesLesPieces(), ARMURES_STARK[0]); scene.add(h.g);
   M.ironman = { h, x: C.x - 80, y: southFerry.depart.y + 60, z: C.z - 120, angle: 0, rayon: null };
@@ -33595,7 +33610,7 @@ function majSoudure(dt) {
   }
   if (M.phase === 'parle') { but = { x: J.x + Math.sin(J.angleCorps) * 4, y: J.y + 2.5, z: J.z + Math.cos(J.angleCorps) * 4 }; if (M.t > 6) { M.phase = 'part'; M.t = 0; } }
   if (M.phase === 'part') { but = { x: I.x - 60, y: I.y + 40, z: I.z - 80 }; if (M.t > 3) { M.phase = 'fini'; } }
-  if (M.phase === 'fini') { if (I.h.g.parent) scene.remove(I.h.g); return; }
+  if (M.phase === 'fini') { jeterIronmanSoudure(M); return; }
   if (F.moities) majToiles();
   // il vole vers « but » (vite de loin, doucement de près), et regarde ce qu'il soude, ou Spiderman
   const dx = but.x - I.x, dy = but.y - I.y, dz = but.z - I.z, l = Math.hypot(dx, dy, dz), v = Math.min(l * 2, M.phase === 'part' ? 30 : 22);
@@ -33606,10 +33621,17 @@ function majSoudure(dt) {
   poseEnVol(I.h, dt, v, !!vise, vise || { x: J.x, y: J.y, z: J.z });
   if ((I.tJet = (I.tJet || 0) - dt) <= 0) { I.tJet = 0.5; bruit(0.12 * clamp(1 - dist(I, J) / 120, 0, 1), 400, 0.5); }
 }
+// Iron Man s'en va : son corps et son armure (les formes faites pour elle, aJeter), et son laser
+function jeterIronmanSoudure(M) {
+  const I = M?.ironman;
+  if (!I) return;
+  scene.remove(I.h.g); jeterArme(I.h.g); if (I.rayon) scene.remove(I.rayon);
+  M.ironman = null;
+}
 function finirFerryMission(suite) {
   const M = ferryMission;
   if (!M) return;
-  if (M.ironman) { scene.remove(M.ironman.h.g); if (M.ironman.rayon) scene.remove(M.ironman.rayon); }
+  jeterIronmanSoudure(M);
   for (const T of M.toiles) scene.remove(T.m);
   for (const p of M.hommes) if (p.vie > 0 && !p.supprimer) p.supprimer = true;   // (les emballés restent : la police, ou plus tard)
   ferryMission = null;
@@ -33636,14 +33658,7 @@ function creerAvionCargo() {
 function commencerAvion(et) {
   const A = avionAvengers ||= { phase: 'attente', t: 0 };
   A.et = et;
-  if (!A.P) { // le grand tour : passe à 20 m de la piste et du toit de la tour, au-dessus des toits (et de la couronne de la tour)
-    const Q = tourAvengers.piste, C = { x: Q.x + 160, z: Q.z + 40 }, R = 150;
-    let alt = tourAvengers.toit.y + 12;
-    for (let k = 0; k < 72; k++) { const th = k * Math.PI / 36; alt = Math.max(alt, hauteurSol(C.x + Math.sin(th) * R, C.z + Math.cos(th) * R, 1e4) + 18); }
-    const th = Math.atan2(Q.x - C.x, Q.z - C.z);
-    Object.assign(A, { C, R, alt, th, v: 0 });
-    A.P = ajouterPlateforme({ g: creerAvionCargo(), x: C.x + Math.sin(th) * R, y: alt, z: C.z + Math.cos(th) * R, a: capAvion(th) + Math.PI, r: 0, blocs: BLOCS_AVION, vx: 0, vy: 0, vz: 0, pose: [-2.5, -6, 2.5, 10] });
-  }
+  if (!A.P && !A.epave) placerAvion(A);   // (l'épave sur la plage : plus d'avion à faire voler)
   if (et.type === 'cargo') { A.phase = A.phase === 'attente' ? 'attente' : 'vol'; }
   if (et.type === 'vautourAvion') { // le Vautour arrive, de derrière l'avion
     A.phase = 'combat'; A.t = 0;
@@ -33652,6 +33667,15 @@ function commencerAvion(et) {
     annonce(tr('LE VAUTOUR !'), tr('« Ces armes sont à moi ! Tu aurais dû rester en dehors de ça, petit ! »'), 4); bruit(0.7, 240, 1.2);
   }
   if (et.type === 'plage') commencerPlage();
+}
+// l'avion, au début de son grand tour : il passe à 20 m de la piste et du toit de la tour, au-dessus des toits (et de la couronne de la tour)
+function placerAvion(A) {
+  const Q = tourAvengers.piste, C = { x: Q.x + 160, z: Q.z + 40 }, R = 150;
+  let alt = tourAvengers.toit.y + 12;
+  for (let k = 0; k < 72; k++) { const th = k * Math.PI / 36; alt = Math.max(alt, hauteurSol(C.x + Math.sin(th) * R, C.z + Math.cos(th) * R, 1e4) + 18); }
+  const th = Math.atan2(Q.x - C.x, Q.z - C.z);
+  Object.assign(A, { C, R, alt, th, v: 0 });
+  A.P = ajouterPlateforme({ g: creerAvionCargo(), x: C.x + Math.sin(th) * R, y: alt, z: C.z + Math.cos(th) * R, a: capAvion(th) + Math.PI, r: 0, blocs: BLOCS_AVION, vx: 0, vy: 0, vz: 0, pose: [-2.5, -6, 2.5, 10] });
 }
 const capAvion = th => Math.atan2(Math.cos(th), -Math.sin(th));   // (sa direction, sur le cercle, à l'angle th)
 const surAvion = () => !!avionAvengers?.P && plateformes.includes(avionAvengers.P) && surPlateforme(avionAvengers.P, J, 4);
@@ -33716,6 +33740,7 @@ function majNoirAvion(dt) {
 // l'épave, sur la plage de Coney Island : à moitié dans le sable, en feu, des morceaux autour. Spiderman et le Vautour, sur le sable
 function ecraserAvion() {
   const A = avionAvengers, P = A.P, c = coneyIsland.plage, x = c.x + 22, z = c.z + 4, y = hauteurSol(x, z);
+  for (let k = aRemettre.length - 1; k >= 0; k--) if (aRemettre[k].epave) aRemettre.splice(k, 1)[0].faire();   // (l'épave d'avant, qui attendait qu'on s'en aille : jamais deux épaves)
   retirerPlateforme(P);
   P.g.position.set(x, y - 1.6, z); P.g.rotation.set(0.12, -2.3, 0.22);
   for (const f of P.g.jets) f.visible = false;
@@ -33738,8 +33763,7 @@ function majEpave(dt) {
 function commencerPlage() {
   const A = avionAvengers;
   if (!A?.epave) { // (le code MISSION, ou la page rechargée : l'avion n'est jamais tombé. Il s'est écrasé, et le Vautour attend sur la plage)
-    if (!A?.P) commencerAvion({ type: 'cargo' });
-    const B = avionAvengers;
+    const B = A;   // (son avion : commencerAvion vient de le poser au-dessus de la tour)
     if (!B.p || B.p.supprimer) { B.p = creerPersonne('vautour', coneyIsland.plage.x, coneyIsland.plage.z, undefined, coneyIsland.plage.y + 1); B.p.alerte = true; }
     B.p.vie = Math.min(B.p.vie, ENNEMIS.vautour.vie * 0.5);
     ecraserAvion();
@@ -33754,12 +33778,12 @@ function finirAvion(suite) {
   if (A.noir) { figeSpider = false; $('sommeil').style.opacity = 0; $('sommeil').textContent = 'Zzz…'; $('sommeil').style.fontSize = ''; }
   if (A.p && !A.p.supprimer && A.p.vie > 0) A.p.supprimer = true;
   if (J.serre) J.serre = null;
-  if (A.P) { retirerPlateforme(A.P); jeterGroupe(A.P.g); }
+  if (A.P) { if (J.surBase === A.P) J.surBase = null; retirerPlateforme(A.P); jeterGroupe(A.P.g); }
   avionAvengers = null;
   const W = A.epave;
   if (!W) return;
   const enlever = () => { jeterGroupe(W.g); for (const m of W.debris) scene.remove(m); for (const s of W.feux) { scene.remove(s); s.material.dispose(); } W.boite.h = -Infinity; };
-  if (loinDe(W, 150)) enlever(); else remettrePlusTard(() => loinDe(W, 250), enlever);
+  if (loinDe(W, 150)) enlever(); else { remettrePlusTard(() => loinDe(W, 250), enlever); aRemettre.at(-1).epave = true; }   // (epave : voir ecraserAvion)
 }
 // un groupe qu'on enlève : les formes faites pour lui (userData.jeter) sont jetées ; les formes partagées restent
 function jeterGroupe(g) { scene.remove(g); g.traverse(o => { if (o.isMesh && o.userData.jeter) o.geometry.dispose(); }); }
@@ -33891,8 +33915,8 @@ function majCitrouilles(dt) {
     if (reste <= 0 || c.pos.y < hauteurSol(c.pos.x, c.pos.z, c.pos.y + 1) + 0.2 || Math.hypot(J.x - c.pos.x, J.y + 1 - c.pos.y, J.z - c.pos.z) < 1) exploserCitrouille(c);
   }
 }
-// sa toile : elle attrape une citrouille en vol (vue, ou à 8 m de lui), ou relance celle qu'il tient
-function toileCitrouille() {
+// sa toile : elle attrape une citrouille en vol (vue, ou à 8 m de lui ; seulementVisee : vue seulement), ou relance celle qu'il tient
+function toileCitrouille(seulementVisee = false) {
   const tenue = citrouilles.find(c => c.tenue);
   if (tenue) { // relancée, sur le Bouffon le plus proche (à 60 m au plus) ; sinon, là où il regarde
     const p = personnes.filter(q => q.type === 'bouffon' && q.vie > 0 && !q.supprimer && dist(q, J) < 60).sort((a, b) => dist(a, J) - dist(b, J))[0];
@@ -33906,7 +33930,7 @@ function toileCitrouille() {
   for (const q of citrouilles) {
     if (q.tenue || q.renvoyee) continue;
     const d = Math.hypot(q.pos.x - J.x, q.pos.y - J.y - 1, q.pos.z - J.z), v = viseVers(q.pos, 4, 40);
-    if ((v < Infinity || d < 8) && d < mieux && d < 40) { mieux = d; c = q; }
+    if ((v < Infinity || (d < 8 && !seulementVisee)) && d < mieux && d < 40) { mieux = d; c = q; }
   }
   if (!c) return false;
   c.tenue = true; c.t = 0;
@@ -33929,7 +33953,9 @@ const TENUE_INVITE = (k, fille) => ({ ...TENUES.camarade(fille), haut: ['#24262e
 function commencerFestival(et) {
   const F = festivalOscorp ||= { phase: 'fete', t: 0, foule: [], gens: [], debris: [] }, T = timesSquare, B = T.balcon;
   F.et = et;
-  if (et.type === 'festival') {
+  if (et.type === 'festival') { // (on recommence, le code MISSION7 : l'ancienne fête, qui attendait qu'on s'en aille, s'en va tout de suite, et le balcon est réparé)
+    for (let k = aRemettre.length - 1; k >= 0; k--) if (aRemettre[k].festival) aRemettre.splice(k, 1)[0].faire();
+    balconCasse(false);
     F.phase = 'fete'; F.t = 0;
     if (!F.ballons) { // les ballons : autour de l'estrade et du balcon (un groupe par couleur), qui dansent au bout de leur fil
       F.ballons = new THREE.Group(); F.ballons.position.set(T.estrade.x, T.y, T.estrade.z); scene.add(F.ballons);
@@ -34083,7 +34109,8 @@ function majBalcon(dt) {
 function toileInvite() {
   const F = festivalOscorp;
   if (F?.phase !== 'balcon') return false;
-  const p = F.gens.filter(q => (q.balcon.etat === 'pend' || q.balcon.etat === 'tombe') && Math.hypot(q.x - J.x, q.y - J.y, q.z - J.z) < 35).sort((a, b) => dist(a, J) - dist(b, J))[0];
+  const p = F.gens.filter(q => (q.balcon.etat === 'pend' || q.balcon.etat === 'tombe') && Math.hypot(q.x - J.x, q.y - J.y, q.z - J.z) < 35)
+    .sort((a, b) => (a.balcon.etat === 'tombe' ? -1 : 1) - (b.balcon.etat === 'tombe' ? -1 : 1) || dist(a, J) - dist(b, J))[0];   // (celui qui tombe d'abord)
   if (!p) return false;
   J.recul = 1; bruit(0.3, 5000, 0.12); bip(1800, 600, 0.08, 'triangle', 0.06);
   rattraperInvite(p);
@@ -34100,7 +34127,7 @@ function finirFestival(suite) {
   festivalOscorp = null;
   const enlever = () => { if (ballons) jeterGroupe(ballons); for (const D of debris) scene.remove(D.m); balconCasse(false); };
   const T = timesSquare;
-  if (loinDe(T, 200) || horsDeVue({ x: T.balcon.x, z: T.balcon.z })) enlever(); else remettrePlusTard(() => loinDe(T, 250) || (loinDe(T, 120) && horsDeVue({ x: T.balcon.x, z: T.balcon.z })), enlever);
+  if (loinDe(T, 200) || horsDeVue({ x: T.balcon.x, z: T.balcon.z })) enlever(); else { remettrePlusTard(() => loinDe(T, 250) || (loinDe(T, 120) && horsDeVue({ x: T.balcon.x, z: T.balcon.z })), enlever); aRemettre.at(-1).festival = true; }
 }
 
 // --- 8. La poursuite du planeur : le Bouffon vert vole entre les gratte-ciel de Midtown, sur un chemin (les carrefours [colonne, ligne] de
@@ -34373,10 +34400,14 @@ function clicSpiderman() {
 // près du ferry ou de l'avion des Avengers (60 m, 90 en tombant), elle le tire dessus
 function accrocherSpiderman(souris) {
   const et = MISSIONS_CH[missionIndex]?.etapes[etapeIndex], E = empireMission;
-  if (citrouilles.length && toileCitrouille()) return true;
+  // (au balcon, un invité qui tombe passe avant tout ; puis la citrouille qu'il tient, qu'il relance ; pendant la poursuite, le Bouffon. Une
+  // citrouille en vol, là, seulement si on la vise : pas celle qui passe tout près)
+  if (et?.type === 'balcon' && festivalOscorp?.gens.some(p => p.balcon.etat === 'tombe') && toileInvite()) return true;
+  if (citrouilles.some(c => c.tenue) && toileCitrouille()) return true;
+  if (et?.type === 'planeur' && toilePlaneur()) return true;
+  if (citrouilles.length && toileCitrouille(et?.type === 'balcon' || et?.type === 'planeur')) return true;
   if (et?.type === 'retenir' && tisserToile()) return true;
   if (et?.type === 'balcon' && toileInvite()) return true;
-  if (et?.type === 'planeur' && toilePlaneur()) return true;
   if (!plateformeSous()) {
     const F = ferryBateau, A = avionAvengers, liste = TYPES_FERRY.includes(et?.type) && F ? F.moities || [F.P] : TYPES_AVION.includes(et?.type) && A?.P && plateformes.includes(A.P) && A.phase !== 'chute' ? [A.P] : [];
     const P = liste.filter(Q => distPlateforme(Q) < (J.sol || J.nage ? 60 : 90)).sort((a, b) => distPlateforme(a) - distPlateforme(b))[0];
@@ -34389,7 +34420,7 @@ function accrocherSpiderman(souris) {
 // il est mort (mourir) : battu par Crusher Hogan ? Pas « WASTED » : il se réveillera devant la salle
 function mourirSpiderman() {
   const K = combatCatch;
-  figeSpider = false;
+  figeSpider = false; J.serre = null; J.surBase = null;   // (le Vautour ne le tient plus ; l'avion ne l'emporte plus)
   if (K?.phase === 'combat' && K.p?.vie > 0) { K.phase = 'battu'; if (K.p.attrape) K.p.attrape = null; $('wasted').textContent = fille() ? tr("CRUSHER HOGAN T'A BATTUE...") : tr("CRUSHER HOGAN T'A BATTU..."); }
 }
 // où il se réveille (reapparaitre) : devant la salle de catch (et Crusher l'attend de nouveau dans la cage, sans rien payer) ; au pied de
