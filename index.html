@@ -16964,7 +16964,7 @@ function majAccident(v, dt) {
   }
   // les piétons (et les autres personnages) sont renversés si le bout de la voiture qui les touche va à plus de 4 m/s
   for (const p of personnes) {
-    if (p.vie <= 0 || p.vol || Math.abs(p.y - v.y) > 2) continue;
+    if (p.vie <= 0 || p.vol || Math.abs(p.y - v.y) > 2 || passantDuPont(p)) continue;   // (passantDuPont : les passants du pont de Brooklyn, à la mission « L'autoroute aux tentacules »)
     for (const lz of v.cercles) {
       const c = cercle(lz), P = V3(p.x, a.c.y, p.z), u = vitesseEn(v, P).setY(0), vit = u.length();
       if (dist(p, c) < v.rayon + 0.4 && vit > 4) { blesser(p, 200, !!v.faute); projeter(p, u.x * 1.1, 2 + vit * 0.25, u.z * 1.1, 3 + vit * 0.5); break; }   // il vole, comme sous une voiture qui roule (un crime si c'est la faute de B.J.)
@@ -22977,7 +22977,8 @@ function blesser(p, degats, parJoueur = true) {
   if (p.type === 'coeurMonde' && !machineMonde?.dedans) { if (parJoueur && temps - (p.tProtege ?? -9) > 2.5) { p.tProtege = temps; annonce('', tr('Le rayon de la machine-monde arrête tes coups : entre dedans pour frapper son cœur !'), 2.5); } return; }
   if (p.type === 'mxyzptlk') { if (parJoueur) chatouilleMxy(); return; }   // (Mister Mxyzptlk : rien ne lui fait de mal)
   if (p.type === 'doomsday') degats = degatsDoomsday(p, degats, parJoueur);   // (sans la lance de kryptonite, presque rien)
-  if (p.type === 'octopus' && octopusProtege(p, parJoueur)) return;   // (Docteur Octopus : seul Spiderman lui fait mal ; à la mission 11, seulement ses voitures renvoyées)
+  if (p.type === 'octopus' && octopusProtege(p, parJoueur)) return;
+  if (!parJoueur && passantDuPont(p)) return;   // (les passants du pont de Brooklyn, à la mission « L'autoroute aux tentacules » : ce que Docteur Octopus jette ne les blesse pas)   // (Docteur Octopus : seul Spiderman lui fait mal ; à la mission 11, seulement ses voitures renvoyées)
   if (p.plancher !== undefined) degats = Math.min(degats, Math.max(0, p.vie - p.plancher));   // (une mission où il s'enfuit à la moitié de sa vie : il ne tombe jamais plus bas)
   if (p.affaibli && !parJoueur) degats = Math.min(degats, Math.max(0, p.vie - fiche(p).vie * 0.25));   // (à la revanche, ni la police ni une voiture qui explose ne l'achèvent : c'est Batman qui finit le travail)
   p.vie -= degats; alerter(p);   // un vigile ou un chien touché : l'alarme sonne ; un membre de gang : tout le gang attaque
@@ -35300,6 +35301,12 @@ function voitureBouchon(M, x, file) {
   return v;
 }
 // les voitures de l'embouteillage dont il peut se servir (ou toi) : sur le pont, pas en l'air, pas cassées
+// les passants du pont de Brooklyn, pendant la mission : les voitures qu'il jette, celles qu'on lui renvoie (et ce qu'elles cognent) ne les
+// renversent pas, et rien de ce qui n'est pas la faute de Spiderman ne les blesse (voir blesser et majAccident)
+function passantDuPont(p) {
+  const C = autorouteMission?.C;
+  return !!C && innocent(p) && !p.spider && Math.abs(p.x - C.x) < 140 && Math.abs(p.z - C.z) < 14 && Math.abs(p.y - C.y) < 6;
+}
 const voituresDuPont = M => M.bouchon.filter(v => !v.supprimer && !v.detruite && !v.coule && !v.accident?.mission && !v.fleuve && !v.versOcto && Math.abs(v.y - M.C.y) < 1.5 && Math.abs(v.z - M.C.z) < 4.5);
 function commencerAutoroute(et) {
   const M = autorouteMission ||= { phase: 'attente', t: 0, bouchon: [], sauvees: 0, coups: 0, cd: 0 };
