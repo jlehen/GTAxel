@@ -546,6 +546,7 @@ Quelques signes de la mini-carte :
 
 ### Sauts et chutes
 
+- **Saute sur les voitures** (Espace) : sur leur capot, leur toit, et par-dessus ! Les plus hautes (4x4, minibus...) demandent deux sauts : le capot, puis le toit. Debout sur une voiture qui roule, tu pars avec elle.
 - Tomber de plus de 4 m fait mal (de 14 m, on meurt ; dans l'eau, rien), et le gilet ne protège pas.
 - La **neige** amortit très fort : dessus, tu peux tomber de 20 m sans rien sentir, et sauter du télésiège.
 - Après une grosse chute, B.J. se reçoit sur un genou, ou fait une roulade s'il courait.
