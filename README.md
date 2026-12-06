@@ -25,7 +25,7 @@ Dans GTAxel, tu peux :
 - [Vie, armes et police](#vie-armes-et-police)
 - [Voitures](#voitures) : dégâts, accidents, cascades
 - [Les missions du chapitre 1](#les-missions-du-chapitre-1) : braquages, camp militaire
-- [Les chapitres de super-héros](#les-chapitres-de-super-héros) : la DeLorean, Malibu, Gotham, Metropolis
+- [Les chapitres de super-héros](#les-chapitres-de-super-héros) : la DeLorean, Malibu, Gotham, Metropolis, New York
 - [Les codes de triche](#les-codes-de-triche)
 - [Modifier le jeu](#modifier-le-jeu)
 
@@ -68,7 +68,7 @@ Ouvre la même adresse dans le navigateur du téléphone. Le jeu se met tout seu
 | | **Espace**, **Maj**, **C**, **E** | Les mêmes touches |
 | En haut à gauche | **Pause** ; **M**, la carte (un doigt la déplace, deux doigts zooment, touche « Légende + » pour la légende, **M** la ferme) ; **Tab**, le petit menu (touche une ligne) | Échap, M, Tab |
 | En haut à droite | Le nom de ton arme : l'arme suivante | La molette |
-| En bas au milieu | Les **boutons des héros**, seulement quand ils servent : la lettre de la touche, et dessous ce qu'elle fait (**G** Grappin, **F** Voler, **H** Costume…) | H, F, A, G, X, R, B, K, O, L, 9 |
+| En bas au milieu | Les **boutons des héros**, seulement quand ils servent : la lettre de la touche, et dessous ce qu'elle fait (**G** Grappin, **F** Voler, **H** Costume…) | Ctrl, H, F, A, G, X, R, B, K, O, I, L, 9 |
 
 - Chaque bouton porte le nom de la touche qu'il remplace : quand le jeu dit « Appuie sur **E** », touche le bouton **E**. Le joystick, le regard et un bouton marchent en même temps (deux pouces, et un doigt de plus).
 - Les codes de triche : dans le petit menu (**Tab**), « Codes de triche » ouvre la liste des codes. Touche un code pour l'allumer (il devient jaune), retouche-le pour l'éteindre ; ce qu'il fait s'écrit juste en dessous. **MISSION** et **CHAPITRE** te demandent leur numéro.
@@ -107,8 +107,9 @@ Ouvre la même adresse dans le navigateur du téléphone. Le jeu se met tout seu
 
 - **monter** dans une voiture, un bateau, un avion, un hélicoptère, le heavy robot, une armure, des skis, un snowboard, une luge ou des skis de rando, et **en descendre** (en marche, ou en plein accident, tu sautes et tu tombes par terre) ;
 - prendre l'**ascenseur**, le bus « SKI SHUTTLE », un **télésiège** ou la **télécabine** (et en sauter en route !) ;
-- à Gotham, monter dans le **monorail**, dans une gare, quand il attend (et en descendre à une autre gare) ; dans les missions de Batman, prendre ton **premier costume** (dans la Batcave), **brouiller les antennes** du Pingouin, **désamorcer les bombes** de Double-Face, **sauter du Bat** et **monter sur le Batpod** ;
-- **acheter** à l'armurerie (et dans les magasins des super-héros : Stark Industries à Malibu, Lucius Fox à Gotham, S.T.A.R. Labs à Metropolis), parler au **garagiste** ;
+- à Gotham, monter dans le **monorail**, dans une gare, quand il attend (et en descendre à une autre gare) ; à New York, dans le **métro** (sur le quai, en bas de l'escalier d'une gare, ou en haut de l'ascenseur du métro aérien) et dans le **téléphérique** ; dans les missions de Batman, prendre ton **premier costume** (dans la Batcave), **brouiller les antennes** du Pingouin, **désamorcer les bombes** de Double-Face, **sauter du Bat** et **monter sur le Batpod** ;
+- **acheter** à l'armurerie (et dans les magasins des super-héros : Stark Industries à Malibu, Lucius Fox à Gotham, S.T.A.R. Labs à Metropolis, la tour des Avengers à New York), parler au **garagiste** ;
+- à New York, **vendre tes photos** à J. Jonah Jameson, au Daily Bugle ;
 - **voler le butin**, poser la **perceuse** ou l'**explosif** ;
 - **éjecter le pilote** du heavy robot ;
 - appuyer sur le **bouton rouge** du camp militaire ;
@@ -121,7 +122,7 @@ En [Superman](#superman) (avec le code `SUPERMAN`, ou à Metropolis en costume) 
 
 ### La barre des pouvoirs
 
-Sur un ordinateur, en bas de l'écran, sous l'objectif : les pouvoirs de ton héros qui servent **à ce moment**, chacun avec sa touche. Batman en costume, par exemple : « **H** Costume · **G** Grappin · **X** Gel · **B** Batmobile · **K** Fumigène · **O** Détective ». Elle change toute seule : en civil, en voiture, dans l'armure d'Iron Man, quand tu achètes un gadget au magasin… Un pouvoir allumé (la vision de détective, la super-vitesse, Krypto, les ailes de la Batmobile) est en jaune. Pour la cacher : **Pouvoirs : Cacher**, dans le [menu](#le-menu). Sur un téléphone ou une tablette, il n'y a pas de barre : les boutons des héros la remplacent.
+Sur un ordinateur, en bas de l'écran, sous l'objectif : les pouvoirs de ton héros qui servent **à ce moment**, chacun avec sa touche. Batman en costume, par exemple : « **H** Costume · **G** Grappin · **X** Gel · **B** Batmobile · **K** Fumigène · **O** Détective ». Elle change toute seule : en civil, en voiture, dans l'armure d'Iron Man, quand tu achètes un gadget au magasin… Un pouvoir allumé (la vision de détective, la super-vitesse, Krypto, les ailes de la Batmobile, le drone de Spiderman) est en jaune. À New York, quand ton sens d'araignée picote, **Ctrl** Esquive apparaît, en jaune : vite ! Pour la cacher : **Pouvoirs : Cacher**, dans le [menu](#le-menu). Sur un téléphone ou une tablette, il n'y a pas de barre : les boutons des héros la remplacent.
 
 ### Le petit menu
 
@@ -134,9 +135,10 @@ Ce qu'on fait rarement est rangé dans un petit menu, au milieu de l'écran : ap
 | **3** | Partout | Taper un [code de triche](#les-codes-de-triche) (**Entrée** pour valider) | **Entrée** |
 | **4** | Partout | Le compteur de performances, en bas à droite de la mini-carte (encore : il s'éteint) : les images par seconde, le temps de calcul et de dessin de chaque image, les appels de dessin et les triangles, et la finesse de l'image. Pratique pour voir ce qui fait ramer le jeu | **P** |
 | **5** | [Malibu](#le-magasin-de-stark-industries) | Choisir une autre de tes armures (**H** la fait venir) | **J** |
-| **5** | [Gotham](#le-magasin-de-lucius-fox), [Metropolis](#le-magasin-de-star-labs) | Changer de costume (en costume, tout de suite ; en civil, **H** le met) | **J** |
+| **5** | [Gotham](#le-magasin-de-lucius-fox), [Metropolis](#le-magasin-de-star-labs), [New York](#le-magasin-de-la-tour-des-avengers) | Changer de costume (en costume, tout de suite ; en civil, **H** le met) | **J** |
 | **6** | [Malibu](#iron-man) | Lever ou baisser ton masque | **L** |
 | **6** | [Gotham](#le-magasin-de-lucius-fox) | Choisir une autre de tes Batmobiles, le Bat ou le Batpod (**B** le fait venir) | **N** |
+| **6** | [New York](#les-photos-du-daily-bugle) | Ton appareil photo : le poser, ou le reprendre | **I** |
 
 Après « changer d'armure », « de costume » ou « de Batmobile », le menu reste ouvert : tape encore le chiffre pour passer au suivant. Chaque ligne a sa touche, qui marche toujours sans ouvrir le menu : c'est un raccourci.
 
@@ -156,6 +158,7 @@ Elles changent selon ce que tu pilotes et le héros que tu es (**J**, **N**, **L
 | **R** | [Les autres Batmobiles](#le-magasin-de-lucius-fox) | Leur pouvoir : le turbo (celle de *The Batman*), le saut (le Tumbler), et avec Q ou D, le virage au grappin (celle de 1989) |
 | **R** | [Iron Man](#iron-man) | Le rayon du plastron (dans **War Machine** : la mitrailleuse d'épaule, tant que tu gardes R enfoncé) |
 | **R** | [Metropolis](#le-magasin-de-star-labs), en costume, à pied | La super-vitesse (si tu l'as achetée) : avec **Maj**, tu cours à 108 km/h ; R encore : tu l'arrêtes |
+| **R** | [La Spider-Mobile](#le-magasin-de-la-tour-des-avengers) | La toile du capot : elle s'accroche à un immeuble devant toi, et la Spider-Mobile bondit en avant ! |
 | **G** | [Batman](#batman) | Lancer le grappin sur le bâtiment que tu vises, même avec une autre arme en main |
 | **G** | [Spiderman](#spiderman) | Y lancer une toile (garde G enfoncé pour te balancer) |
 | **G** | [Iron Man](#iron-man) | Les mini-missiles (si tu les as achetés) |
@@ -163,19 +166,26 @@ Elles changent selon ce que tu pilotes et le héros que tu es (**J**, **N**, **L
 | **Clic gauche** | [Metropolis](#metropolis-chapitre-4), en costume | Un missile de Lex Luthor dans les mains (4e mission) : tu le lances vers le ciel. La [kryptonite](#la-kryptonite) dans ta main : tu la lances au loin. La lance de kryptonite à la main (11e mission) : tu la plantes dans Doomsday, de tout près |
 | **B** | [Batman](#batman), à pied | Rappeler la Batmobile (à Gotham : celle que tu as choisie, dès la 2e mission, ou le [Bat](#le-bat), dès la 8e, même quand tu nages, ou le [Batpod](#le-batpod), dès la 10e) |
 | **B** | [Metropolis](#le-magasin-de-star-labs), en costume | Le super-cri (si tu l'as acheté) : tout ce qui est devant toi vole |
+| **B** | [New York](#le-magasin-de-la-tour-des-avengers), en costume, à pied | La Spider-Mobile arrive à côté de toi (si tu l'as achetée) |
 | **1**, **2**, **3** | [Gotham](#gotham-chapitre-3) | Devant une devinette du Sphinx : ta réponse (ça ne change pas ton arme) |
 | **O** | [Gotham](#le-magasin-de-lucius-fox), en costume | La vision de détective : tu vois les ennemis à travers les murs (si tu l'as achetée) |
 | **O** | [Metropolis](#le-magasin-de-star-labs), en costume | La vision à rayons X : tu vois les méchants à travers les murs (si tu l'as achetée) |
+| **O** | [New York](#le-magasin-de-la-tour-des-avengers), dans le costume de Miles Morales | Le camouflage : 6 secondes, les méchants ne te voient plus |
 | **K** | [Gotham](#le-magasin-de-lucius-fox), en costume | Un fumigène à tes pieds (si tu en as acheté) |
 | **K** | [Metropolis](#le-magasin-de-star-labs) | Krypto, le super-chien (si tu l'as acheté) : il vient, ou il rentre à la maison |
+| **K** | [New York](#le-magasin-de-la-tour-des-avengers) | Le drone araignée (si tu l'as acheté) : il vient, ou il rentre à la tour des Avengers |
 | **A** et **E** | [Iron Man](#iron-man) | Tirer de la main gauche (A) ou de la main droite (E) ; dans la **Mark 50** : A, le bouclier ; E, le canon |
 | **A**, **Z**, **E** (vite) | [Iron Man](#iron-man), avec le code `IRONMAN` | L'armure arrive en volant, pièce par pièce, ou tu en sors |
 | **H** | [Iron Man](#iron-man) | Appeler ton armure, ou en sortir |
 | **H** | [Gotham](#gotham-chapitre-3) | Mettre ton costume (tu deviens Batman, ou Batgirl), même en l'air, ou repasser en civil (les pieds par terre). Ton premier costume, tu le trouves à la 1re mission |
 | **H** | [Metropolis](#metropolis-chapitre-4) | Mettre ton costume (tu deviens Superman, ou Supergirl), même en l'air, ou repasser en civil (les pieds par terre). Ton premier costume, tu le trouves à la 1re mission, dans la Forteresse de Solitude. En civil, tu ne voles pas et tu n'as pas tes yeux laser |
+| **H** | [New York](#new-york-chapitre-5) | Mettre ton costume (tu deviens Spiderman, ou Spider-Gwen ; tu le couds à ta 1re mission), à pied (pas en voiture, ni dans le métro ou le téléphérique), ou repasser en civil (les pieds par terre). En civil, ni toile, ni murs |
 | **X** | [Iron Man](#iron-man) | Le laser des bras (si tu l'as acheté) |
 | **X** | [Gotham](#le-magasin-de-lucius-fox), en costume | Le gel explosif (si tu l'as acheté) : X, tu en projettes là où tu vises ; X encore, boum ! (ça, même en civil ou en voiture) |
 | **X** | [Metropolis](#le-magasin-de-star-labs), en costume | Le souffle glacé (si tu l'as acheté) : tout ce qui est devant toi gèle |
+| **X** | [New York](#le-magasin-de-la-tour-des-avengers), dans le costume de Miles Morales | La décharge de venin : les méchants tout autour de toi sont paralysés |
+| **Ctrl** | [New York](#le-sens-daraignée), en costume | Quand ton sens d'araignée picote (ou quand Venom ou Carnage se dresse pour frapper) : tu esquives d'un bond, et ça te rate ! (le reste du temps, **Ctrl** ou **C** : t'accroupir) |
+| **I** | [New York](#les-photos-du-daily-bugle) | Poser ton appareil photo (I encore, tout près : le reprendre) |
 
 ### La danse
 
@@ -366,12 +376,13 @@ Avec **Batgirl**, les costumes gardent tes cheveux roux. Le jeu se souvient de t
 
 ### Spiderman
 
-Le code `SPIDERMAN` t'habille en Spiderman.
+Le code `SPIDERMAN` t'habille en Spiderman. À [New York](#new-york-chapitre-5), tu es Peter Parker (ou Gwen Stacy), et c'est **H** qui te met ton costume.
 
 - **Grimper aux murs** : avance contre un mur, et tu grimpes. **Z** pour monter, **S** pour descendre, **Q D** pour aller de côté, **Espace** pour sauter du mur. Dans un bâtiment, le plafond t'arrête : pour changer d'étage, prends l'escalier.
 - **La toile** : tu l'as en main. Vise un bâtiment, même très loin (jusqu'à 300 m), et garde le **clic gauche** (ou **G**) enfoncé : ta toile s'y colle, elle te tire vers lui sans te laisser tomber, et tu te balances au bout (**Z Q S D** pour prendre de l'élan). Lâche le bouton pour t'envoler, et relance une toile en l'air sur l'immeuble suivant : d'immeuble en immeuble !
 - **Lancer une voiture** : lancée sur une voiture, ta toile l'attrape. Garde le clic gauche enfoncé pour la faire tourner autour de toi, et lâche-le pour la lancer là où tu regardes !
-- **Touche 9** : tes filets (les mêmes que Batman).
+- **Touche 9** : tes filets (les mêmes que Batman). À New York, une fois achetées à la tour des Avengers : les **toiles d'impact** et la **toile-bombe**.
+- À New York, en costume : ton [sens d'araignée](#le-sens-daraignée) (**Ctrl** pour esquiver), et tu ne tues jamais (voir [Spiderman ne tue jamais](#spiderman-ne-tue-jamais)).
 - Tu retombes sans te faire mal. Mais Spiderman n'est pas invincible.
 
 ### Iron Man
@@ -483,6 +494,7 @@ Les touches sont dans [Ski, snowboard et luge](#ski-snowboard-et-luge).
 - La nuit, il y a moins de passants et de voitures, mais les gangs sont deux fois plus nombreux, et certains de leurs membres se promènent par deux dans les rues : ne t'approche pas d'eux une arme à la main !
 - À [Gotham](#gotham-chapitre-3), il fait toujours nuit, il pleut et il y a du brouillard. Mais la ville ne dort jamais : ses rues restent pleines de monde.
 - À [Metropolis](#metropolis-chapitre-4), il fait toujours jour : il est toujours midi.
+- À [New York](#new-york-chapitre-5), le jour et la nuit tournent, comme à Los Santos : la nuit, les écrans de Times Square et la flamme de la statue de la Liberté s'allument.
 
 ### Tes villas
 
@@ -684,12 +696,12 @@ Le jeu se joue en chapitres, un par héros :
 | 2 | Malibu | **Tony Stark**, alias **Iron Man** | Pepper Potts |
 | 3 | Gotham, où il fait toujours nuit, sous la pluie | **Bruce Wayne**, alias **Batman** | **Barbara Gordon**, alias **Batgirl** |
 | 4 | Metropolis, en plein jour | **Clark Kent**, alias **Superman** | **Kara Danvers**, alias **Supergirl** |
-| 5 | New York | **Peter Parker**, alias **Spiderman** | Gwen Stacy |
+| 5 | New York, où le jour et la nuit tournent | **Peter Parker**, alias **Spiderman** | **Gwen Stacy**, alias **Spider-Gwen** |
 
-- Malibu a ses 12 missions d'Iron Man, avant celle de la DeLorean ; Gotham, ses 12 missions de Batman, contre le Pingouin, Double-Face, Bane et le Joker, avant celle du Sphinx et de la DeLorean ; Metropolis, ses 12 missions de Superman, contre Lex Luthor, Brainiac, le général Zod et Doomsday, avant celle de Mister Mxyzptlk et de la DeLorean. New York n'a pour l'instant qu'une mission (retrouver la DeLorean) : les vraies arrivent bientôt !
-- New York se passe encore à Los Santos ; Malibu, Gotham et Metropolis ont déjà leur ville.
+- Malibu a ses 12 missions d'Iron Man, avant celle de la DeLorean ; Gotham, ses 12 missions de Batman, contre le Pingouin, Double-Face, Bane et le Joker, avant celle du Sphinx et de la DeLorean ; Metropolis, ses 12 missions de Superman, contre Lex Luthor, Brainiac, le général Zod et Doomsday, avant celle de Mister Mxyzptlk et de la DeLorean ; New York, ses 19 missions de Spiderman, contre Crusher Hogan, le Vautour, le Bouffon vert, Docteur Octopus, Venom et Carnage, avant celle de Mysterio et de la DeLorean.
+- Chaque chapitre a sa ville : Malibu, Gotham, Metropolis et New York.
 - Chaque chapitre commence par le logo de son héros (« CHAPITRE 2 »), qui s'en va à sa façon, et par des bulles d'aide qui t'apprennent ses pouvoirs.
-- Dans les chapitres 2 à 5, le code de triche de ton super-héros est toujours allumé (à Gotham et à Metropolis, quand tu es en costume), et ceux des autres super-héros ne marchent pas.
+- Dans les chapitres 2 à 5, le code de triche de ton super-héros est toujours allumé (à Gotham, à Metropolis et à New York, quand tu es en costume), et ceux des autres super-héros ne marchent pas.
 - Tu gardes ton argent d'un chapitre à l'autre, mais pas tes armes : chaque chapitre garde les siennes, et tu les retrouves en y revenant (ses missions recommencent).
 
 ### La DeLorean
@@ -859,6 +871,97 @@ Avec **Supergirl**, les costumes gardent tes longs cheveux blonds. Le jeu se sou
 12. **Dans l'espace** : Doomsday est affaibli. Fonce sur lui en volant pour l'attraper, et pousse-le tout là-haut : au-dessus des nuages, le ciel devient noir, plein d'étoiles, et la Terre est en dessous ! Finis le combat là-haut : le soleil jaune te redonne vite des forces (et si tu tombes, tu te réveilles là-haut). Puis redescends à Centennial Park : toute la ville t'acclame, devant ta statue.
 13. **Mister Mxyzptlk** : la DeLorean a disparu ! Un drôle de petit bonhomme au chapeau melon violet flotte au-dessus du vieux théâtre (♣ sur la carte) : c'est **Mister Mxyzptlk**, le lutin farceur de la 5e dimension. Il a caché la DeLorean, et ne rentrera chez lui que s'il dit son nom à l'envers : « Kltpzyxm » ! Attrape les lettres de son nom à l'envers, dans l'ordre (K, L, T, P, Z, Y, X, M : touche-les, à pied ou en volant ; la prochaine brille en or). Une lettre dans le désordre s'envole plus loin... et il fait un tour de magie : les voitures deviennent des gâteaux, tout s'envole, ou tu deviens tout petit ! Toutes attrapées : POP, il rentre chez lui, et la DeLorean revient. Pars avec !
 
+### New York (chapitre 5)
+
+La ville de Spiderman : **Manhattan**, une longue île entre deux fleuves, ses gratte-ciel et ses rues de briques ; de l'autre côté de l'East River, le **Queens** et **Brooklyn** ; tout au sud, **Coney Island**, au bord de l'océan ; dans la baie, la **statue de la Liberté**. Le **jour et la nuit** tournent : la nuit, les fenêtres, les écrans de Times Square, les lampes des ponts et la flamme de la statue s'allument. Tu commences dans le Queens, devant la **maison de tante May**, et de l'autre côté du fleuve, tu vois la tour Oscorp.
+
+**À voir** :
+
+- **Times Square**, ses écrans géants (le Daily Bugle, Oscorp, Stark Industries, des pubs), son estrade, et le balcon au-dessus (on y monte par son escalier) ;
+- l'**Empire State Building**, la plus haute tour : un ascenseur, au fond du hall, monte jusqu'à la terrasse (à 159 m), et sa cabine attend en haut, dans sa cage de verre ;
+- la **tour Oscorp**, en verre vert sombre, son labo en bas, et la petite ruelle à côté ;
+- le **Daily Bugle**, le journal, et sa grande enseigne sur le toit : J. Jonah Jameson t'achète tes photos, dans le hall ;
+- la **tour des Avengers**, le grand A sur le toit, et le Quinjet garé sur sa piste : en bas, dans le hall, le magasin de Tony Stark ;
+- le **Sanctuaire du Docteur Strange**, à Greenwich Village, sa fenêtre ronde, et ses **portails magiques** : entre dedans, à pied, et tu ressors à Central Park, à Coney Island, sur l'île de la statue de la Liberté ou dans le Queens (et un portail te ramène au Sanctuaire) ;
+- **Central Park**, son réservoir, ses allées et sa grande pelouse ;
+- la **cathédrale Saint-Patrick** et ses deux flèches (on monte au clocher, jusqu'aux cloches), la **banque** et ses colonnes, un **chantier** et sa grue, la **salle de catch** et sa cage ;
+- le **pont de Brooklyn** (ses tours de pierre à doubles arches : roule à droite, il y a une pile au milieu !) et le **pont de Queensboro** (en acier), qui passe au-dessus de **Roosevelt Island**, une île longue et étroite au milieu du fleuve, où l'on peut se promener ;
+- le **métro** : sous Manhattan, descends l'escalier d'une gare (Times Square, Union Square, Wall Street) jusqu'au quai ; dans le Queens, le **métro aérien** roule au-dessus de la rue, et sa voie s'arrête net au bout du viaduc ;
+- le **téléphérique** de Roosevelt Island : deux grosses cabines rouges qui se croisent au-dessus de l'East River ;
+- à Brooklyn, les quais, le **repaire du Vautour** et le **labo de Docteur Octopus**, et le **studio de Mysterio** : la DeLorean est cachée dans sa cour ;
+- **Coney Island** : la grande roue, les montagnes russes en bois blanc, la tour rouge du Parachute Jump, la plage et sa promenade en planches ;
+- la **statue de la Liberté**, sur son île, au milieu de la baie : en costume, grimpe jusqu'au flambeau !
+
+**En civil, puis en costume** : tu es **Peter Parker**, veste bleue, t-shirt gris, cheveux en bataille et sac à dos (ou **Gwen Stacy**, gilet, jupe, collants, bottines et serre-tête noir). En civil, pas de toile, pas de murs, et tomber de haut fait mal. Au début, tu n'as ni pouvoirs ni costume : une araignée te mord à ta 1re mission, et tu couds toi-même ton costume. Ensuite, appuie sur **H** : tu sautes, tu fais un salto, une toile t'enveloppe comme un cocon... et se déchire : tu es **Spiderman** (ou **Spider-Gwen**), dans ton premier costume, **fait maison** : un sweat à capuche, un pantalon de survêtement, un masque en tissu, de grosses lunettes noires, et l'araignée dessinée au feutre ! En costume, tu as la toile, les murs et les filets (voir [Spiderman](#spiderman)). **H** encore : tu repasses en civil.
+
+**Les missions de Spiderman** (avec Spider-Gwen, ce sont les mêmes, et les mêmes amis) :
+
+1. **La morsure d'araignée** : sortie de classe au labo d'**Oscorp** ! Rejoins ta classe devant les vivariums des araignées : une araignée rouge et bleue descend du plafond... et te mord la main. La tête te tourne, l'écran se brouille... et tu as des pouvoirs, même en civil ! Dans la ruelle, à côté du labo, avance contre le mur de briques : tu grimpes jusqu'au toit. Puis ta **toile** (**G**, ou le **clic gauche**, la toile en main) : vise la tour d'en face, garde enfoncé, et balance-toi dans l'anneau, au-dessus de la rue. Au fond de la ruelle, trois voyous embêtent un passant : arrête-les (coups de poing, filet sur **9**). Enfin, rentre chez tante May, monte dans ta chambre, et **E** à ta table : la vieille machine à coudre, le feutre... ton **costume** est prêt (le jeu s'en souvient) ! Le magasin de la tour des Avengers ouvre.
+2. **Le catch** : une affiche promet 3 000 $ à qui tient contre **Crusher Hogan**, un catcheur énorme. Mets ton costume (personne ne doit te reconnaître !) et entre dans la cage, à la salle de catch : la porte se ferme, la foule crie. Il frappe (son poing levé : ton sens d'araignée picote), il charge (esquive avec **Ctrl**, ou saute de côté : s'il fonce dans la grille, il est sonné, et tes coups comptent double), et s'il t'attrape, il te jette contre la grille ! Grimpe à la grille, et retombe-lui dessus : un plongeon ! Ta toile le colle un moment, puis il est plus lent. Battu ? Tu te réveilles devant la salle, sans rien payer, et tu recommences.
+3. **Les armes de la ruelle** : sous le pont de Brooklyn, les hommes du Vautour vendent des armes extraterrestres, qui brillent en violet. Approche-toi sans te montrer, et regarde... Puis suis leur camion **de loin** (plus de 25 m, moins de 150 m : en te balançant, sur les toits ou en voiture) jusqu'au repaire du **Vautour** : trop près, ils te voient ; trop loin, tu le perds, et le camion recommence son trajet. Au repaire, emballe ses 8 trafiquants et leurs armes violettes. Et la dernière caisse ? Le Vautour arrive du ciel, sur ses grandes ailes de métal, la prend... et s'envole. Rien ne le touche, pour l'instant !
+4. **L'ascenseur de l'Empire State** : ta classe visite la terrasse de l'Empire State Building, avec tes amis Ned et MJ. Au pied de la tour, BOUM ! La cabine de l'ascenseur est coincée tout en haut, avec tes amis dedans, et ses câbles lâchent un par un : tu as 90 secondes ! Grimpe dehors, le long de la cage de verre, jusqu'aux fenêtres du haut, et casse la vitre (**clic gauche**). Sur le toit de la cabine, retiens-la avec ta toile (**G**, garde enfoncé). Puis tes 4 amis sortent par la trappe, un par un : **E** pour en prendre un dans tes bras, porte-le sur la terrasse, **E** pour le poser. Trop tard ? Les freins de secours retiennent la cabine, et tu recommences au pied de la tour.
+5. **Le ferry coupé en deux** : les hommes du Vautour vendent leurs armes sur le **ferry de Staten Island**, à South Ferry... et le ferry part ! Saute dessus depuis le quai, ou ta toile (**G**) : à moins de 60 m, elle te tire sur le pont. Emballe les hommes du Vautour (4, puis 2 qui sortent de la cabine). CRAC ! Une de leurs armes violettes coupe le ferry en deux, dans sa longueur : les deux moitiés s'écartent et s'enfoncent. Vise un **point jaune**, entre les deux moitiés : ta toile (**G**, ou le **clic gauche**) les relie. Il en faut au moins 6, et tiens bon 40 secondes ; trop écartées, le ferry se déchire, et tu recommences. Puis quelqu'un arrive du ciel : **Iron Man** ! Il soude le ferry au laser, et Tony Stark te parle : « Tu as été courageux, gamin. Viens me voir à la tour : j'ai un vrai costume pour toi. » Le **costume classique** est à toi (ou celui de Spider-Gwen), et tu le portes.
+6. **L'avion des Avengers** : l'avion des Avengers emporte les dernières armes du Vautour. Il attend au-dessus de la tour des Avengers, puis fait un grand tour : grimpe tout en haut, et ta toile (**G**), à moins de 60 m, te tire dessus. Le **Vautour** attaque ! Sur le dos de l'avion, il pique sur toi (esquive avec **Ctrl** quand ça picote : il s'écrase, sonné, et tes coups comptent double), il t'emporte et te lâche au-dessus de l'avion, ses ailes tirent des plumes de métal ; quand il se pose à côté de toi, frappe-le ! Tombé de l'avion ? **G** vers lui, vite (90 m). À la moitié de sa vie, l'avion est touché : il s'écrase sur la plage de **Coney Island**. Sur le sable, le Vautour, les ailes cassées, est encore debout : il frappe et saute sur toi (ça picote : esquive !). Mets-le au tapis : la police l'embarque.
+7. **Le festival d'Oscorp** : Oscorp fait la fête à **Times Square** : des ballons, de la musique, et des invités sur le balcon. Approche-toi... le **Bouffon vert** arrive sur son planeur, et lance une citrouille-bombe sur le balcon, qui s'écroule ! Les 6 invités pendent au bord, et lâchent l'un après l'autre : rattrape-les tous (touche-les, ou ta toile, **G**), sinon tu recommences. Puis le combat : il pique sur toi (esquive quand ça picote : il tombe, sonné) et lance ses citrouilles. Ta toile (**G**, ou le **clic gauche**) attrape une citrouille au vol... et encore une fois la lui renvoie : en plein dans le mille ! À la moitié de sa vie, il s'enfuit en riant.
+8. **La poursuite du planeur** : le Bouffon vert s'enfuit entre les gratte-ciel de Midtown. Balance-toi derrière lui : ta toile (**G**), à moins de 40 m, le touche (6 fois). Trop loin, il t'attend en ricanant : tu ne le perds jamais (et s'il vole trop longtemps sans être touché, il se fatigue). Au 6e coup, ta toile l'emporte contre un mur, où il reste collé... La police arrive, mais il se libère avec une citrouille : « On se reverra, l'araignée ! »
+9. **Le pont et le téléphérique** : le Bouffon vert a enlevé **MJ**, et emporté une cabine du téléphérique pleine d'enfants, en haut d'une tour du **pont de Queensboro**. Approche-toi... il lâche les deux ! MJ tombe vite : ta toile (**G**) vers elle, ou attrape-la au vol. La cabine tombe plus doucement : ta toile (**G**, garde enfoncé) la retient, et l'emmène jusqu'à la péniche, en dessous. Si l'une touche l'eau, tu recommences. Puis le combat, sur le pont : esquive quand ça picote, renvoie-lui ses citrouilles... et cette fois, il ne s'enfuit pas : au tapis, il finit emballé, et la police l'emmène.
+10. **Le braquage de la banque** : BOUM ! **Docteur Octopus** sort de la banque de Wall Street avec le coffre, et grimpe sur l'immeuble d'en face, sur ses quatre bras de métal. Il frappe (son bras levé : ça picote ; esquivé, son bras se plante dans le sol, il est sonné : tes coups comptent double), il te lance des voitures, des bancs, des lampadaires, et si tu grimpes tout près de lui, ses bras t'arrachent du mur. Frappe-le quand il descend dans la rue. À la moitié de sa vie, il tient le coffre au-dessus de la foule... et le lâche ! Ta toile (**G**) le rattrape, et il descend doucement. Docteur Octopus s'enfuit par les toits.
+11. **L'autoroute aux tentacules** : Docteur Octopus bloque le **pont de Brooklyn**, et jette les voitures par-dessus le garde-fou ! Elles retombent doucement vers le fleuve : ta toile (**G**, garde enfoncé) en attrape une et la ramène sur le pont. Sauve-en 4 (une seule à l'eau, et tu recommences ; tombé dans le fleuve, tu remontes tout seul sur le pont). Puis tes coups ne lui font rien : **G** tout près d'une voiture, elle tourne au bout de ta toile ; regarde-le, et lâche **G** : elle file droit sur lui. Au 4e coup, il bascule dans le fleuve.
+12. **Le métro aérien** : Docteur Octopus attaque un train du métro aérien, à Queensboro Plaza. Monte sur le toit (ta toile, **G**), et bats-toi sur le train qui roule. Il arrache les freins, et s'en va : le train fonce vers le bout de la voie ! Ta toile (**G**, garde enfoncé) vers les **points jaunes**, de chaque côté : elle freine. Une deuxième, de l'autre côté (le **clic gauche**), freine bien plus. Arrêté à temps, les passagers te portent, puis redescendent dans le train, qui repart quand tu es descendu de son toit ; au bout de la voie, BOUM, et tu recommences.
+13. **L'étoile sous le fleuve** : dans son labo, sur un quai de Brooklyn, **Docteur Octopus** a rallumé sa petite étoile, au-dessus de son réacteur. Entre, et bats-toi contre lui jusqu'au bout : l'étoile attire le métal du labo (des poutres, des plaques, des lampadaires), qui vole vers elle ; ça picote ? **Ctrl** ! Au tapis, il comprend enfin : « Arrête-la ! ». Casse les 4 bras qui la tiennent (3 coups chacun, de poing ou de toile, **G**), puis ta toile sur l'étoile (**G**, garde enfoncé) : elle te suit, au-dessus de ta tête, même à travers les murs. Emmène-la jusqu'au fleuve (le point jaune), où elle s'éteint dans un grand nuage de vapeur.
+14. **Le costume noir** : la nuit tombe... une météorite s'écrase dans la grande clairière de **Central Park** ! Approche-toi du cratère : une chose noire te saute dessus. C'est le **costume noir** : tes coups sont deux fois plus forts, ta toile va plus loin, tu cours plus vite. Des voyous, dans le parc : emballe-les... « Encore ! Plus fort ! ». Mais il ne veut plus partir (**H** ne fait rien, et le costume que tu choisis au magasin attendra la fin de la mission), et tout s'assombrit ! Le bruit lui fait mal : monte au clocher de **Saint-Patrick** (le point jaune te montre sa porte, au pied d'une des deux tours ; la nuit, les cloches brillent un peu), et fais sonner les cloches 5 fois (de poing, tout près, ou ta toile). Il se décolle... et tombe sur quelqu'un, en bas : **Eddie Brock**.
+15. **Venom attaque** : le lendemain matin, un monstre noir au chantier du gratte-ciel : **Venom** saute du haut de la tour ! Tes coups ne lui font presque rien, et ton sens d'araignée ne le sent pas venir : quand il se dresse pour frapper, **Ctrl** ! Le bruit et le feu l'affaiblissent : attire-le près d'un marteau-piqueur ou de la sirène (flèches jaunes), ou d'une bouteille de gaz (flèches orange, et recule : elle saute !), et frappe-la, ou ta toile. Il hurle et se tord : frappe-le, vite ! À la fin, il s'enfuit.
+16. **Les cocons de Venom** : Venom a enfermé 6 personnes dans des cocons noirs, en haut de 6 tours de Midtown (les points jaunes de la carte). 3 coups chacun : la personne descend toute seule jusqu'à la rue, au bout d'un fil, de gradin en gradin. Venom revient de temps en temps : ne te bats pas, il repartira. Tous libérés, il vient te dire quelque chose... sur **Carnage**.
+17. **Carnage** : un monstre rouge sème la panique à **Times Square** ! C'est **Carnage**... mais **Venom** saute d'un toit, et se bat avec toi. Carnage est très rapide, ses bras sont des lames : quand il les lève, **Ctrl** ! Il saute aussi sur les murs, puis te tombe dessus (là, ton sens d'araignée picote : **Ctrl**). Comme Venom, le bruit et le feu l'affaiblissent : les sirènes (flèches jaunes) et les bouteilles de gaz (flèches orange). Quand il hurle, frappe-le : Venom aussi ! À la fin, Venom l'emporte d'un grand bond.
+18. **Le sort du Docteur Strange** : va demander un sort au **Docteur Strange**, au Sanctuaire (☼), pour que tout le monde oublie qui est Spiderman... Le sort rate, le ciel se fissure, et trois méchants reviennent ensemble : le **Vautour**, **Docteur Octopus** et **Venom**, un peu moins forts. Trois portails s'ouvrent : des **Spiderman d'autres mondes** viennent t'aider ! **Miles Morales** colle les ailes du Vautour, **Spider-Man 2099** sonne Docteur Octopus, et la guitare de **Spider-Punk** fait mal à Venom. Chaque méchant battu est aspiré par un portail. Et là-haut, le **Bouffon vert** file vers la statue de la Liberté...
+19. **La statue de la Liberté** : un échafaudage est monté sur la statue. Vas-y, par le portail du Sanctuaire ou à la nage. Le **Bouffon vert**, plus fort que jamais, avec ses citrouilles, et tes trois amis d'autres mondes avec toi ! Esquive ses piqués (**Ctrl**), relance-lui ses citrouilles (**G**), frappe-le quand il cale (tes amis aussi collent son planeur). À la fin, son planeur explose : rattrape-le avec ta toile (**G**) ! La police arrive, un feu d'artifice éclate, et tes amis rentrent chez eux par des portails.
+20. **Mysterio et la DeLorean** : la DeLorean a disparu ! **Mysterio** l'a cachée dans son studio (♠ sur la carte). En arrivant : ses illusions. Un brouillard vert, la ville qui ondule, des fausses DeLorean (touche-en une : pouf, un faux Spiderman en sort !) et des faux Spiderman. Mets ton costume : 6 drones cachés font les illusions, et ton sens d'araignée les sent (il picote plus fort quand tu regardes vers l'un d'eux). Tout près, il apparaît : casse-le (coup de poing ou **G**). Loin du studio, les illusions s'effacent ; elles reviennent quand tu reviens. Les 6 cassés, la vraie DeLorean revient, et Mysterio aussi : emballe-le ! Puis monte dans la DeLorean, et tiens 88 miles à l'heure pendant 3 secondes.
+
+#### Le magasin de la tour des Avengers
+
+Va voir **Tony Stark** dans le hall de la **tour des Avengers** (**A** sur la carte) : il t'attend derrière l'accueil. Les costumes sont sur des mannequins, les gadgets de toile et les améliorations flottent près de la porte, et la **Spider-Mobile** tourne au fond, avec leur prix au-dessus. Il ouvre après ta 1re mission.
+
+- **E** devant un stand : tu l'achètes, ou tu le choisis si tu l'as déjà.
+- **J**, n'importe où (ou [le petit menu](#le-petit-menu), **Tab**) : tu changes de costume (en costume, tout de suite ; en civil, **H** le met).
+
+| Costume | Prix | Ce qu'il change |
+|---|---|---|
+| **Costume classique** (Spider-Gwen) | offert | Le vrai costume rouge et bleu (blanc pour Spider-Gwen) : Tony Stark te l'offre à la fin de la mission du ferry (la 5e), et tu le portes tout de suite. Tu ne prends que 80 % des dégâts |
+| **Iron Spider** | 90 000 $ | Rouge et or, en métal : tu ne prends que 45 % des dégâts, tu grimpes plus vite, et quatre pattes de métal sortent de ton dos et frappent toutes seules les méchants tout près ! |
+| **Spider-Man 2099** | 45 000 $ | Bleu nuit, une araignée rouge : tu cours plus vite, et tes coups de poing font plus mal |
+| **Costume noir** | 35 000 $ | Tout noir, une grande araignée blanche : tes coups de poing font plus mal, et ta toile va plus loin |
+| **Spider-Punk** | 25 000 $ | Une veste en jean, une crête et une guitare : au corps à corps, ta guitare fait un grand coup de son qui envoie valser les méchants autour de toi |
+| **Miles Morales** | 65 000 $ | Noir et rouge, avec ses deux pouvoirs : **X**, la décharge de venin (les méchants autour de toi sont paralysés) ; **O**, le camouflage (6 secondes, ils ne te voient plus). Les deux à pied |
+
+Les gadgets de toile, quand tu es en costume :
+
+| Gadget | Prix | Touche | Ce qu'il fait |
+|---|---|---|---|
+| **Toiles d'impact** | 20 000 $ | **9** | Une boule de toile : le méchant touché est collé au mur juste derrière lui |
+| **Toile-bombe** | 30 000 $ | **9** | Elle éclate et emballe tout le monde autour (les passants, sans mal), et les voitures s'arrêtent |
+| **Ailes de toile** | 25 000 $ | **Maj** | En l'air, garde **Maj** enfoncé : tu planes, comme Batman avec sa cape |
+| **Drone araignée** | 50 000 $ | **K** | Un petit drone rouge qui vole avec toi, et pique d'une décharge les méchants tout près (jamais les passants). **K** : il rentre, ou il revient |
+
+Et des **améliorations**, niveau par niveau : plus de **vie** (de 100 à 175 points) ; une **toile** qui va plus loin, et tu te balances plus vite ; plus de **force** (en costume) ; et ton **sens d'araignée**, qui picote plus tôt, et tu esquives plus loin.
+
+**La Spider-Mobile** (35 000 $) : le buggy rouge et bleu de Spiderman, sans toit, une araignée sur le capot. En costume, **B** la fait venir à côté de toi. Dedans, **R** : une toile part du capot vers un immeuble devant toi, et elle bondit en avant (après, attends 4 secondes ; pas en l'air : seulement sur ses roues). La nuit, son gros projecteur dessine l'araignée rouge sur les murs, ou dans le ciel !
+
+#### Le sens d'araignée
+
+En costume, juste avant qu'un méchant te tire dessus, te frappe ou te morde, qu'une roquette ou une voiture fonce sur toi, ou qu'une voiture en feu va sauter, des **traits rouges** ondulent autour de ta tête, avec un petit bourdonnement : ton sens d'araignée picote ! Vite, **Ctrl** : tu esquives d'un bond, en faisant la roue, et ça te rate (avec **Q** ou **D**, tu bondis de ce côté). Ensuite, ton sens reprend son souffle une seconde : il ne picote plus, et tu ne peux pas esquiver de nouveau. Le reste du temps, **Ctrl** ou **C** t'accroupissent, comme d'habitude. Sur un téléphone, le bouton **Esquive** n'apparaît que pendant le picotement.
+
+Sauf contre **Venom** : ton sens d'araignée ne le sent pas, il ne picote jamais ! Regarde-le : quand il se dresse pour frapper, la gueule ouverte, tout près, **Ctrl** esquive quand même (et le bouton **Esquive** apparaît).
+
+#### Les photos du Daily Bugle
+
+Peter Parker est photographe ! **I** : tu poses ton appareil photo (en costume, ta toile le colle sur le mur que tu regardes ; sinon, sur un mur, un lampadaire ou par terre). Il se tourne vers toi, et prend tout seul des photos de Spiderman **en pleine action** : des coups, des méchants emballés, une esquive, en te balançant au bout de ta toile... Plus il y a d'action, plus tu es au milieu et près de lui (à 40 m au plus), plus la photo vaut cher (de 50 à 500 $, et plus contre un boss). Il en garde 5 au plus ; **I** tout près : tu le reprends.
+
+Vends-les à **J. Jonah Jameson**, au **Daily Bugle** (**B** sur la carte) : **E** devant lui. Il déteste Spiderman (« SPIDERMAN, UNE MENACE ! »), mais il paie, et ta meilleure photo fait la une du journal !
+
+#### Spiderman ne tue jamais
+
+Comme Batman, Spiderman ne tue personne : les méchants que tu bats finissent **emballés dans ta toile**, la tête dehors. Près d'un lampadaire, ils y sont pendus par les pieds ; près d'un mur, collés dessus ; sinon, couchés par terre. La police vient les chercher. Les voyous des appels de la police aussi : tu as quand même ta prime. Mais un passant que tu assommes compte comme une victime !
+
 ### Un héros sans reproche
 
 - Dans les chapitres de super-héros, la police est de ton côté (jamais d'étoiles), et les conducteurs te prêtent leur voiture (même quand Superman la soulève).
@@ -876,6 +979,7 @@ Avec **Supergirl**, les costumes gardent tes longs cheveux blonds. Le jeu se sou
 - C'est la façon de regagner de l'argent entre les missions, autant de fois que tu veux… mais attention aux passants autour !
 - À Malibu, la police n'appelle qu'une fois que tu as ta première armure.
 - À Gotham, le **Bat-signal** s'allume dans les nuages à chaque appel, et les voyous ne meurent pas : ils sont assommés, et la police vient les embarquer.
+- À New York, pareil : les voyous finissent emballés dans ta toile, et la police vient les embarquer. La police n'appelle qu'une fois que tu as ton costume.
 
 ## Les codes de triche
 
@@ -889,7 +993,7 @@ Appuie sur **Entrée**, tape le code, puis **Entrée**. Retape un code pour l'an
 |---|---|
 | `SUPERMAN` | Tu deviens [Superman](#superman) : tu voles (**F**), les yeux laser et la chute qui écrase |
 | `BATMAN` | Tu deviens [Batman](#batman) : la Batmobile, le grappin, la cape, les batarangs et les filets |
-| `SPIDERMAN` | Tu deviens [Spiderman](#spiderman) : grimper aux murs, la toile et les filets |
+| `SPIDERMAN` | Tu deviens [Spiderman](#spiderman) : grimper aux murs, la toile et les filets (à New York, c'est la touche H, et ton costume fait maison) |
 | `IRONMAN` | L'armure d'[Iron Man](#iron-man) arrive en volant et se referme sur toi |
 | `DIEU` (ou `GOD`, `GOTT`, et `IDDQD` comme dans *Doom*) | Tu es invincible, habillé en Zeus (barbe blanche, pagne en paille et santiags). Il montre son biceps comme un culturiste, puis il a dans la main gauche le **sceptre de foudre** : touche 9, puis garde le clic gauche enfoncé, la foudre tombe là où tu vises, et tout ce qui est à moins de 4 m saute. Tu as aussi les deux super-pouvoirs de Superman (appuie encore sur 9 pour les yeux laser), jusqu'à ce que tu le retapes |
 | `INVISIBLE` (ou `UNSICHTBAR`) | Tu deviens presque transparent, comme du verre : personne ne te voit plus, ni la police, ni les ennemis, ni les chiens. Ils ne te tirent plus dessus, et tes étoiles s'en vont toutes seules |
@@ -901,7 +1005,7 @@ Appuie sur **Entrée**, tape le code, puis **Entrée**. Retape un code pour l'an
 | `IDKFA` (ou `ARMES`, `WAFFEN`, `WEAPONS`) | Toutes les armes et plein de munitions, comme dans *Doom* |
 | `RICHE` | 100 000 $ |
 | `MILLIARDAIRE` | Un milliard de dollars |
-| `MISSION` suivi d'un numéro | Saute directement à cette mission du chapitre où tu es (`MISSION8` : le musée ; `MISSION11` : le camp militaire, qui repart de zéro), avec une voiture blindée à côté s'il en faut une, et ce que les missions d'avant t'auraient donné (l'armure de Tony Stark ; le costume, la Batmobile, le Bat et le Batpod de Batman ; le costume de Superman et le magasin de S.T.A.R. Labs) ; ce qu'elles ne t'ont pas encore donné, il te le reprend |
+| `MISSION` suivi d'un numéro | Saute directement à cette mission du chapitre où tu es (`MISSION8` : le musée ; `MISSION11` : le camp militaire, qui repart de zéro), avec une voiture blindée à côté s'il en faut une, et ce que les missions d'avant t'auraient donné (l'armure de Tony Stark ; le costume, la Batmobile, le Bat et le Batpod de Batman ; le costume de Superman et le magasin de S.T.A.R. Labs ; le costume de Spiderman et le magasin de la tour des Avengers) ; ce qu'elles ne t'ont pas encore donné, il te le reprend |
 | `CHAPITRE` suivi d'un numéro | Va dans ce chapitre (`CHAPITRE2` : Iron Man, à Malibu) |
 
 ### La touche 9
@@ -953,6 +1057,7 @@ Les tableaux, dans l'ordre où ils sont dans le fichier, de haut en bas :
 | [`TENUES_GLISSE`](#tenues_glisse) | Les tenues de ski |
 | [Les armures d'Iron Man](#les-armures-diron-man) | Les couleurs, les armures du magasin, les améliorations |
 | [Le magasin de Batman](#le-magasin-de-batman) | Les costumes, les Batmobiles, les gadgets et les améliorations de Lucius Fox |
+| [Le magasin de Spiderman](#le-magasin-de-spiderman) | Les costumes, les gadgets de toile, les améliorations et la Spider-Mobile de la tour des Avengers |
 | [`TRICHES`](#triches) | Les codes de triche |
 
 #### `HEROS` et `CHEVEUX`
@@ -964,12 +1069,12 @@ Tout en haut : le nom et la carrure de chaque héros du menu (épaules, taille, 
 Juste après `HEROS` et `CHEVEUX`. Pour chaque chapitre :
 
 - sa ville, le nom de ton héros (et de ton héroïne), son nom de super-héros, et son code de triche (allumé tout le chapitre ; avec une tenue civile, seulement en costume) ;
-- sa tenue de tous les jours (`civil`, `civilFille` : la veste, la chemise, la cravate, le pantalon ou la jupe, les chaussures, les cheveux, les lunettes, la barbiche) ;
+- sa tenue de tous les jours (`civil`, `civilFille` : la veste, la chemise, la cravate, le pantalon ou la jupe, les chaussures, les cheveux, les lunettes, la barbiche ; à New York, le t-shirt sous la veste ouverte, les collants, les bottines, le sac à dos, le serre-tête, les cheveux en bataille) ;
 - son logo, et son heure (`heure: 1` : toujours la nuit) ;
 - sa météo : `pluie` (1 : une bonne pluie, 2 : un déluge, 0.3 : quelques gouttes) et `brouillard` (au-delà de tant de mètres, tout disparaît : 300, c'est épais ; 1000, c'est léger). Si le jeu rame, mets moins de pluie, ou plus de brouillard (le jeu ne dessine pas ce qu'on ne voit plus) ;
 - la cachette de la DeLorean (une lettre de la carte) ;
 - `sansReproche` : pas de police, mais l'amende ;
-- `neTuePas` : le héros ne tue jamais (à Gotham) : ceux qu'il bat sont assommés, et la police vient les embarquer ;
+- `neTuePas` : le héros ne tue jamais (à Gotham et à New York) : ceux qu'il bat sont assommés, et la police vient les embarquer ;
 - ses bulles d'aide, et la liste des touches du menu (`touches` : `['H', 'ton armure arrive en volant']`, une ligne chacune ; pense à leur traduction dans `TRADUCTIONS`).
 
 Les nombres de l'amende et du voyage sont dans [`REGLAGES`](#reglages).
@@ -995,9 +1100,9 @@ Les nombres de tout le jeu :
 - **La ville** : temps avant qu'un objet volé revienne, nombre de policiers, combien d'immeubles on visite, combien de dos d'âne et leur hauteur, la hauteur des ponts bombés (`hauteurPont`), prix du blindage et du masque à gaz, durée de la perceuse et des mitrailleuses.
 - **Les voitures** : gravité des voitures (mets 1.6 pour sauter comme sur la Lune), dégâts des voitures, impacts de balles (combien il en reste sur les murs et par terre, et sur chaque voiture, et leur taille), accidents (à partir de quelle vitesse, force des tonneaux, temps avant qu'une voiture en feu explose, à partir de quand une voiture abîmée prend feu, hauteur des bornes).
 - **La montagne et le ski** : hauteur des montagnes, pente des routes qui partent d'une ville ou d'un croisement (`penteRoute` : 0.35, pas plus de 35 m de montée pour 100 m), vitesse des remontées (en ligne et dans les gares), ce que la neige freine à ski, jusqu'où descend la neige, hauteur du saut à ski (et ce qu'on gagne en sautant sur une bosse), vitesse des vrilles et des saltos, force du dérapage, vitesse de montée en skis de rando (et de descente avec les peaux), ce que la neige amortit des chutes, la chance que tes skis restent plantés à côté de toi quand tu tombes, nombre d'autres skieurs.
-- **Les super-héros** : ce qu'écrase la chute de Superman (à combien de mètres à la ronde, les dégâts, et de quelle hauteur on passe à travers un toit), vitesse de vol de Superman, vitesse du grappin de Batman, vitesse de sa cape (et de combien elle descend), vitesse de Spiderman sur un mur et au bout de sa toile, vitesse de la voiture qu'il lance, vitesse des batarangs.
+- **Les super-héros** : ce qu'écrase la chute de Superman (à combien de mètres à la ronde, les dégâts, et de quelle hauteur on passe à travers un toit), vitesse de vol de Superman, vitesse du grappin de Batman, vitesse de sa cape (et de combien elle descend), vitesse de Spiderman sur un mur et au bout de sa toile, vitesse de la voiture qu'il lance, son sens d'araignée et son esquive (`sensAraignee` : combien de secondes avant une attaque il la sent venir ; `esquive`, `dureeEsquive`, `attenteEsquive`), ses photos (`photosMax`, `photoPortee`, `photoPrix`), vitesse des batarangs.
 - **Le jour et la nuit** : la durée du jour, du coucher du soleil, de la nuit et du lever du soleil (`dureeJour`, `dureeCrepuscule`, `dureeNuit`, `dureeLever`, en secondes : mets `dureeNuit: 30` pour une nuit toute courte), la lumière de la lune (`clairDeLune`), combien de lampadaires éclairent vraiment la nuit (`lumieresNuit`), combien de piétons et de voitures il reste la nuit, combien de gangs en plus.
-- **Les chapitres de super-héros** : l'amende des héros et la plus grosse dette (`amende`, `amendeVictimes`, `amendeMax`, `pardon`, `detteMax`), combien de secondes un passant assommé reste couché à Gotham (`reveilAssomme`), ce que les batarangs explosifs font à Batman lui-même (`explosifsBatman`, et `explosifsPres` : à moins de combien de mètres de sa main leur explosion ne lui fait rien), les appels de la police (`appelAttente` : le temps entre deux appels, `appelVoyous`, `appelDuree`, et la `prime`), et la durée du voyage en DeLorean (`dureeVoyage`).
+- **Les chapitres de super-héros** : l'amende des héros et la plus grosse dette (`amende`, `amendeVictimes`, `amendeMax`, `pardon`, `detteMax`), combien de secondes un passant assommé reste couché à Gotham et à New York (`reveilAssomme`), ce que les batarangs explosifs font à Batman lui-même (`explosifsBatman`, et `explosifsPres` : à moins de combien de mètres de sa main leur explosion ne lui fait rien), les appels de la police (`appelAttente` : le temps entre deux appels, `appelVoyous`, `appelDuree`, et la `prime`), la durée du voyage en DeLorean (`dureeVoyage`), et à New York, les secondes pour sauver tes amis dans l'ascenseur de l'Empire State (`minuterieEmpire` : 90), le ferry coupé en deux (`ferryTemps` : 40 secondes à le retenir, `ferryToiles` : au moins 6 toiles, `ferryDerive` : de combien ses moitiés s'écartent sans toile, `ferryEcart` : à combien de mètres il se déchire), la vitesse de l'avion des Avengers (`vitesseAvion`), des invités qui tombent du balcon de Times Square (`chuteInvites`) et du Bouffon vert pendant la poursuite (`vitesseBouffon`), à combien de mètres ta toile le touche (`toucheBouffon`), à quelle vitesse tombent MJ, la cabine du téléphérique, le coffre de la banque et les voitures du pont de Brooklyn (`chuteMJ`, `chuteCabine`, `chuteCoffre`, `chuteVoitures`), combien de voitures sauver et lui renvoyer (`voituresASauver`, `coupsVoitures`), et le train fou du métro aérien (`elanTrainFou` : sa vitesse quand il part, `accelerationTrainFou`, `vitesseTrainFou` : sa vitesse la plus grande, `freinToile` et `freinDeuxToiles` : combien une toile, puis deux, le freinent), le labo de Docteur Octopus (`aimantEtoile` : toutes les combien de secondes l'étoile attire un morceau de métal, `degatsFerraille` : ce qu'il te fait), le costume noir (`noirCostume` : en combien de secondes tout s'assombrit), Venom (`venomFaible` : combien de secondes le bruit et le feu l'affaiblissent, `rechargeBruit` : le temps avant de refaire marcher un marteau-piqueur ou la sirène, `retourVenom` et `attaqueVenom` : aux cocons, toutes les combien de secondes il revient, et combien de temps il attaque), Venom ton allié contre Carnage (`coupsVenom` : ce que fait son coup), les méchants revenus ensemble (`forceReunis`, `degatsReunis` : leur vie et leurs dégâts), tes amis d'autres mondes (`aideAmis` : toutes les combien de secondes ils t'aident), le Bouffon vert à la statue de la Liberté (`bouffonFinal` : combien de fois sa vie, `chuteBouffon` : à quelle vitesse il tombe), et les drones de Mysterio (`dronesMysterio` : combien, `aideDrone` : au bout de combien de secondes le plus proche scintille).
 - **Sur un téléphone ou une tablette** : `sensibiliteTactile` (de combien le doigt qui glisse fait tourner la vue : 0.005), `rayonJoystick` (60 points : le joystick est à fond quand le pouce s'est éloigné d'autant), `zoneMorteJoystick` (0.15 : en dessous, il ne fait rien), `zoneMorteAxe` (0.25 : poussé presque tout droit, il va tout droit), `joystickLent` (0.35 : à peine poussé, B.J. marche quand même à 35 % de sa vitesse), `seuilCourse` (0.9 : au-delà, il court), `tailleBoutons` (56 points ; `tailleHeros`, 0.8 : ceux des héros sont un peu plus petits ; voir [`BOUTONS_TACTILES`](#boutons_tactiles)).
 - **Jusqu'où on voit** : `distanceRelief`, les montagnes et la mer (10 km) ; `distanceVue`, les bâtiments et les arbres (900 m).
 - **Les ombres des gens** : `ombresPersonnages` : les passants plus près que ça de la caméra (30 m) ont une vraie ombre, les autres une tache sombre sous les pieds (0 = une tache pour tous).
@@ -1043,7 +1148,7 @@ Pour écrire un `si`, des petites questions sont prêtes (le commentaire au-dess
 #### `ARMES`, `TRESORS` et `ARMES_ROBOT`
 
 - **`ARMES`** : dégâts, cadence de tir, prix, munitions de chaque arme, rayon d'explosion du bazooka, zoom de la lunette du fusil de sniper, les yeux laser et le sceptre de foudre (`eclair` est le rayon de ce que la foudre grille).
-- À la fin, les armes de Batman et de Spiderman : le grappin, les trois batarangs, le filet, le filet électrique et la toile d'araignée. `portee` : jusqu'où s'accrochent le grappin et la toile ; `porteeVoiture` : jusqu'où la toile attrape une voiture ; `rayon` : jusqu'où ça touche ; `duree` : combien de secondes ça brûle, ça paralyse ou ça emprisonne ; `electrique` : ce que le filet électrique enlève par seconde.
+- À la fin, les armes de Batman et de Spiderman : le grappin, les trois batarangs, le filet, le filet électrique et la toile d'araignée. `portee` : jusqu'où s'accrochent le grappin et la toile ; `porteeVoiture` : jusqu'où la toile attrape une voiture ; `rayon` : jusqu'où ça touche ; `duree` : combien de secondes ça brûle, ça paralyse ou ça emprisonne ; `electrique` : ce que le filet électrique enlève par seconde. Puis les toiles d'impact (`impact`) et la toile-bombe (`bombe`) de Spiderman, à New York (son `rayon` : jusqu'où elle emballe tout le monde).
 - **`TRESORS`** : les objets à voler dans les immeubles, leur prix et leur forme.
 - **`ARMES_ROBOT`** : la mitrailleuse et les roquettes du heavy robot.
 
@@ -1058,6 +1163,7 @@ Vitesse, accélération, virage, couleurs et bruit de moteur de chaque type de v
 - À Metropolis, l'hélicoptère blanc du Daily Planet et le bus bleu de la ville. Ils ont tous `chance: 0` : on ne les croise que dans leurs missions.
 - Le **Batpod** : `stable: true` (il ne part jamais en accident) et son `cable` (`portee` : jusqu'où il attrape la voiture devant lui ; `tenir` : combien de secondes il faut rester derrière le camion du Joker ; `recharge` : les secondes avant de pouvoir recommencer).
 - Le **Bat** : `vitesseVol` (sa vitesse en l'air : 80 = 288 km/h), `descente`, `roquettes` (celles qu'il encaisse) et `vitesse` (au sol, tout doucement).
+- La **Spider-Mobile** : sa toile du capot, sur la touche R (`toileCapot` : `portee`, jusqu'où elle s'accroche à un immeuble ; `elan`, de combien elle bondit ; `max`, jusqu'à combien de fois sa vitesse ; `recharge`).
 - Tu peux en inventer : une « Ferrari » avec le modèle `porsche`, par exemple.
 
 #### `ENNEMIS`, `CAMP` et `ARMURE`
@@ -1068,6 +1174,7 @@ Vitesse, accélération, virage, couleurs et bruit de moteur de chaque type de v
 - à Malibu : les combattants des Dix Anneaux et leur chef Raza (au bazooka : `arme: 6` ; `explosions` : la part des dégâts des explosions qu'il prend ; `recule` : il recule quand tu t'approches à moins de tant de mètres), Iron Monger, Whiplash et ses fouets (`portee` : leur longueur), les drones de Hammer, les hélicoptères du Mandarin, les soldats Extremis et Aldrich Killian (`guerison` : ce qu'ils guérissent par seconde ; `boss: true` : sa barre de vie en haut de l'écran), les passagers d'Air Force One, Hulk (`degatsVoiture` : quand il te lance une voiture ; `degatsSaut` : quand il retombe à côté de toi), les sentinelles d'Ultron et Ultron (`degatsGrandRayon`) ;
 - à Gotham : les hommes du Pingouin, et le Pingouin lui-même (`degatsRoquette` : les roquettes de son parapluie ; `recule` : il garde ses distances) ; les hommes de Double-Face, et Double-Face (`piece` : les secondes entre deux lancers de sa pièce ; `rafale` : les secondes où il tire des deux mains, quand elle tombe sur pile ; `hesite` : celles où il hésite, sur face ; `renforts` : ses hommes qui arrivent à la moitié de sa vie) ; les mercenaires de Bane, et Bane (`elan` : les secondes où il lève le poing avant de frapper ; `charge`, `degatsCharge`, `vitesseCharge` : sa charge ; `sonne` : les secondes où il est sonné ; `sonneDegats` : tes coups comptent tant de fois ; `pris` : les secondes où un filet le tient ; `taille` : sa taille) ; les clowns du Joker, et le Joker (`dentier` : les secondes entre deux dentiers à remontoir, `degatsDentier`, `rayonDentier` ; `degatsFleur` : sa fleur à l'acide ; `degatsGaz` : son gaz qui fait rire, par seconde ; `degatsRoquette` : son bazooka ; `helico` : à cette part de sa vie, son hélicoptère vient le chercher) ; les hommes du Sphinx, et le Sphinx (`degats` : sa canne électrique ; `souffle` : les secondes où il reste planté là après un coup de canne, le moment de le frapper ; `bombe` : les secondes entre deux points d'interrogation qui explosent, `degatsBombe` ; `renforts`) ;
 - à Metropolis : Lois Lane (on ne peut pas la blesser), et les missiles de Lex Luthor (leur `vie` : un seul rayon de tes yeux laser suffit) ;
+- à New York : Crusher Hogan, le Vautour, le Bouffon vert (`degatsCitrouille` : ses citrouilles-bombes), Docteur Octopus (`degatsLance` : ce qu'il te lance ; `degatsArrache` : quand ses bras t'arrachent du mur ; `pris` : les secondes où ta toile le colle), Venom (`resiste` : ce qui reste de tes coups, sauf quand le bruit ou le feu l'affaiblit ; `degatsToile` : sa toile qui te tire vers lui ; `sens: false` : ton sens d'araignée ne le sent pas), Carnage (comme Venom, et `saut` : toutes les combien de secondes il saute sur un mur), Mysterio et ses faux Spiderman (`illusion`) ;
 - les voyous des appels de la police ;
 - la vitre, les dégâts et la vitesse du heavy robot.
 
@@ -1194,6 +1301,44 @@ Gotham y a :
 - `EGOUT` : l'égout, sous la colline de Bristol : sa `bouche` sur la rivière (colonne, ligne), sa `longueur`, sa `largeur`, celle de son `canal`, sa `hauteur`, la `salle` du bout (longueur, largeur) et le mur du `quai`.
 - `TUNNEL` : le bas de la ville, le tunnel de l'autoroute le long des quais : sa `route` (la colonne de l'autoroute), de la ligne `de` à la ligne `a`, sa `largeur` et sa `hauteur`. Allonge-le jusqu'au port !
 
+New York y a :
+
+- sa propre `CARTE`, avec en plus ces signes :
+
+  | Signe | Lieu |
+  |---|---|
+  | `ť` | Times Square |
+  | `É` | L'Empire State Building |
+  | `ô` | La tour Oscorp (et sa ruelle) |
+  | `ð` | Le Daily Bugle |
+  | `æ` | La tour des Avengers |
+  | `š` | Le Sanctuaire du Docteur Strange |
+  | `ã` | La maison de tante May |
+  | `ľ` | Le lycée Midtown |
+  | `ŗ` | La salle de catch |
+  | `ƀ` | La banque |
+  | `þ` | La cathédrale Saint-Patrick |
+  | `ħ` | Le chantier |
+  | `ŵ` | Le repaire du Vautour |
+  | `ǫ` | Le labo de Docteur Octopus |
+  | `ɱ` | Le studio de Mysterio (la DeLorean) |
+  | `Ł` | La statue de la Liberté, sur son île |
+  | `ƒ` | South Ferry, la gare du ferry |
+  | `ĉ` | Coney Island, la fête foraine |
+  | `ṁ` | Une gare du métro souterrain |
+  | `ŧ` | Une gare du téléphérique |
+
+- ses `NOMS_LIEUX` ;
+- `PARC_CENTRAL` : Central Park. Ses `cases` (le rectangle de ses coins), ses `arbres` par case, sa `clairiere` (la grande pelouse, sans arbres) et ses `allees` (des listes de points : dessine tes allées !) ;
+- `GRATTE_CIEL` : les tours sont tant de fois plus hautes (1.4). Mets 3, et Manhattan touche les nuages !
+- `ARTDECO` : la part des vieux gratte-ciel art déco (comme à Metropolis) ;
+- `PONT_SUSPENDU` : le pont de Brooklyn (comme à Metropolis), avec `pierre` : ses grandes tours de pierre à doubles arches ;
+- `PONT_ACIER` : le pont de Queensboro, en acier : ses `piles` (colonne, ligne), la `hauteur` de ses poutres au-dessus des piles, et leur `ecart` ;
+- `METRO` : les lignes de métro. Le métro aérien, comme le monorail de Gotham (`points`, `gares`, `hauteur`, `wagons`, `vitesse`, `arret`), avec `bout` : de combien sa voie dépasse la dernière gare avant de s'arrêter net ; le métro souterrain (`sous: true`) passe sous les gares `ṁ` de la carte (toutes dans la même colonne), à `profondeur` mètres sous la rue : ajoute une gare `ṁ` dans la colonne, et elle a son escalier et son quai !
+- `TELEPHERIQUE` : les deux cabines entre les deux gares `ŧ` : la `hauteur` du quai, leur `vitesse` et leur `arret` ;
+- `PORTAILS` : les portails du Docteur Strange : un nom, colonne, ligne, et vers où l'on en ressort (0 = le sud, 90 = l'est...). Ajoute un portail : il en apparaît un de plus dans le Sanctuaire !
+- `VOITURES_MAISONS` : la part des pâtés de maisons qui ont une voiture garée (moins de voitures, moins de travail pour la carte graphique) ; et, comme à Metropolis, `VISITABLES`, `ARBRES_PARC`, `ARBRES_VILLE`, `LAMPADAIRES`, `OMBRE_LAMPADAIRES`.
+
 #### `MISSIONS`
 
 Invente tes missions avec ces étapes :
@@ -1269,9 +1414,63 @@ Et pour Superman :
 | `acclamer` | Se poser devant un lieu, où la foule t'acclame |
 | `mxyzptlk` | Attraper les lettres du nom de Mister Mxyzptlk à l'envers, dans l'ordre, autour d'un lieu (voir **`MXYZPTLK`**, plus bas) |
 
+Et pour Spiderman :
+
+| Étape | Ce qu'il faut faire |
+|---|---|
+| `morsure` | Rejoindre sa classe devant les vivariums du labo d'Oscorp : une araignée descend du plafond et te mord ; tu as les pouvoirs de Spiderman, en civil, jusqu'à la fin de la mission |
+| `couture` | Rentrer chez tante May, monter dans sa chambre, et **E** à sa table : il coud son costume |
+| `catch` | Mettre son costume, entrer dans la cage de la salle de catch, et mettre Crusher Hogan au tapis (battu : tu te réveilles devant la salle) |
+| `vente` | S'approcher (à 60 m) de la vente d'armes, sous le pont de Brooklyn, et regarder |
+| `filature` | Suivre le camion de loin jusqu'au repaire du Vautour : il roule par les cases de `chemin`, puis les points de `fin`, à `vite` m/s ; plus près que `pres` mètres ou plus loin que `loin` mètres trop longtemps, il recommence |
+| `vautour` | Regarder le Vautour arriver du ciel, prendre la dernière caisse et s'envoler |
+| `empire` | Aller au pied de l'Empire State : BOUM, la minuterie de l'ascenseur part (`minuterieEmpire`, dans `REGLAGES`) |
+| `vitre` | Grimper jusqu'aux fenêtres de la gaine, et casser la vitre (clic gauche) |
+| `cabine` | Retenir la cabine avec sa toile (**G** gardé enfoncé) |
+| `amis` | Porter ses 4 amis, un par un, de la trappe de la cabine jusqu'à la terrasse (**E**, puis **E**) |
+| `ferry` | Monter sur le ferry de Staten Island, qui part de South Ferry quand tu approches : saute dessus, ou ta toile (**G**, à 60 m au plus) |
+| `bateau` | Emballer les hommes du Vautour, sur le ferry (4, puis 2 qui sortent de la cabine) |
+| `retenir` | Le ferry est coupé en deux : relier ses moitiés avec ta toile, d'un point jaune à l'autre (au moins `ferryToiles` toiles), et tenir `ferryTemps` secondes ; trop écartées (`ferryEcart` mètres), on recommence (dans `REGLAGES`) |
+| `soudure` | Regarder Iron Man souder le ferry, et écouter Tony Stark |
+| `cargo` | Monter sur l'avion des Avengers (ta toile, à 60 m au plus) : il attend au-dessus de la tour des Avengers, puis fait un grand tour (`vitesseAvion`) |
+| `vautourAvion` | Se battre contre le Vautour sur le dos de l'avion, jusqu'à la moitié de sa vie : l'avion s'écrase sur la plage de Coney Island |
+| `plage` | Mettre le Vautour au tapis, sur la plage de Coney Island |
+| `festival` | Aller à la fête d'Oscorp, à Times Square : le Bouffon vert arrive, et le balcon s'écroule |
+| `balcon` | Rattraper les 6 invités qui tombent du balcon (les toucher, ou ta toile) ; un seul arrive en bas, et on recommence |
+| `bouffon` | Se battre contre le Bouffon vert, jusqu'à la moitié de sa vie : il s'enfuit |
+| `planeur` | Poursuivre le Bouffon vert, qui vole par les carrefours de `chemin` ([colonne, ligne]), et le toucher `coups` fois avec ta toile (à moins de `toucheBouffon` mètres) |
+| `telepherique` | Le Bouffon vert lâche MJ et la cabine du téléphérique, du haut du pont de Queensboro : rattraper MJ (ta toile, ou la toucher), et emmener la cabine jusqu'à la péniche (**G** gardé enfoncé) ; elles tombent à `chuteMJ` et `chuteCabine` m/s ; une à l'eau, et on recommence |
+| `bouffonPont` | Mettre le Bouffon vert au tapis, sur le pont de Queensboro : il finit emballé, et la police l'emmène |
+| `banque` | Aller à la banque de Wall Street : Docteur Octopus en sort avec le coffre |
+| `octopusBanque` | Se battre contre Docteur Octopus, sur sa façade et dans la rue, jusqu'à la moitié de sa vie |
+| `coffre` | Rattraper avec ta toile le coffre qu'il lâche au-dessus de la foule (il tombe à `chuteCoffre` m/s) ; trop tard, et on recommence |
+| `sauverVoitures` | Rattraper les voitures qu'il jette du pont de Brooklyn, et les ramener sur le pont (**G** gardé enfoncé) : `voituresASauver` ; elles tombent à `chuteVoitures` m/s ; une à l'eau, et on recommence |
+| `renvoyer` | Lui renvoyer ses voitures (**G** tout près d'une, le regarder, lâcher **G**) : `coupsVoitures` coups, et il tombe dans le fleuve |
+| `metro` | Monter sur le toit du métro aérien, à Queensboro Plaza |
+| `octopusTrain` | Se battre contre Docteur Octopus sur le toit du train : à 45 % de sa vie, il arrache les freins |
+| `freins` | Arrêter le train fou avec ta toile (**G**, et le **clic gauche** pour une deuxième) ; il bondit à `elanTrainFou` m/s, accélère de `accelerationTrainFou` jusqu'à `vitesseTrainFou`, une toile freine de `freinToile`, deux de `freinDeuxToiles` ; au bout de la voie, on recommence |
+| `labo` | Entrer dans le labo de Docteur Octopus, sur un quai de Brooklyn |
+| `octopusLabo` | Mettre Docteur Octopus au tapis, dans son labo ; l'étoile attire le métal du labo, qui vole vers elle (un morceau toutes les `aimantEtoile` secondes ; il fait `degatsFerraille`) |
+| `brasEtoile` | Casser les 4 bras qui tiennent l'étoile : `coups` coups chacun, de poing tout près ou de toile |
+| `noyerEtoile` | Tirer l'étoile au bout de ta toile (**G** gardé enfoncé) jusqu'au fleuve |
+| `meteorite` | La nuit tombe : aller voir la météorite tomber dans la clairière de Central Park, et s'approcher du cratère (la chose noire te saute dessus : le costume noir) |
+| `cloches` | Le costume noir ne part plus, et tout s'assombrit (en `noirCostume` secondes) : faire sonner les cloches de Saint-Patrick, `sonner` fois (de poing ou de toile) |
+| `chantier` | S'approcher du chantier du gratte-ciel : Venom saute du haut de la tour |
+| `venom` | Battre Venom, dans la cour du chantier : le bruit et le feu l'affaiblissent `venomFaible` secondes (les marteaux-piqueurs et la sirène attendent `rechargeBruit` secondes entre deux fois) ; il s'enfuit |
+| `cocons` | Libérer les 6 personnes enfermées dans des cocons, en haut de 6 tours de Midtown (`coups` coups chacun) ; Venom revient toutes les `retourVenom` secondes, et attaque `attaqueVenom` secondes |
+| `timesSquare` | Aller à Times Square, où Carnage sème la panique : Venom arrive |
+| `carnage` | Battre Carnage, avec Venom : le bruit (les sirènes) et le feu (les bouteilles de gaz) l'affaiblissent ; quand il est affaibli, Venom le frappe aussi (`coupsVenom`) ; à la fin, Venom l'emporte |
+| `sanctuaire` | Aller voir le Docteur Strange, devant le Sanctuaire : son sort rate, le ciel se fissure |
+| `mechants` | Battre le Vautour, Docteur Octopus et Venom, revenus ensemble (`forceReunis` : leur vie, `degatsReunis` : leurs dégâts), avec les Spiderman d'autres mondes (ils t'aident toutes les `aideAmis` secondes) ; chacun est aspiré par un portail |
+| `statue` | Aller sur l'île de la statue de la Liberté : un échafaudage sur la statue ; le Bouffon vert arrive, et tes amis d'autres mondes aussi |
+| `bouffonStatue` | Battre le Bouffon vert, plus fort (`bouffonFinal` : sa vie, une fois et quart), puis le rattraper avec ta toile quand son planeur explose (il tombe à `chuteBouffon` m/s) ; un feu d'artifice |
+| `mysterio` | Au studio de Mysterio : ses illusions ; trouver ses drones cachés avec le sens d'araignée (`dronesMysterio` ; au bout de `aideDrone` secondes, le plus proche scintille), les casser, puis emballer Mysterio. Avec `lieu` : le studio |
+
+Sur n'importe quelle étape de Spiderman, `bulle` : une bulle d'aide qui s'ouvre quand l'étape commence (pour apprendre une touche). Sur une étape `eliminer`, `noir: true` : tu y as le costume noir (comme dans « Le costume noir »). Sur une étape `anneaux`, `rayon` : à combien de mètres de son milieu on passe dedans (5,3 d'habitude ; 7 pour le premier balancement de Spiderman).
+
 Pour l'étape `eliminer` :
 
-- les ennemis : `soldat`, `boss`, `hitler`, `militaire`, `engel`, ou à Malibu `anneaux`, `raza`, `monger`, `whiplash`, `drone`, `helico`, `extremis`, `killian`, `hulk`, `sentinelle`, `ultron`, ou à Gotham `homme` (un homme du Pingouin), `pingouin` (le Pingouin), `bandit` (un homme de Double-Face), `doubleFace`, `mercenaire` (un mercenaire de Bane), `bane`, `clown` (un clown du Joker), `joker`, `acolyte` (un homme du Sphinx), `sphinx`, ou à Metropolis `luthor` (Lex Luthor, dans son armure, et sa kryptonite), `brainiac` (dans son vaisseau ; `reparateurs` : combien de réparateurs le soignent), `zod` (le général Zod, dans le ciel ; Faora vient l'aider), `doomsday` (avec `espace: true` : dans l'espace)... ;
+- les ennemis : `soldat`, `boss`, `hitler`, `militaire`, `engel`, ou à Malibu `anneaux`, `raza`, `monger`, `whiplash`, `drone`, `helico`, `extremis`, `killian`, `hulk`, `sentinelle`, `ultron`, ou à Gotham `homme` (un homme du Pingouin), `pingouin` (le Pingouin), `bandit` (un homme de Double-Face), `doubleFace`, `mercenaire` (un mercenaire de Bane), `bane`, `clown` (un clown du Joker), `joker`, `acolyte` (un homme du Sphinx), `sphinx`, ou à Metropolis `luthor` (Lex Luthor, dans son armure, et sa kryptonite), `brainiac` (dans son vaisseau ; `reparateurs` : combien de réparateurs le soignent), `zod` (le général Zod, dans le ciel ; Faora vient l'aider), `doomsday` (avec `espace: true` : dans l'espace), ou à New York `voyou` (avec `passant: true`, ils embêtent un passant, et ne te voient qu'en te voyant arriver), `trafiquant` (un homme du Vautour, et son arme violette)... ;
 - avec `pres: 'camion'`, ils sortent du camion renversé du Joker ; avec `pres: 'char'`, ils sautent de son char, à la parade ;
 - avec `revanche` (contre Bane) : s'il te bat, tu te réveilles dans la rue (`noeud`), avec `policiers` policiers et `voitures` voitures de police, et Bane revient avec ses `mercenaires` ;
 - avec `nombre`, ils arrivent au début de l'étape ;
@@ -1285,14 +1484,19 @@ Les lieux :
 - À la grotte des Dix Anneaux, `depuis` dit d'où arrivent les ennemis (`'galerie'`, `'tentes'` ou `'chef'`).
 - À Gotham, `point` : un endroit de la Batcave (`'corniche'`, `'ile'`, `'manoir'`), de l'égout (`'salle'`), du canal (`'ponton'`) ou la plateforme en haut du clocher de la cathédrale (`'clocher'`).
 - À Metropolis, `point` : devant la Forteresse de Solitude (`'glaces'`), le toit du Daily Planet (`'toitPlanet'`, n'importe où dessus), le toit de LexCorp (`'toitLex'`, pareil), la salle du vaisseau de Brainiac (`'salleBrainiac'`) ou le ciel entre les tours de New Troy (`'duelZod'`). Avec `elan: 6`, Superman file tout de suite, comme s'il avait appuyé 6 fois sur Maj (loin du but).
+- À New York, `point` : devant les vivariums du labo d'Oscorp (`'vivariums'`, pour l'étape `morsure`), le toit du vieil immeuble de briques, à côté de la tour Oscorp (`'toitRuelle'`, n'importe où dessus), le fond de la ruelle (`'fondRuelle'`), le ponton sous le pont de Brooklyn (`'sousLePont'`), l'entrepôt du Vautour (`'entrepot'`), le pied de l'Empire State (`'piedEmpire'`) ou la grande clairière de Central Park (`'clairiere'`) ; et un anneau peut être un endroit (`'anneauRuelle'`, au-dessus de la rue, au bout de la ruelle).
 
-Une étape `aller` avec `signal: true` allume le Bat-signal ; une mission avec `donne: 'Bat'` te donne le Bat (`donne: 'Batpod'` : le Batpod) ; avec `evacuer: true`, la police fait évacuer la ville pendant toute la mission (4 fois moins de passants et de voitures). À Metropolis, une mission avec `forteresse: true` te donne ton costume (avant de l'avoir finie, pas de costume, et le magasin de S.T.A.R. Labs est fermé).
+Une étape `aller` avec `signal: true` allume le Bat-signal ; une mission avec `donne: 'Bat'` te donne le Bat (`donne: 'Batpod'` : le Batpod) ; avec `evacuer: true`, la police fait évacuer la ville pendant toute la mission (4 fois moins de passants et de voitures). À Metropolis, une mission avec `forteresse: true` te donne ton costume (avant de l'avoir finie, pas de costume, et le magasin de S.T.A.R. Labs est fermé) ; à New York, `morsure: true` aussi (et avant la morsure, pas de pouvoirs).
 
 **`DEVINETTES`**, juste après `MISSIONS_GOTHAM` : les devinettes du Sphinx, dans l'ordre. Pour chacune : `lieu` (où t'attend son point d'interrogation : une lettre de la carte de Gotham, ou une case [colonne, ligne]), `question`, ses 3 `reponses` (dans l'ordre des touches 1, 2, 3) et `bonne` (le numéro de la bonne). Fais en sorte que la réponse dise où est la suivante ! Invente les tiennes (et ajoute leur traduction dans `TRADUCTIONS`, pour qu'elles marchent aussi en allemand et en anglais).
 
+**`SPIDERMAN_AUTRES_MONDES`**, juste après `MISSIONS_NEWYORK` : les Spiderman d'autres mondes qui t'aident aux missions du Docteur Strange et de la statue de la Liberté. Pour chacun : son `nom`, le `dessin` de son costume (ceux du magasin : `'miles'`, `'2099'`, `'punk'`, `'iron spider'`, `'noir'`...), les méchants qu'il suit d'abord (`suit`), et `guitare: true` : sa guitare fait mal à Venom. Enlève-en un, ou ajoute Spider-Man Noir !
+
+**`MYSTERIO`**, juste après : les illusions de Mysterio, à la dernière mission de New York. `fausses` : combien de fausses DeLorean ; `faux` : combien de faux Spiderman au plus en même temps ; `phrases` : ce qu'il dit, de temps en temps (`{heros}` : ton nom de super-héros).
+
 **`MXYZPTLK`**, juste après `MISSIONS_METROPOLIS` : Mister Mxyzptlk, à la dernière mission de Metropolis. `envers` : les lettres à attraper, dans l'ordre (son nom à l'envers) ; `lettres` : où attend chacune ([vers l'est, vers le sud, en haut], en mètres depuis la cour du vieux théâtre) ; `tours` : ses tours de magie (`'gateaux'`, `'gravite'`, `'rapetisser'`), toutes les `entreTours` secondes, chacun pendant `duree` secondes, et `gateaux` : combien de voitures deviennent des gâteaux ; `paroles` : ce qu'il dit en arrivant. Change ses lettres (un autre nom à l'envers !), leurs places ou ses tours.
 
-Les missions des autres chapitres sont dans **`MISSIONS_CHAPITRES`**, juste après (celles d'Iron Man dans **`MISSIONS_MALIBU`**, celles de Batman dans **`MISSIONS_GOTHAM`**, et la dernière de Gotham, celle du Sphinx, dans **`DELOREAN_SPHINX`** ; celles de Superman dans **`MISSIONS_METROPOLIS`**, et la dernière de Metropolis, celle de Mister Mxyzptlk, dans **`DELOREAN_MXYZPTLK`**). Tape le code `MISSION` suivi d'un numéro pour essayer ta mission tout de suite.
+Les missions des autres chapitres sont dans **`MISSIONS_CHAPITRES`**, juste après (celles d'Iron Man dans **`MISSIONS_MALIBU`**, celles de Batman dans **`MISSIONS_GOTHAM`**, et la dernière de Gotham, celle du Sphinx, dans **`DELOREAN_SPHINX`** ; celles de Superman dans **`MISSIONS_METROPOLIS`**, et la dernière de Metropolis, celle de Mister Mxyzptlk, dans **`DELOREAN_MXYZPTLK`** ; celles de Spiderman dans **`MISSIONS_NEWYORK`**, ses amis Ned, MJ, Flash et Betty dans **`AMIS_PETER`**, avec le code de ses missions, et la dernière de New York, celle de Mysterio, dans **`DELOREAN_MYSTERIO`**). Tape le code `MISSION` suivi d'un numéro pour essayer ta mission tout de suite.
 
 #### `CASCADES`
 
@@ -1323,6 +1527,17 @@ Juste après les armures d'Iron Man, les costumes de Batman et de Batgirl (`COST
 - **`AMELIORATIONS_WAYNE`** : la vie, le grappin et la cape, avec le prix de chaque niveau (ajoute un prix, tu as un niveau de plus !).
 
 Invente ton costume : un Batman tout rose, qui plane 5 fois plus loin !
+
+#### Le magasin de Spiderman
+
+Juste après les costumes de Spiderman (`COSTUME_SPIDERMAN`, `COSTUME_FAIT_MAISON`, `COSTUME_FAIT_MAISON_GWEN`), les tableaux du magasin de la tour des Avengers :
+
+- **`COSTUMES_AVENGERS`** : les costumes. Leur prix, leur `dessin` (à quoi ils ressemblent, dans le tableau **`DESSINS_SPIDER`** juste en dessous : leurs couleurs, leur araignée, leurs fils de toile), ce que change la `fille` du menu, et ce qu'ils changent : `protection` (la part des dégâts que tu prends), `poings`, `vitesse`, `grimpe`, `toile`, les `pattes` de l'Iron Spider (`portee`, `degats`, `cadence`), la `guitare` de Spider-Punk (`rayon`, `degats`, `force`, `recharge`), `miles: true` (les pouvoirs de Miles Morales). Le costume classique a `mission: true` : pas à vendre, une mission le donne (`donne`). Attention : avec des `poings` trop forts, un seul coup de poing assomme un passant, et c'est une victime !
+- **`GADGETS_AVENGERS`** : les gadgets et leur prix : les toiles d'impact et la toile-bombe (leurs nombres sont dans [`ARMES`](#armes-tresors-et-armes_robot)), les ailes de toile (`vitesse`, `chute`) et le drone araignée (`degats`, `decharge`, `portee`, `vitesse`).
+- **`AMELIORATIONS_AVENGERS`** : la vie, la toile, la force et le sens d'araignée, avec le prix de chaque niveau (ajoute un prix, tu as un niveau de plus !).
+- **`SPIDERMOBILE`** : son prix (sa vitesse et sa toile du capot sont dans [`VOITURES`](#voitures-1)), et **`POUVOIRS_MILES`** : le camouflage (`duree`, `recharge`) et la décharge de venin (`rayon`, `degats`, `paralyse`, `recharge`).
+
+Invente ton costume : un Spiderman vert et violet, qui grimpe 3 fois plus vite !
 
 #### `TRICHES`
 
